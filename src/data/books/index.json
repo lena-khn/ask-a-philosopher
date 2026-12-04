@@ -1,0 +1,62 @@
+[
+  {
+    "id": "meditations",
+    "pgId": 6920,
+    "title": "Meditations",
+    "author": "marcus-aurelius",
+    "translator": "George Long",
+    "year": "1862",
+    "paragraphCount": 588,
+    "minutes": 237
+  },
+  {
+    "id": "enchiridion",
+    "pgId": 45109,
+    "title": "The Enchiridion",
+    "author": "epictetus",
+    "translator": "Thomas Wentworth Higginson",
+    "year": "1865",
+    "paragraphCount": 142,
+    "minutes": 37
+  },
+  {
+    "id": "apology",
+    "pgId": 1656,
+    "title": "Apology",
+    "author": "plato",
+    "translator": "Benjamin Jowett",
+    "year": "1871",
+    "paragraphCount": 111,
+    "minutes": 70
+  },
+  {
+    "id": "dhammapada",
+    "pgId": 2017,
+    "title": "The Dhammapada",
+    "author": "buddha",
+    "translator": "F. Max Müller",
+    "year": "1881",
+    "paragraphCount": 449,
+    "minutes": 53
+  },
+  {
+    "id": "tao-te-ching",
+    "pgId": 216,
+    "title": "Tao Te Ching",
+    "author": "lao-tzu",
+    "translator": "James Legge",
+    "year": "1891",
+    "paragraphCount": 292,
+    "minutes": 46
+  },
+  {
+    "id": "beyond-good-and-evil",
+    "pgId": 4363,
+    "title": "Beyond Good and Evil",
+    "author": "nietzsche",
+    "translator": "Helen Zimmern",
+    "year": "1906",
+    "paragraphCount": 371,
+    "minutes": 272
+  }
+]
