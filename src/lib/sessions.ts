@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { BOOKS } from '@/data/books';
 import { byId } from '@/data/philosophers';
 import { BusyError, LimitReachedError, NotConnectedError, newId, type Source } from '@/lib/chat';
+import { removeSynced, setSynced } from '@/lib/cloud';
 import { supabase } from '@/lib/supabase';
 
 // ───────────────────────────── Types ─────────────────────────────
@@ -94,7 +95,7 @@ const notify = () => listeners.forEach((l) => l());
 export async function saveSession<T extends AnySession>(s: T): Promise<T> {
   const next = { ...s, updatedAt: Date.now() };
   try {
-    await AsyncStorage.setItem(key(next), JSON.stringify(next));
+    await setSynced(key(next), JSON.stringify(next));
   } catch {
     /* ignore */
   }
@@ -113,7 +114,7 @@ export async function loadSession<T extends AnySession>(kind: T['kind'], id: str
 
 export async function deleteSession(s: Pick<AnySession, 'kind' | 'id'>) {
   try {
-    await AsyncStorage.removeItem(key(s));
+    await removeSynced(key(s));
   } catch {
     /* ignore */
   }

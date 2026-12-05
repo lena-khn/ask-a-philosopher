@@ -3,6 +3,8 @@
 // texts, and returns a reply with labelled sources (rule 1 and rule 4).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { removeSynced, setSynced } from '@/lib/cloud';
+
 import { supabase } from '@/lib/supabase';
 
 export type ClaimKind = 'quotation' | 'teaching' | 'interpretation' | 'uncertain';
@@ -71,7 +73,7 @@ export async function loadConversation(philosopherId: string): Promise<ChatMsg[]
 
 export async function saveConversation(philosopherId: string, messages: ChatMsg[]) {
   try {
-    await AsyncStorage.setItem(key(philosopherId), JSON.stringify(messages.slice(-80)));
+    await setSynced(key(philosopherId), JSON.stringify(messages.slice(-80)));
   } catch {
     /* ignore */
   }
@@ -132,7 +134,7 @@ export async function setChatMeta(philosopherId: string, patch: ChatMeta) {
   const all = await getChatMeta();
   all[philosopherId] = { ...all[philosopherId], ...patch };
   try {
-    await AsyncStorage.setItem(META_KEY, JSON.stringify(all));
+    await setSynced(META_KEY, JSON.stringify(all));
   } catch {
     /* ignore */
   }
@@ -141,10 +143,10 @@ export async function setChatMeta(philosopherId: string, patch: ChatMeta) {
 
 export async function deleteConversation(philosopherId: string) {
   try {
-    await AsyncStorage.removeItem(key(philosopherId));
+    await removeSynced(key(philosopherId));
     const all = await getChatMeta();
     delete all[philosopherId];
-    await AsyncStorage.setItem(META_KEY, JSON.stringify(all));
+    await setSynced(META_KEY, JSON.stringify(all));
   } catch {
     /* ignore */
   }

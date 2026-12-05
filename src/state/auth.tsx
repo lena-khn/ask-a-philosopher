@@ -2,6 +2,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
+import { pullChatsWithin } from '@/lib/cloud';
 import { claimDevice } from '@/lib/device-data';
 import { supabase } from '@/lib/supabase';
 import { pullProgress } from '@/state/storage';
@@ -15,7 +16,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Bring this person's own data to the front before any screen reads it.
     const show = async (session: Session | null) => {
-      if (session) await claimDevice(session.user.id);
+      if (session) {
+        await claimDevice(session.user.id);
+        // Chats saved in the account (from another phone or the web) arrive before the first screen shows.
+        await pullChatsWithin(session.user.id, 4000);
+      }
       setState({ session, loading: false });
     };
     supabase.auth

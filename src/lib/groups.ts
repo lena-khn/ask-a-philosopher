@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { supabase } from '@/lib/supabase';
 import { BusyError, LimitReachedError, NotConnectedError, newId, type ChatMsg, type Source } from '@/lib/chat';
+import { removeSynced, setSynced } from '@/lib/cloud';
 
 export const GROUP_MAX = 5;
 export const GROUP_DAILY_REPLIES = 10;
@@ -29,7 +30,7 @@ async function readJson<T>(key: string, fallback: T): Promise<T> {
 }
 async function writeJson(key: string, value: unknown): Promise<boolean> {
   try {
-    await AsyncStorage.setItem(key, JSON.stringify(value));
+    await setSynced(key, JSON.stringify(value));
     return true;
   } catch {
     return false;
@@ -53,7 +54,7 @@ export async function updateGroup(id: string, patch: Partial<Pick<Group, 'name' 
 export async function deleteGroup(id: string) {
   await writeJson(GROUPS_KEY, (await listGroups()).filter((g) => g.id !== id));
   try {
-    await AsyncStorage.removeItem(msgsKey(id));
+    await removeSynced(msgsKey(id));
   } catch {
     /* ignore */
   }

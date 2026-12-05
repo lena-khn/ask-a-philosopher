@@ -57,7 +57,7 @@ export async function deleteMyData() {
     const { data } = await supabase.auth.getUser();
     const uid = data.user?.id;
     if (uid) {
-      for (const table of ['journal_entries', 'highlights', 'reading_progress', 'memories'] as const) {
+      for (const table of ['journal_entries', 'highlights', 'reading_progress', 'memories', 'user_data'] as const) {
         await supabase.from(table).delete().eq('user_id', uid);
       }
       await removeAvatar();

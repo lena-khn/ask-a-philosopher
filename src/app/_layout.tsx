@@ -55,7 +55,7 @@ function RootNavigator() {
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background }, animation: 'fade' }}>
-      <Stack.Protected guard={!!session} redirectTo="/welcome">
+      <Stack.Protected guard={!!session} redirectTo="/intro">
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="reader/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="philosopher/[id]" options={{ animation: 'slide_from_right' }} />
@@ -80,7 +80,8 @@ function RootNavigator() {
         <Stack.Screen name="notebook" options={{ animation: 'slide_from_right' }} />
       </Stack.Protected>
       <Stack.Protected guard={!session} redirectTo="/">
-        <Stack.Screen name="(auth)/welcome" />
+        <Stack.Screen name="(auth)/intro" />
+        <Stack.Screen name="(auth)/welcome" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="(auth)/sign-up" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="(auth)/sign-in" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="(auth)/verify" options={{ animation: 'slide_from_right' }} />

@@ -12,6 +12,7 @@ import { Stack } from '@/components/dialogue';
 import { Chip, PAINTINGS, SearchIcon } from '@/components/figma';
 import { DotGrid, Portrait, PortraitStack } from '@/components/ui';
 import { PHILOSOPHERS, SCHOOL, byId } from '@/data/philosophers';
+import { onCloudPulled } from '@/lib/cloud';
 import { getChatMeta, listConversations, loadConversation, type ChatMeta, type ChatMsg, type ConversationSummary } from '@/lib/chat';
 import { listGroups, loadGroupMessages, type Group, type GroupMsg } from '@/lib/groups';
 import { useSessions, type AnySession } from '@/lib/sessions';
@@ -56,17 +57,22 @@ export default function Chats() {
   const [groupMsgs, setGroupMsgs] = useState<Record<string, GroupMsg[]>>({});
   useFocusEffect(
     useCallback(() => {
-      listConversations().then(async (cs) => {
-        setConvos(cs);
-        const entries = await Promise.all(cs.map(async (c) => [c.philosopherId, await loadConversation(c.philosopherId)] as const));
-        setAllMsgs(Object.fromEntries(entries));
-      });
-      getChatMeta().then(setMeta);
-      listGroups().then(async (gs) => {
-        const withMsgs = await Promise.all(gs.map(async (g) => ({ group: g, msgs: await loadGroupMessages(g.id) })));
-        setGroups(withMsgs.map(({ group, msgs }) => ({ group, last: msgs.at(-1) })));
-        setGroupMsgs(Object.fromEntries(withMsgs.map(({ group, msgs }) => [group.id, msgs])));
-      });
+      const load = () => {
+        listConversations().then(async (cs) => {
+          setConvos(cs);
+          const entries = await Promise.all(cs.map(async (c) => [c.philosopherId, await loadConversation(c.philosopherId)] as const));
+          setAllMsgs(Object.fromEntries(entries));
+        });
+        getChatMeta().then(setMeta);
+        listGroups().then(async (gs) => {
+          const withMsgs = await Promise.all(gs.map(async (g) => ({ group: g, msgs: await loadGroupMessages(g.id) })));
+          setGroups(withMsgs.map(({ group, msgs }) => ({ group, last: msgs.at(-1) })));
+          setGroupMsgs(Object.fromEntries(withMsgs.map(({ group, msgs }) => [group.id, msgs])));
+        });
+      };
+      load();
+      // Chats arriving from the account (written on another device) show up without leaving the tab.
+      return onCloudPulled(load);
     }, []),
   );
   const q = query.trim().toLowerCase();

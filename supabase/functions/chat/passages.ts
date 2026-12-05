@@ -17,28 +17,6 @@ export async function searchPassages(admin: SupabaseClient, philosopherId: strin
   return [];
 }
 
-const ASK_WORDS = new Set('what does mean meaning explain tell about your this that with from think believe define teach could would please mind thing things idea ideas philosophy life people'.split(' '));
-
-/** When they ask about an idea ("what is compensation?"), the chapter named after it comes first. */
-export async function chapterAbout(admin: SupabaseClient, philosopherId: string, query: string, limit = 2): Promise<Passage[]> {
-  const words = [...new Set(query.toLowerCase().match(/[a-z]{4,}/g) ?? [])].filter((w) => !ASK_WORDS.has(w)).slice(0, 4);
-  if (!words.length) return [];
-  const { data } = await admin
-    .from('passages')
-    .select('book_id, paragraph, section, content, books!inner(title, translator, philosopher_id)')
-    .eq('books.philosopher_id', philosopherId === 'socrates' ? 'plato' : philosopherId)
-    .or(words.map((w) => `section.ilike.%${w}%`).join(','))
-    .textSearch('fts', words.join(' or '), { type: 'websearch', config: 'english' })
-    .limit(20);
-  type Row = { book_id: string; paragraph: number; section: string | null; content: string; books: { title: string; translator: string | null } };
-  const has = (r: Row) => words.filter((w) => r.content.toLowerCase().includes(w.slice(0, 6))).length;
-  return ((data ?? []) as unknown as Row[])
-    .filter((r) => r.content.length > 150)
-    .sort((a, b) => has(b) - has(a) || a.paragraph - b.paragraph)
-    .slice(0, limit)
-    .map((r) => ({ book_id: r.book_id, paragraph: r.paragraph, section: r.section, content: r.content, title: r.books.title, translator: r.books.translator }) as Passage);
-}
-
 export function passageBlock(passages: Passage[]): string {
   return passages.length
     ? passages
@@ -60,13 +38,12 @@ export function checkSources(list: unknown, passages: Passage[], fallbackLabel: 
     })
     // An "interpretation" or "uncertain" note that points at no passage and names no book adds nothing
     // (every reply is already marked as AI): don't show an empty source card.
-    .filter(({ s, p }) => p || (/[a-z]/i.test(String(s.label ?? '')) && !/^\W*(ai )?(interpretation|uncertain|teaching|quotation|none|n\/a|source)s?\W*$/i.test(String(s.label))) || s.kind === 'teaching' || s.kind === 'quotation')
+    .filter(({ s, p }) => p || String(s.label ?? '').trim() || s.kind === 'teaching' || s.kind === 'quotation')
     .slice(0, max)
     .map(({ s, p }) => {
       const quote = String(s.quote ?? '');
       const exact = s.kind === 'quotation' && p && quote.length > 3 && norm(p.content).includes(norm(quote));
-      const label = String(s.label ?? '').trim();
-      const given = KINDS.has(label.toLowerCase()) ? '' : label;
+      const given = String(s.label ?? '').trim();
       return {
         label: (given || (p ? `${p.title}${p.section ? `, ${p.section}` : ''}` : `${fallbackLabel}’s documented teaching`)).slice(0, 120),
         kind: s.kind === 'quotation' && !exact ? 'teaching' : String(s.kind),
@@ -93,15 +70,3 @@ export function parseObject(text: string): Record<string, unknown> | null {
 
 export const str = (v: unknown, max = 600) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 export const strList = (v: unknown, n: number, max = 160) => (Array.isArray(v) ? v.map((x) => str(x, max)).filter(Boolean).slice(0, n) : []);
-
-const COMMON = new Set('about after again against always another because before being between could every first great having might never nothing other people place right shall should since still their there these thing things think those though through under until where which while whole whose without would years yourself'.split(' '));
-const telling = (t: string) => new Set((t.toLowerCase().match(/[a-z]{5,}/g) ?? []).filter((w) => !COMMON.has(w)));
-
-/** A book is only shown when the reply really draws on it (not because the search found it). */
-export function drawnOn(reply: string, passages: Passage[]) {
-  const said = telling(reply);
-  return (s: CheckedSource) => {
-    const p = passages.find((x) => x.book_id === s.bookId && x.paragraph === s.paragraph);
-    return !!p && [...telling(p.content)].filter((w) => said.has(w)).length >= 2;
-  };
-}

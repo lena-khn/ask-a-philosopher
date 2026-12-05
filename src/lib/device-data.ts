@@ -5,7 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { resetProfileCache } from '@/lib/profile';
 
 const OWNER = 'dataOwner';
-const EXACT = new Set(['chatMeta', 'groups', 'groupUsage', 'highlights', 'bookmarks', 'notebook', 'profilePrefs', 'lastRead', 'recentSearches', 'memoryOn']);
+const EXACT = new Set(['chatMeta', 'groups', 'groupUsage', 'highlights', 'bookmarks', 'notebook', 'profilePrefs', 'lastRead', 'recentSearches', 'memoryOn', 'cloudStamps', 'cloudPending']);
 const PREFIXES = ['chat:', 'groupchat:', 'session:', 'progress:'];
 
 /** Is this key one person's own data (not a reading setting, and never the login itself)? */
