@@ -77,10 +77,22 @@ async function writeCached(id: string, raw: string) {
   }
 }
 
+const pending = new Map<string, Promise<Book | undefined>>();
+
 /** Any book: bundled → saved on the phone → downloaded (then saved for offline reading). */
-export async function getBook(id: string): Promise<Book | undefined> {
+export function getBook(id: string): Promise<Book | undefined> {
   const quick = loadBook(id);
-  if (quick) return quick;
+  if (quick) return Promise.resolve(quick);
+  // Two screens asking for the same book at once share one download.
+  let job = pending.get(id);
+  if (!job) {
+    job = fetchBook(id).finally(() => pending.delete(id));
+    pending.set(id, job);
+  }
+  return job;
+}
+
+async function fetchBook(id: string): Promise<Book | undefined> {
   const cached = await readCached(id);
   if (cached) {
     cache.set(id, cached);

@@ -34,19 +34,20 @@ export default function RootLayout() {
     Pochaevsk_400Regular,
   });
 
-  if (!loaded && !error) return null;
-
+  // The sign-in check (AuthProvider) starts right away, while the fonts load.
   return (
     <AuthProvider>
-      <ThemeProvider value={theme}>
-        <StatusBar style="light" />
-        {/* Tablets and computers: one centred column, so screens keep their phone proportions. */}
-        <View style={{ flex: 1, backgroundColor: colors.background }}>
-          <View style={{ flex: 1, width: '100%', maxWidth: MAX_CONTENT, alignSelf: 'center' }}>
-            <RootNavigator />
+      {!loaded && !error ? null : (
+        <ThemeProvider value={theme}>
+          <StatusBar style="light" />
+          {/* Tablets and computers: one centred column, so screens keep their phone proportions. */}
+          <View style={{ flex: 1, backgroundColor: colors.background }}>
+            <View style={{ flex: 1, width: '100%', maxWidth: MAX_CONTENT, alignSelf: 'center' }}>
+              <RootNavigator />
+            </View>
           </View>
-        </View>
-      </ThemeProvider>
+        </ThemeProvider>
+      )}
     </AuthProvider>
   );
 }

@@ -8,14 +8,14 @@ import { Avatar } from '@/components/avatar';
 import { Row, Section, SettingsScreen } from '@/components/settings';
 import { useAuth } from '@/state/auth';
 import { exportMyData } from '@/lib/account';
-import { useProfile } from '@/lib/profile';
+import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts } from '@/theme/tokens';
 
 export default function Settings() {
   const { session } = useAuth();
   const p = useProfile();
-  const name = p.name || session?.user.email?.split('@')[0] || '';
+  const name = shownName(p.name || session?.user.email?.split('@')[0]);
 
   return (
     <SettingsScreen title="Settings">
@@ -44,7 +44,7 @@ export default function Settings() {
 
       <Section title="Privacy & safety">
         <Row icon="lock" label="Privacy" href="/settings/privacy" />
-        <Row icon="brain" label="Philosopher memory" value="On" href="/settings/memory" />
+        <Row icon="brain" label="Philosopher memory" value="Coming soon" href="/settings/memory" />
         <Row icon="heart" label="Favourite philosophers" value={p.favourites.length ? String(p.favourites.length) : 'None'} href="/settings/edit-profile" last />
       </Section>
 

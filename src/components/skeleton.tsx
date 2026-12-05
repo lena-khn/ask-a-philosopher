@@ -1,14 +1,16 @@
 // Loading skeletons — Figma "State — Loading (skeleton)": soft grey blocks that gently pulse.
 import { useEffect, useState } from 'react';
-import { Animated, View, type ViewStyle } from 'react-native';
+import { Animated, Platform, View, type ViewStyle } from 'react-native';
+
+const native = Platform.OS !== 'web';
 
 export function Skeleton({ w, h, r = 8, style }: { w: number | `${number}%`; h: number; r?: number; style?: ViewStyle }) {
   const [o] = useState(() => new Animated.Value(0.5));
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(o, { toValue: 1, duration: 700, useNativeDriver: true }),
-        Animated.timing(o, { toValue: 0.5, duration: 700, useNativeDriver: true }),
+        Animated.timing(o, { toValue: 1, duration: 700, useNativeDriver: native }),
+        Animated.timing(o, { toValue: 0.5, duration: 700, useNativeDriver: native }),
       ]),
     );
     loop.start();

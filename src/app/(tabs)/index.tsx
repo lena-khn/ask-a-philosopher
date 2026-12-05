@@ -16,9 +16,9 @@ import { feedPage, type FeedItem } from '@/data/feed';
 import { PHILOSOPHERS, byId } from '@/data/philosophers';
 import { addHighlight, getHighlights, removeHighlight } from '@/lib/highlights';
 import { useContentWidth, useScreenInsets } from '@/lib/layout';
+import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { onTabRepress } from '@/lib/tab-events';
-import { useAuth } from '@/state/auth';
 import { getProgress, type Progress } from '@/state/storage';
 import { cardGradient, colors, fonts, innerHighlight } from '@/theme/tokens';
 
@@ -65,7 +65,6 @@ const stacked = (name: string) => name.replace(' ', '\n');
 export default function Home() {
   const insets = useScreenInsets();
   const { width } = useContentWidth();
-  const { session } = useAuth();
   const daily = useMemo(() => getDailyPassage(), []);
   // Discover feed: a new order every time the app opens; pull down for more on top, scroll for endless more.
   const [feed, setFeed] = useState<FeedItem[]>(() => {
@@ -101,21 +100,9 @@ export default function Home() {
     [refresh],
   );
   const author = daily ? byId(daily.authorId) : undefined;
-  const [name, setName] = useState<string>('');
+  // The shared profile: updates as soon as the name is changed in Edit profile.
+  const name = shownName(useProfile().name);
   const [reading, setReading] = useState<Progress[]>([]);
-
-  useEffect(() => {
-    if (!session) return;
-    supabase
-      .from('profiles')
-      .select('display_name')
-      .eq('id', session.user.id)
-      .single()
-      .then(({ data }) => {
-        const n = (data?.display_name ?? '').trim();
-        setName(n ? n[0].toUpperCase() + n.slice(1) : '');
-      });
-  }, [session]);
 
   useFocusEffect(
     useCallback(() => {

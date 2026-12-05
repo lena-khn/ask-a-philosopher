@@ -104,7 +104,7 @@ export default function SettingsPage() {
           <Section>
             <Row label="Long-term memory" sub="Philosophers remember what you told them in earlier chats" last right={<Toggle value={memory} onChange={setMemory} label="Long-term memory" />} />
           </Section>
-          <Note>Memories are only things you said, private to you, and never used to train AI. Nothing is remembered yet — memories start once philosophers can reply.</Note>
+          <Note>Memories are only things you said, private to you, and never used to train AI. Philosophers don’t remember earlier chats yet: each chat keeps only its own conversation. This switch is for when memory arrives.</Note>
         </SettingsScreen>
       );
     case 'help':
@@ -112,9 +112,10 @@ export default function SettingsPage() {
         <SettingsScreen title="Help & support">
           <Section>
             <Row label="How sources and labels work" sub="Quotation · Documented teaching · AI interpretation · Uncertain" />
-            <Row label="Contact support" sub="We usually answer within two days" onPress={() => Linking.openURL('mailto:support@askaphilosopher.app')} last />
+            <Row label="Contact support" sub="We usually answer within two days" onPress={() => Linking.openURL('mailto:askaphilosopher.app@gmail.com').catch(() => setMsg('No email app found. Write to askaphilosopher.app@gmail.com'))} last />
           </Section>
           <Note>Every philosopher is an AI speaking from their writings. Quotations are checked word for word against the books; anything else is labelled.</Note>
+          {msg && <Note>{msg}</Note>}
         </SettingsScreen>
       );
     case 'terms':
@@ -124,7 +125,7 @@ export default function SettingsPage() {
           <Body>
             {page === 'terms'
               ? 'Draft — the final Terms of Service will be published before launch. In short: the philosophers are AI interpretations, not the real people; quotations come from public-domain translations; you keep ownership of what you write; younger readers should use the app with a parent or guardian.'
-              : 'Draft — the final Privacy Policy will be published before launch. In short: your chats, journal, highlights and memories are private to you; we never sell your data; you can export or delete it any time in Settings → Your data.'}
+              : 'Draft — the final Privacy Policy will be published before launch. In short: your chats, journal and highlights are private to you; we never sell your data; you can export or delete it any time in Settings → Your data.'}
           </Body>
         </SettingsScreen>
       );
@@ -132,7 +133,7 @@ export default function SettingsPage() {
       return (
         <SettingsScreen title="Delete account">
           <Body>
-            This deletes your notes, highlights, reading progress, philosopher memories and chats on this phone, then signs you out. Your sign-in is removed by us within 30 days. This can’t be undone.
+            This deletes your notes, highlights, reading progress and chats, on this phone and in your account, then signs you out. Your sign-in is removed by us within 30 days. This can’t be undone.
           </Body>
           <View style={{ marginHorizontal: 22, marginTop: 22, gap: 10 }}>
             {!confirm ? (

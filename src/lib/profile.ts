@@ -154,6 +154,12 @@ export function useProfile(): ProfilePrefs {
   return p;
 }
 
+/** The name as shown on screen: "momina" → "Momina". */
+export function shownName(name: string | undefined) {
+  const n = (name ?? '').trim();
+  return n ? n[0].toUpperCase() + n.slice(1) : '';
+}
+
 /** Forget the cached profile (after logging out). */
 export function resetProfileCache() {
   current = DEFAULT_PROFILE;

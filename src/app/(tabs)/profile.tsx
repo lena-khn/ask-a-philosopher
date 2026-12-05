@@ -1,6 +1,6 @@
 // Profile — matches Figma "Launch v1 — Profile" (142:174428), the owner's original profile design.
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
@@ -9,7 +9,7 @@ import { DotGrid, Portrait } from '@/components/ui';
 import { BOOKS } from '@/data/books';
 import { byId } from '@/data/philosophers';
 import { useScreenInsets } from '@/lib/layout';
-import { useProfile } from '@/lib/profile';
+import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { Avatar } from '@/components/avatar';
 import { NotebookList } from '@/components/notebook-list';
@@ -37,27 +37,14 @@ function TabIcon({ kind, color }: { kind: Tab; color: string }) {
 export default function Profile() {
   const insets = useScreenInsets();
   const { session } = useAuth();
-  const [name, setName] = useState('');
   const [menu, setMenu] = useState(false);
   const profile = useProfile();
+  const name = shownName(profile.name);
   const [tab, setTab] = useState<Tab>('library');
   const [reading, setReading] = useState<Progress[]>([]);
   const [convos, setConvos] = useState<ConversationSummary[]>([]);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
-
-  useEffect(() => {
-    if (!session) return;
-    supabase
-      .from('profiles')
-      .select('display_name')
-      .eq('id', session.user.id)
-      .single()
-      .then(({ data }) => {
-        const n = (data?.display_name ?? '').trim();
-        setName(n ? n[0].toUpperCase() + n.slice(1) : '');
-      });
-  }, [session]);
 
   useFocusEffect(
     useCallback(() => {
@@ -85,7 +72,7 @@ export default function Profile() {
         <Pressable accessibilityRole="button" accessibilityLabel="Edit profile photo" onPress={() => router.push('/settings/edit-profile')} style={s.avatar}>
           <Avatar url={profile.avatarUrl} name={name || session?.user.email || '?'} size={129} />
         </Pressable>
-        <Text style={s.name} numberOfLines={1}>{profile.name || name || ' '}</Text>
+        <Text style={s.name} numberOfLines={1}>{name || ' '}</Text>
         <Text style={s.email} numberOfLines={1}>{session?.user.email}</Text>
         {!!profile.bio && <Text style={s.bio}>{profile.bio}</Text>}
         {profile.favourites.length > 0 && (

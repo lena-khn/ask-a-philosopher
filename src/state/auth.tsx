@@ -18,8 +18,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const show = async (session: Session | null) => {
       if (session) {
         await claimDevice(session.user.id);
-        // Chats saved in the account (from another phone or the web) arrive before the first screen shows.
-        await pullChatsWithin(session.user.id, 4000);
+        // Chats saved in the account (from another phone or the web) arrive before the first screen
+        // shows — but a slow network gets at most 2.5 s; the rest arrives in the background.
+        await pullChatsWithin(session.user.id, 2500);
       }
       setState({ session, loading: false });
     };
@@ -29,6 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .catch(() => setState({ session: null, loading: false }));
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'INITIAL_SESSION') return; // handled above
+      // The hourly token refresh (and profile edits) keep the same person: just keep the new session.
+      if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        setState({ session, loading: false });
+        return;
+      }
       show(session).then(() => {
         if (event === 'SIGNED_IN' && session) pullProgress(session.user.id);
       });
