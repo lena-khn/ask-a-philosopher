@@ -1,5 +1,4 @@
 // Sign up — matches Figma "Auth / 05 Sign up" (10:3192).
-// "Continue with Google" is left out until Google sign-in is configured in Supabase.
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -8,6 +7,7 @@ import Svg, { Path } from 'react-native-svg';
 import { AuthScreen } from '@/components/auth-header';
 import { GradientButton } from '@/components/figma';
 import { Field, Notice, isEmail } from '@/components/forms';
+import { GoogleButton } from '@/components/google-button';
 import { supabase } from '@/lib/supabase';
 import { friendlyAuthError } from '@/state/auth';
 import { colors, fonts } from '@/theme/tokens';
@@ -46,6 +46,13 @@ export default function SignUp() {
         footer={
           <>
             <GradientButton label={busy ? 'Creating account…' : 'Create account'} onPress={submit} disabled={busy} />
+            <GoogleButton
+              onError={(m) => setFormError(m && friendlyAuthError(m))}
+              beforeStart={() => {
+                if (!agreed) setErrors({ terms: 'Please accept the Terms and Privacy Policy to continue.' });
+                return agreed;
+              }}
+            />
             <Text style={s.switch} onPress={() => router.replace('/sign-in')}>
               Already have an account? <Text style={s.switchLink}>Log in</Text>
             </Text>

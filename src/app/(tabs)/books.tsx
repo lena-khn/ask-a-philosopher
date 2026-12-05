@@ -2,14 +2,14 @@
 // Search finds books by title, philosopher, translator or topic ("stoicism", "politics"…).
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FlatList, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { BookCover, Chip, HeaderBar, SearchIcon, SmallIconCircle, TONE_ORDER } from '@/components/figma';
 import { DotGrid } from '@/components/ui';
 import { BOOKS, type BookMeta } from '@/data/books';
 import { PHILOSOPHERS, byId } from '@/data/philosophers';
+import { useContentWidth, useScreenInsets } from '@/lib/layout';
 import { getProgress, type Progress } from '@/state/storage';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -39,17 +39,19 @@ const INDEX = [...BOOKS]
   .map((b) => ({ book: b, text: searchText(b) }));
 
 export default function Library() {
-  const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const insets = useScreenInsets();
+  const { width } = useContentWidth();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('All');
   const [progress, setProgress] = useState<Record<string, Progress>>({});
 
-  // Two columns that scale with the screen: the Figma layout (402 wide) is 44 · 132 · 49 · 132 · 45.
+  // Phones: two columns scaled from the Figma layout (402 wide: 44 · 132 · 49 · 132 · 45).
+  // Wider screens (large phones in landscape, tablets): three or four columns of the same cover size.
+  const cols = width >= 700 ? 4 : width >= 520 ? 3 : 2;
   const k = Math.min(width, 560) / 402;
-  const side = Math.round(44 * k);
-  const gap = Math.round(30 * k);
-  const coverW = Math.floor((Math.min(width, 560) - side * 2 - gap) / 2);
+  const side = cols === 2 ? Math.round(44 * k) : 28;
+  const gap = cols === 2 ? Math.round(30 * k) : 24;
+  const coverW = Math.floor((width - side * 2 - gap * (cols - 1)) / cols);
 
   useFocusEffect(
     useCallback(() => {
@@ -107,12 +109,12 @@ export default function Library() {
           </Pressable>
         )}
       </View>
-      {/* Filters wrap onto a second line instead of running off the screen. */}
-      <View style={[s.chips, { paddingHorizontal: side }]}>
+      {/* Filters in one row; slide sideways for the rest. */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.chipScroll} contentContainerStyle={[s.chips, { paddingHorizontal: side }]}>
         {FILTERS.map((f) => (
           <Chip key={f} size="md" label={CHIP_LABEL[f] ?? f} selected={filter === f} onPress={() => setFilter(f)} />
         ))}
-      </View>
+      </ScrollView>
       <Text style={[s.count, { marginLeft: side }]}>
         {books.length} {books.length === 1 ? 'book' : 'books'}
         {query ? ` for “${query.trim()}”` : ''}
@@ -126,13 +128,14 @@ export default function Library() {
       <FlatList
         data={books}
         keyExtractor={(b) => b.id}
-        numColumns={2}
+        key={cols} // a FlatList can't change its number of columns in place
+        numColumns={cols}
         ListHeaderComponent={header}
         keyboardShouldPersistTaps="handled"
         initialNumToRender={8}
         windowSize={7}
         columnWrapperStyle={{ paddingHorizontal: side, gap, marginBottom: 26 }}
-        contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: 110 + insets.bottom, maxWidth: 560, width: '100%', alignSelf: 'center' }}
+        contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: 110 + insets.bottom }}
         ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No books match. Try a title, a philosopher (e.g. “Seneca”) or a topic (e.g. “stoicism”).</Text>}
         renderItem={({ item: b }) => {
           const author = byId(b.author);
@@ -167,7 +170,8 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   search: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 49, borderRadius: 62, backgroundColor: '#1C1C1C', marginTop: 18, paddingHorizontal: 20 },
   searchInput: { flex: 1, height: 46, color: '#fff', fontFamily: fonts.medium, fontSize: 13, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },
+  chipScroll: { flexGrow: 0, marginTop: 18 },
+  chips: { flexDirection: 'row', gap: 8 },
   count: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted, marginTop: 18, marginBottom: 14 },
   title: { fontFamily: fonts.semibold, fontSize: 12, color: '#fff', marginTop: 10 },
   author: { fontFamily: fonts.italic, fontSize: 12, color: colors.textSecondary, marginTop: 6 },

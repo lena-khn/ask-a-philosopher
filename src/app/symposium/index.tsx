@@ -3,13 +3,13 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { Painting, PlusIcon, Sheet, Stack, vsNames } from '@/components/dialogue';
 import { GradientButton, GreekKey, HeaderBar } from '@/components/figma';
 import { DotGrid, Portrait } from '@/components/ui';
 import { PHILOSOPHERS, byId } from '@/data/philosophers';
+import { useScreenInsets } from '@/lib/layout';
 import { FEATURED, ROMAN, formatOf, newSymposium, useSessions, type Symposium } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -26,7 +26,7 @@ function Chevron() {
 const STATUS_LABEL = (s: Symposium) => (s.status === 'ended' ? (s.saved ? 'Saved' : 'Ended') : s.status === 'paused' ? 'Paused' : s.saved ? 'Saved' : 'Live');
 
 export default function SymposiumDiscover() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const params = useLocalSearchParams<{ q?: string; with?: string }>();
   const mine = useSessions('symposium');
   const [allFeatured, setAllFeatured] = useState(false);

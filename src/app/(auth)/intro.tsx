@@ -5,15 +5,15 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
+import { useScreenInsets } from '@/lib/layout';
 import { fonts } from '@/theme/tokens';
 
 const POINTS = ['30 great thinkers', 'Their own books', 'Real conversations'];
 
 export default function Intro() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
 
   return (
     <View style={s.screen}>

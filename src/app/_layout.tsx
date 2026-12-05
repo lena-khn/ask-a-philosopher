@@ -11,8 +11,10 @@ import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 
 import '@/global.css';
+import { MAX_CONTENT } from '@/lib/layout';
 import { AuthProvider, useAuth } from '@/state/auth';
 import { colors } from '@/theme/tokens';
 
@@ -38,7 +40,12 @@ export default function RootLayout() {
     <AuthProvider>
       <ThemeProvider value={theme}>
         <StatusBar style="light" />
-        <RootNavigator />
+        {/* Tablets and computers: one centred column, so screens keep their phone proportions. */}
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+          <View style={{ flex: 1, width: '100%', maxWidth: MAX_CONTENT, alignSelf: 'center' }}>
+            <RootNavigator />
+          </View>
+        </View>
       </ThemeProvider>
     </AuthProvider>
   );

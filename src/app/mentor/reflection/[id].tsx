@@ -4,13 +4,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AITag, ErrorCard, Eyebrow, LockIcon, Painting, Quote } from '@/components/dialogue';
 import { DarkButton, GradientButton, GreekKey, HeaderBar } from '@/components/figma';
 import { SkeletonLines } from '@/components/skeleton';
 import { DotGrid, Portrait } from '@/components/ui';
 import { byId } from '@/data/philosophers';
+import { useScreenInsets } from '@/lib/layout';
 import { saveToNotebook, useNotes } from '@/lib/notebook';
 import { errorText, mentorReflect, ROMAN, saveSession, useSession, type MentorSession, type Reflection } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
@@ -36,7 +36,7 @@ function reflectionText(s: MentorSession, r: Reflection) {
 export default function MentorReflection() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = useSession<MentorSession>('mentor', id);
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const notes = useNotes();

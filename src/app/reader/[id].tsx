@@ -7,7 +7,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View, type FlatListProps, type GestureResponderEvent } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { HeaderBar, SmallIconCircle, SparkleIcon } from '@/components/figma';
@@ -19,6 +18,7 @@ import { cleanHeading, contentsOf } from '@/data/contents';
 import { byId } from '@/data/philosophers';
 import { BusyError, KIND_LABEL, LimitReachedError, appendToConversation, askPhilosopher, makeMsg, type ChatMsg } from '@/lib/chat';
 import { HIGHLIGHT_COLORS, addHighlight, getBookmarks, getHighlights, removeHighlight, toggleBookmark, type Bookmark, type Highlight } from '@/lib/highlights';
+import { useScreenInsets } from '@/lib/layout';
 import { TEXT_SIZES, getProgress, saveProgress, useReaderPrefs } from '@/state/storage';
 import { colors, fonts, readerThemes } from '@/theme/tokens';
 
@@ -90,7 +90,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
   const [explain, setExplain] = useState<Explain | null>(null);
   const [askOpen, setAskOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const list = useRef<FlatList<Block>>(null);
   /**
    * Where the list opens. On phones the list simply begins at that paragraph (earlier ones are added above as
@@ -726,7 +726,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
 /** "Ask <author>" sheet — Figma "Reader — Ask Marcus" (55:90899). */
 function AskSheet({ authorId, bookId, bookTitle, section, paragraph, passage, onClose }: { authorId: string; bookId: string; bookTitle: string; section: string; paragraph: number; passage: string; onClose: () => void }) {
   const a = byId(authorId)!;
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);

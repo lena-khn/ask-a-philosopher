@@ -3,8 +3,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { HeaderBar } from '@/components/figma';
@@ -12,6 +11,7 @@ import { Toggle } from '@/components/toggle';
 import { DotGrid, Portrait, PortraitStack } from '@/components/ui';
 import { PHILOSOPHERS, SCHOOL } from '@/data/philosophers';
 import { GROUP_DAILY_REPLIES, GROUP_MAX, LIMITS_ON, createGroup, type GroupSettings } from '@/lib/groups';
+import { useContentWidth, useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 function Check() {
@@ -35,8 +35,8 @@ function ToggleRow({ title, sub, value, onChange, last }: { title: string; sub: 
 }
 
 export default function Philosophers() {
-  const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const insets = useScreenInsets();
+  const { width } = useContentWidth();
   const [groupMode, setGroupMode] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const [settings, setSettings] = useState<GroupSettings>({ autoReply: true, respondToEachOther: true, brief: false });

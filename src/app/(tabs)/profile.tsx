@@ -2,13 +2,13 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { BookCover, TONE_ORDER } from '@/components/figma';
 import { DotGrid, Portrait } from '@/components/ui';
 import { BOOKS } from '@/data/books';
 import { byId } from '@/data/philosophers';
+import { useScreenInsets } from '@/lib/layout';
 import { useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { Avatar } from '@/components/avatar';
@@ -35,7 +35,7 @@ function TabIcon({ kind, color }: { kind: Tab; color: string }) {
 }
 
 export default function Profile() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { session } = useAuth();
   const [name, setName] = useState('');
   const [menu, setMenu] = useState(false);

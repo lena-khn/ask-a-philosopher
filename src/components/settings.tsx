@@ -2,11 +2,11 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { HeaderBar } from '@/components/figma';
 import { DotGrid } from '@/components/ui';
+import { useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 export type IconName =
@@ -37,7 +37,7 @@ export function RowIcon({ name, color = '#C5C5C5' }: { name: IconName; color?: s
 }
 
 export function SettingsScreen({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   return (
     <KeyboardAvoidingView behavior="padding" style={s.screen}>
       <DotGrid />

@@ -3,7 +3,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { AITag, ErrorCard, Eyebrow, Preparing } from '@/components/dialogue';
@@ -13,6 +12,7 @@ import { SkeletonLines } from '@/components/skeleton';
 import { DotGrid, Portrait } from '@/components/ui';
 import { byId } from '@/data/philosophers';
 
+import { useScreenInsets } from '@/lib/layout';
 import { errorText, mentorNext, ROMAN, saveSession, useSession, type MentorSession } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -38,7 +38,7 @@ function UpIcon() {
 export default function MentorScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = useSession<MentorSession>('mentor', id);
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [text, setText] = useState('');
   const [error, setError] = useState('');

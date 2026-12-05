@@ -3,7 +3,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { Image } from 'expo-image';
@@ -15,6 +14,7 @@ import { PHILOSOPHERS, SCHOOL, byId } from '@/data/philosophers';
 import { onCloudPulled } from '@/lib/cloud';
 import { getChatMeta, listConversations, loadConversation, type ChatMeta, type ChatMsg, type ConversationSummary } from '@/lib/chat';
 import { listGroups, loadGroupMessages, type Group, type GroupMsg } from '@/lib/groups';
+import { useScreenInsets } from '@/lib/layout';
 import { useSessions, type AnySession } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -46,7 +46,7 @@ function timeLabel(ts: number) {
 }
 
 export default function Chats() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All');
   const [query, setQuery] = useState('');
   const [convos, setConvos] = useState<ConversationSummary[]>([]);
@@ -130,8 +130,10 @@ export default function Chats() {
         <View style={s.titleRow}>
           <Text style={s.title}>Chats</Text>
           <Pressable accessibilityRole="button" accessibilityLabel="New chat" hitSlop={5} onPress={() => router.push('/philosophers')} style={s.newChat}>
-            <Svg width={14} height={14} viewBox="0 0 14 14">
-              <Path d="M2 12l.6-2.6L9.4 2.6a1.4 1.4 0 012 2L4.6 11.4z" stroke="#0E0E0E" strokeWidth={1.2} fill="none" strokeLinejoin="round" />
+            {/* "New message": a pen writing on a page. */}
+            <Svg width={19} height={19} viewBox="0 0 20 20">
+              <Path d="M9 3.5H5.2A1.7 1.7 0 003.5 5.2v9.6a1.7 1.7 0 001.7 1.7h9.6a1.7 1.7 0 001.7-1.7V11" stroke="#0E0E0E" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+              <Path d="M14.6 2.9a1.6 1.6 0 012.3 2.3l-6.6 6.6-3 .7.7-3z" stroke="#0E0E0E" strokeWidth={1.6} fill="none" strokeLinejoin="round" />
             </Svg>
           </Pressable>
         </View>
@@ -323,7 +325,7 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 22, paddingRight: 22 },
   title: { fontFamily: fonts.bold, fontSize: 26, color: '#fff' },
-  newChat: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#EDEDED', alignItems: 'center', justifyContent: 'center' },
+  newChat: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#EDEDED', alignItems: 'center', justifyContent: 'center' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 42, borderRadius: 62, backgroundColor: '#1C1C1C', marginHorizontal: 22, marginTop: 14, paddingHorizontal: 18 },
   searchInput: { flex: 1, height: 40, color: '#fff', fontFamily: fonts.medium, fontSize: 13.5, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
   stories: { paddingHorizontal: 22, gap: 14, marginTop: 16 },

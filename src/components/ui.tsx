@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Image } from 'expo-image';
 import { Pressable, ScrollView, StyleSheet, Text, View, type TextProps, type ViewStyle } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Pattern, Rect, Path } from 'react-native-svg';
 
+import { useScreenInsets } from '@/lib/layout';
 import { colors, HIT, radius, space, type } from '@/theme/tokens';
 
 type Variant = keyof typeof type;
@@ -29,7 +29,7 @@ export function DotGrid() {
 
 /** Dark screen with dot grid; scrolls by default and leaves room for the floating tab bar. */
 export function Screen({ children, scroll = true, tabBar = true, style }: { children: ReactNode; scroll?: boolean; tabBar?: boolean; style?: ViewStyle }) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const pad = { paddingTop: Math.max(insets.top, 24) + 16, paddingBottom: (tabBar ? 110 : 32) + insets.bottom };
   return (
     <View style={s.screen}>

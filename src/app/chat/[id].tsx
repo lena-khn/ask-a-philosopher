@@ -3,7 +3,6 @@ import * as Clipboard from 'expo-clipboard';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Sheet } from '@/components/dialogue';
@@ -29,6 +28,7 @@ import {
   type Source,
 } from '@/lib/chat';
 
+import { useScreenInsets } from '@/lib/layout';
 import { archiveChat, saveToNotebook } from '@/lib/notebook';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -65,7 +65,7 @@ function SheetRow({ label, onPress, danger, icon }: { label: string; onPress: ()
       <Svg width={18} height={18} viewBox="0 0 18 18">
         {icon === 'plus' && <Path d="M9 3v12M3 9h12" {...p} />}
         {icon === 'search' && <><Circle cx={8} cy={8} r={5} {...p} /><Path d="M12 12l3.5 3.5" {...p} /></>}
-        {icon === 'pencil' && <Path d="M3 15l.8-3.3L12 3.5a1.6 1.6 0 012.3 2.3L6.1 14.2z" {...p} />}
+        {icon === 'pencil' && <Path d="M12.2 3.6a1.7 1.7 0 012.4 2.4l-8.3 8.3-3.3.8.8-3.3zM10.8 5l2.4 2.4" {...p} />}
         {icon === 'pin' && <Path d="M11 2.5l4.5 4.5-2.5 1-3 3 .5 3-1.5 1.5-7-7L3.5 7l3 .5 3-3zM2.5 15.5l4-4" {...p} />}
         {icon === 'trash' && <Path d="M3 5h12M7 5V3.5h4V5M5 5l.8 10h6.4L13 5" {...p} />}
         {icon === 'copy' && <><Path d="M6 6h8v9H6z" {...p} /><Path d="M4 12V3h8" {...p} /></>}
@@ -111,7 +111,7 @@ export default function Chat() {
   const aboutBook = bookId ? BOOKS.find((b) => b.id === bookId) : undefined;
   const about = aboutBook ? shortTitle(aboutBook.title) : undefined;
   const p = byId(id);
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);

@@ -3,8 +3,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { BookCover, HeaderBar, SmallIconCircle, TONE_ORDER, shortTitle } from '@/components/figma';
@@ -14,6 +13,7 @@ import { BOOKS, BOOK_INFO, pagesOf, useBook, type BookMeta } from '@/data/books'
 import { contentsOf } from '@/data/contents';
 import { coverCredit } from '@/data/covers';
 import { byId, type Philosopher } from '@/data/philosophers';
+import { useContentWidth, useScreenInsets } from '@/lib/layout';
 import { getProgress } from '@/state/storage';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -33,8 +33,8 @@ const readingTime = (m: number) => (m < 90 ? `${Math.max(5, Math.round(m / 5) * 
 
 export default function BookPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const insets = useScreenInsets();
+  const { width } = useContentWidth();
   const [started, setStarted] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -55,14 +55,14 @@ export default function BookPage() {
   const credit = coverCredit(meta.id);
 
   // The design is 402 wide: cover 132 · gap · card 196, side by side. Both grow with the screen.
-  const inner = Math.min(width, 560) - 36;
+  const inner = Math.min(width, 640) - 36;
   const coverW = Math.round(inner * 0.405);
   const coverH = Math.round((coverW * 202) / 132);
 
   return (
     <View style={s.screen}>
       <DotGrid />
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: insets.bottom + 40, maxWidth: 560, width: '100%', alignSelf: 'center' }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: insets.bottom + 40, maxWidth: 640, width: '100%', alignSelf: 'center' }} showsVerticalScrollIndicator={false}>
         <HeaderBar
           title={author?.name ?? ''}
           right={
@@ -78,7 +78,7 @@ export default function BookPage() {
             <BookCover width={coverW} title={meta.title} author={writer ?? ''} edition={meta.translator ? `tr. ${meta.translator}` : ''} tone={TONE_ORDER[BOOKS.indexOf(meta) % TONE_ORDER.length]} bookId={meta.id} />
             {!!credit && <Text style={s.coverNote}>Cover: {credit}</Text>}
           </View>
-          <View style={[s.info, { height: Math.max(coverH, 262) }]}>
+          <View style={[s.info, { height: Math.max(coverH, 220) }]}>
             <Text style={s.infoTitle} numberOfLines={2}>{shortTitle(meta.title)}</Text>
             <Text style={s.infoAuthor} numberOfLines={2}>
               Author: {writer}
@@ -89,21 +89,23 @@ export default function BookPage() {
             <ScrollView style={s.summaryBox} nestedScrollEnabled showsVerticalScrollIndicator>
               <Text style={s.summary}>{summary}</Text>
             </ScrollView>
-            <View style={s.btnRow}>
-              <Pressable accessibilityRole="button" accessibilityLabel="Read Book" onPress={() => router.push({ pathname: '/reader/[id]', params: { id: meta.id } })} style={{ flex: 0.85 }}>
-                <LinearGradient colors={colors.primaryGradient} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.smallBtn}>
-                  <Text style={[s.smallBtnText, { color: '#1E1E1E' }]}>{started ? 'Continue' : 'Read Book'}</Text>
-                </LinearGradient>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Discuss This Book"
-                onPress={() => author && router.push({ pathname: '/chat/[id]', params: { id: author.id, book: meta.id } })}
-                style={[s.smallBtn, s.darkBtn, { flex: 1 }]}>
-                <Text style={[s.smallBtnText, { color: '#E5E5E5' }]}>Discuss This Book</Text>
-              </Pressable>
-            </View>
           </View>
+        </View>
+
+        {/* Full-width buttons under the cover, so their labels always fit on one line. */}
+        <View style={s.btnRow}>
+          <Pressable accessibilityRole="button" accessibilityLabel={started ? 'Continue reading' : 'Read the book'} onPress={() => router.push({ pathname: '/reader/[id]', params: { id: meta.id } })} style={({ pressed }) => [{ flex: 1 }, pressed && { opacity: 0.85 }]}>
+            <LinearGradient colors={colors.primaryGradient} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.bigBtn}>
+              <Text style={[s.bigBtnText, { color: '#1E1E1E' }]} numberOfLines={1}>{started ? 'Continue reading' : 'Read the book'}</Text>
+            </LinearGradient>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Discuss this book"
+            onPress={() => author && router.push({ pathname: '/chat/[id]', params: { id: author.id, book: meta.id } })}
+            style={({ pressed }) => [s.bigBtn, s.darkBtn, { flex: 1 }, pressed && { opacity: 0.85 }]}>
+            <Text style={[s.bigBtnText, { color: '#E5E5E5' }]} numberOfLines={1}>Discuss this book</Text>
+          </Pressable>
         </View>
 
         <View style={s.table}>
@@ -145,10 +147,10 @@ const s = StyleSheet.create({
   summaryHead: { fontFamily: fonts.semibold, fontSize: 14.5, color: '#fff', marginTop: 10 },
   summaryBox: { flex: 1, marginTop: 4 },
   summary: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18.5, color: colors.textSecondary, paddingRight: 4 },
-  btnRow: { flexDirection: 'row', gap: 6, marginTop: 10 },
-  smallBtn: { height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  btnRow: { flexDirection: 'row', gap: 10, marginTop: 18, paddingHorizontal: 18 },
+  bigBtn: { height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   darkBtn: { backgroundColor: '#1F1F1F', borderWidth: 1, borderColor: '#3C3C3C' },
-  smallBtnText: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 14.5, textAlign: 'center' },
+  bigBtnText: { fontFamily: fonts.semibold, fontSize: 15, textAlign: 'center' },
   table: { marginHorizontal: 18, marginTop: 24, borderRadius: 16, borderWidth: 1, borderColor: '#313131', backgroundColor: '#141414', paddingBottom: 10, overflow: 'hidden' },
   tableHead: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 14, backgroundColor: '#1C1C1C', marginBottom: 6 },
   th: { fontFamily: fonts.semibold, fontSize: 17, color: '#fff' },

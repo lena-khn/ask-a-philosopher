@@ -5,7 +5,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, FlatList, Platform, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { DotGrid, Portrait } from '@/components/ui';
@@ -16,6 +15,7 @@ import { ART, getDailyPassage } from '@/data/daily';
 import { feedPage, type FeedItem } from '@/data/feed';
 import { PHILOSOPHERS, byId } from '@/data/philosophers';
 import { addHighlight, getHighlights, removeHighlight } from '@/lib/highlights';
+import { useContentWidth, useScreenInsets } from '@/lib/layout';
 import { supabase } from '@/lib/supabase';
 import { onTabRepress } from '@/lib/tab-events';
 import { useAuth } from '@/state/auth';
@@ -63,7 +63,8 @@ function SmallCircleButton({ label, children, onPress, active }: { label: string
 const stacked = (name: string) => name.replace(' ', '\n');
 
 export default function Home() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
+  const { width } = useContentWidth();
   const { session } = useAuth();
   const daily = useMemo(() => getDailyPassage(), []);
   // Discover feed: a new order every time the app opens; pull down for more on top, scroll for endless more.
@@ -216,7 +217,7 @@ export default function Home() {
               <Text style={s.eyebrow}>DAILY PASSAGE</Text>
               <Text style={s.date}>{date}</Text>
             </View>
-            <Image source={ART[daily.art].source} style={s.dailyArt} contentFit="cover" />
+            <Image source={ART[daily.art].source} style={[s.dailyArt, { height: Math.round(Math.min(230, Math.max(120, width * 0.3))) }]} contentFit="cover" />
             <Text style={s.artCaption}>{ART[daily.art].caption}</Text>
             <View style={s.quoteRow}>
               <Portrait source={author.portrait} size={44} />

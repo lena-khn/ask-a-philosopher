@@ -12,9 +12,16 @@ export const supabase = createClient(url, key, {
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false,
+    // PKCE for "Continue with Google"; on the web the page picks up ?code=… itself when Google sends people back.
+    flowType: 'pkce',
+    detectSessionInUrl: Platform.OS === 'web',
   },
 });
+
+// Web: once the sign-in code Google sent back (?code=…) has been used, take it out of the address bar.
+if (Platform.OS === 'web' && typeof window !== 'undefined' && /[?&]code=/.test(window.location.search)) {
+  supabase.auth.getSession().finally(() => window.history.replaceState(null, '', window.location.pathname));
+}
 
 // Only refresh the session while the app is in the foreground (recommended for React Native).
 if (Platform.OS !== 'web') {

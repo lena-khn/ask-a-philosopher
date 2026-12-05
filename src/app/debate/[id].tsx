@@ -3,7 +3,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
 import { SendInput } from '@/components/send-input';
@@ -11,6 +10,7 @@ import { AITag, ErrorCard, LockIcon, PlusIcon, Preparing, SendIcon, Sheet, Sourc
 import { BackCircle, GradientButton } from '@/components/figma';
 import { Portrait } from '@/components/ui';
 import { byId } from '@/data/philosophers';
+import { useScreenInsets } from '@/lib/layout';
 import { useProfile } from '@/lib/profile';
 
 import { debateReply, debateRound, errorText, saveSession, useSession, type DebateSession } from '@/lib/sessions';
@@ -20,7 +20,7 @@ import { colors, fonts } from '@/theme/tokens';
 export default function DebateScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = useSession<DebateSession>('debate', id);
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const profile = useProfile();
   const { session } = useAuth();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);

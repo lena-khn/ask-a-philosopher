@@ -2,19 +2,19 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BookCover, HeaderBar, TONE_ORDER } from '@/components/figma';
 import { DotGrid } from '@/components/ui';
 import { BOOKS, loadBook, sectionOf } from '@/data/books';
 import { byId } from '@/data/philosophers';
 import { getBookmarks, getHighlights, timeAgo, type Bookmark, type Highlight } from '@/lib/highlights';
+import { useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 type Item = { bookId: string; paragraph: number; createdAt: number; quote: string; color?: string };
 
 export default function Saved() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [tab, setTab] = useState<'highlights' | 'bookmarks'>('highlights');
   const [hl, setHl] = useState<Highlight[]>([]);
   const [bm, setBm] = useState<Bookmark[]>([]);

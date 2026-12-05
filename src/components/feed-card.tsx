@@ -11,6 +11,7 @@ import { Portrait } from '@/components/ui';
 import { BOOKS } from '@/data/books';
 import { ART } from '@/data/daily';
 import type { FeedItem } from '@/data/feed';
+import { feedArt } from '@/data/feed-art';
 import { byId } from '@/data/philosophers';
 import { newSymposium } from '@/lib/sessions';
 import { cardGradient, colors, fonts } from '@/theme/tokens';
@@ -26,10 +27,24 @@ const LABEL: Record<FeedItem['kind'], string> = {
   spotlight: 'PHILOSOPHER',
 };
 
-function Card({ children, onPress, label }: { children: React.ReactNode; onPress?: () => void; label: string }) {
+type Art = ReturnType<typeof feedArt>;
+
+/** A painting across the top of a card, fading into it, with the painting's credit. */
+function Banner({ art, height = 150 }: { art: Art; height?: number }) {
   return (
-    <Pressable accessibilityRole={onPress ? 'button' : undefined} onPress={onPress} style={({ pressed }) => [{ marginHorizontal: 22, marginTop: 16 }, pressed && onPress && { opacity: 0.9 }]}>
+    <View style={[s.banner, { height }]}>
+      <Image source={art.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+      <LinearGradient colors={['rgba(20,20,20,0)', 'rgba(20,20,20,0.9)']} locations={[0.45, 1]} style={StyleSheet.absoluteFill} />
+      <Text style={s.bannerCredit} numberOfLines={1}>{art.credit}</Text>
+    </View>
+  );
+}
+
+function Card({ children, onPress, label, art, artHeight }: { children: React.ReactNode; onPress?: () => void; label: string; art?: Art; artHeight?: number }) {
+  return (
+    <Pressable accessibilityRole={onPress ? 'button' : undefined} onPress={onPress} style={({ pressed }) => [s.outer, pressed && onPress && { opacity: 0.9 }]}>
       <LinearGradient {...cardGradient} style={s.card}>
+        {art ? <Banner art={art} height={artHeight} /> : null}
         <Text style={s.label}>{label}</Text>
         {children}
       </LinearGradient>
@@ -71,7 +86,7 @@ export const FeedCard = memo(function FeedCard({ item }: { item: FeedItem }) {
       );
     case 'idea':
       return (
-        <Card label={`${LABEL.idea} · ${item.school.toUpperCase()}`} onPress={() => openChat(item.authorId)}>
+        <Card label={`${LABEL.idea} · ${item.school.toUpperCase()}`} onPress={() => openChat(item.authorId)} art={feedArt(item.authorId, item.key)}>
           <Text style={s.title}>{item.title}</Text>
           <Text style={s.body}>{item.body}</Text>
           <Who id={item.authorId} />
@@ -80,19 +95,30 @@ export const FeedCard = memo(function FeedCard({ item }: { item: FeedItem }) {
       );
     case 'fact':
       return (
-        <Card label={LABEL.fact} onPress={() => router.push({ pathname: '/philosopher/[id]', params: { id: item.authorId } })}>
+        <Card label={LABEL.fact} onPress={() => router.push({ pathname: '/philosopher/[id]', params: { id: item.authorId } })} art={feedArt(item.authorId, item.key)} artHeight={120}>
           <Text style={s.body}>{item.body}</Text>
           <Who id={item.authorId} />
         </Card>
       );
-    case 'question':
+    case 'question': {
+      // The question sits on a painting, darkened so the words stay easy to read.
+      const art = feedArt(item.authorId, item.key);
       return (
-        <Card label={LABEL.question} onPress={() => openChat(item.authorId)}>
-          <Text style={s.question}>{item.question}</Text>
-          <Who id={item.authorId} sub={item.authorId === 'wollstonecraft' ? 'Think it through with her' : 'Think it through with him'} />
-          <Text style={s.link}>Talk it over →</Text>
-        </Card>
+        <Pressable accessibilityRole="button" onPress={() => openChat(item.authorId)} style={({ pressed }) => [s.outer, pressed && { opacity: 0.9 }]}>
+          <View style={s.questionCard}>
+            <Image source={art.image} style={StyleSheet.absoluteFill} contentFit="cover" />
+            <LinearGradient colors={['rgba(12,12,12,0.25)', 'rgba(12,12,12,0.8)', 'rgba(12,12,12,0.96)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
+            <Text style={[s.label, { color: 'rgba(255,255,255,0.75)' }]}>{LABEL.question}</Text>
+            <Text style={s.question}>{item.question}</Text>
+            <Who id={item.authorId} sub={item.authorId === 'wollstonecraft' ? 'Think it through with her' : 'Think it through with him'} />
+            <View style={s.questionFoot}>
+              <Text style={s.link}>Talk it over →</Text>
+              <Text style={s.credit} numberOfLines={1}>{art.credit}</Text>
+            </View>
+          </View>
+        </Pressable>
       );
+    }
     case 'debate': {
       const a = byId(item.a.id);
       const b = byId(item.b.id);
@@ -144,7 +170,7 @@ export const FeedCard = memo(function FeedCard({ item }: { item: FeedItem }) {
       const p = byId(item.authorId);
       if (!p) return null;
       return (
-        <Card label={LABEL.spotlight} onPress={() => router.push({ pathname: '/philosopher/[id]', params: { id: p.id } })}>
+        <Card label={LABEL.spotlight} onPress={() => router.push({ pathname: '/philosopher/[id]', params: { id: p.id } })} art={feedArt(p.id, item.key)} artHeight={130}>
           <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
             <Portrait source={p.portrait} size={72} />
             <View style={{ flex: 1 }}>
@@ -161,6 +187,12 @@ export const FeedCard = memo(function FeedCard({ item }: { item: FeedItem }) {
 });
 
 const s = StyleSheet.create({
+  outer: { marginHorizontal: 22, marginTop: 16 },
+  banner: { marginHorizontal: -22, marginTop: -20, marginBottom: 4, justifyContent: 'flex-end', alignItems: 'flex-end', paddingHorizontal: 12, paddingBottom: 8 },
+  bannerCredit: { fontFamily: fonts.italic, fontSize: 11, color: 'rgba(255,255,255,0.6)' },
+  questionCard: { borderRadius: 15, borderWidth: 1, borderColor: '#313131', overflow: 'hidden', minHeight: 290, justifyContent: 'flex-end', paddingHorizontal: 22, paddingTop: 22, paddingBottom: 18, gap: 12, backgroundColor: '#141414' },
+  questionFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  credit: { flexShrink: 1, fontFamily: fonts.italic, fontSize: 11, color: 'rgba(255,255,255,0.5)', textAlign: 'right' },
   card: { borderRadius: 15, borderWidth: 1, borderColor: '#313131', paddingHorizontal: 22, paddingTop: 20, paddingBottom: 20, gap: 12, overflow: 'hidden' },
   label: { fontFamily: fonts.medium, fontSize: 12, letterSpacing: 1.4, color: '#8C8C8C' },
   title: { fontFamily: fonts.serif, fontSize: 19, lineHeight: 24, color: '#fff' },

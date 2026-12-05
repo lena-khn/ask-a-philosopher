@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AuthScreen } from '@/components/auth-header';
 import { GradientButton } from '@/components/figma';
 import { Field, Notice, isEmail } from '@/components/forms';
+import { GoogleButton } from '@/components/google-button';
 import { supabase } from '@/lib/supabase';
 import { friendlyAuthError } from '@/state/auth';
 import { colors, fonts } from '@/theme/tokens';
@@ -38,6 +39,7 @@ export default function SignIn() {
         footer={
           <>
             <GradientButton label={busy ? 'Logging in…' : 'Log in'} onPress={submit} disabled={busy} />
+            <GoogleButton onError={(m) => setFormError(m && friendlyAuthError(m))} />
             <Text style={s.switch} onPress={() => router.replace('/sign-up')}>
               New here? <Text style={s.switchLink}>Create an account</Text>
             </Text>

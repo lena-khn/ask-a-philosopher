@@ -12,12 +12,11 @@ import {
   StyleSheet,
   Text,
   View,
-  useWindowDimensions,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useContentWidth, useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 type Slide = {
@@ -89,8 +88,8 @@ const MORE = 30 - SLIDES.length;
 const FACE = 54;
 
 export default function Welcome() {
-  const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const insets = useScreenInsets();
+  const { width, height } = useContentWidth();
   const pager = useRef<ComponentRef<typeof ScrollView>>(null);
   const [index, setIndex] = useState(0);
   // While a tap on the strip is scrolling the pager, ignore the in-between pages it passes.

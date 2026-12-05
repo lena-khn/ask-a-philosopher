@@ -2,7 +2,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { DotGrid, Portrait } from '@/components/ui';
@@ -12,6 +11,7 @@ import { BOOKS } from '@/data/books';
 import { FACTS, IDEAS } from '@/data/feed';
 import { SCHOOL, byId } from '@/data/philosophers';
 import { loadConversation, type ChatMsg } from '@/lib/chat';
+import { useScreenInsets } from '@/lib/layout';
 import { archiveChat } from '@/lib/notebook';
 import { toggleFavourite, useProfile } from '@/lib/profile';
 import { newDebate, newMentor } from '@/lib/sessions';
@@ -78,7 +78,7 @@ export default function PhilosopherStart() {
   const { id, start } = useLocalSearchParams<{ id: string; start?: string }>();
   const p = byId(id);
   const profile = useProfile();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [past, setPast] = useState<{ count: number; last?: ChatMsg }>({ count: 0 });
   // Reload whenever this page comes back into view (the React Compiler memoizes this callback on `id`).
   useFocusEffect(() => {

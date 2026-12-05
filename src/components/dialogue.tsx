@@ -4,7 +4,6 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
 
 import { Avatar } from '@/components/avatar';
@@ -13,6 +12,7 @@ import { Portrait } from '@/components/ui';
 import { BOOKS } from '@/data/books';
 import { byId, SCHOOL } from '@/data/philosophers';
 import { KIND_LABEL, type Source } from '@/lib/chat';
+import { useScreenInsets } from '@/lib/layout';
 import { useProfile } from '@/lib/profile';
 import { ROMAN, type Summary } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
@@ -76,7 +76,7 @@ export function SourceLine({ source, style }: { source?: Source; style?: object 
 
 /** Bottom sheet with backdrop and handle (same look as the reader's sheets). */
 export function Sheet({ onClose, children, style, scroll = true }: { onClose: () => void; children: ReactNode; style?: ViewStyle; scroll?: boolean }) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   return (
     <KeyboardAvoidingView behavior="padding" style={[StyleSheet.absoluteFill, { justifyContent: 'flex-end' }]}>
       <Pressable accessibilityLabel="Close" onPress={onClose} style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.62)' }]} />

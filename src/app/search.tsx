@@ -6,7 +6,6 @@ import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { BackCircle, BookCover, SearchIcon, TONE_ORDER } from '@/components/figma';
@@ -16,6 +15,7 @@ import { IDEAS } from '@/data/feed';
 import { PHILOSOPHERS, SCHOOL, byId } from '@/data/philosophers';
 import { listConversations, type ConversationSummary } from '@/lib/chat';
 import { getHighlights, type Highlight } from '@/lib/highlights';
+import { useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 const RECENT_KEY = 'recentSearches';
@@ -66,7 +66,7 @@ function snippet(text: string, words: string[]) {
 }
 
 export default function Search() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const params = useLocalSearchParams<{ q?: string }>();
   const [q, setQ] = useState(params.q ?? '');
   const [filter, setFilter] = useState<Filter>('All');

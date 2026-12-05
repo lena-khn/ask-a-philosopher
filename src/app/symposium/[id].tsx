@@ -5,7 +5,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { AITag, ErrorCard, Eyebrow, Preparing, SIDE_COLORS, Sheet, SourceLine } from '@/components/dialogue';
@@ -27,6 +26,7 @@ import {
   type Speech,
   type Symposium,
 } from '@/lib/sessions';
+import { useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 const inFlight = new Set<string>();
@@ -104,7 +104,7 @@ function SpeechView({ x, color, right }: { x: Speech; color: string; right: bool
 export default function SymposiumLive() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = useSession<Symposium>('symposium', id);
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);

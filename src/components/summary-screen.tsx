@@ -4,7 +4,6 @@ import * as Clipboard from 'expo-clipboard';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { AITag, ErrorCard, Painting, SummaryBody } from '@/components/dialogue';
@@ -12,6 +11,7 @@ import { DarkButton, GradientButton, HeaderBar, SmallIconCircle, type PaintingKe
 import { SkeletonLines } from '@/components/skeleton';
 import { DotGrid } from '@/components/ui';
 import { byId } from '@/data/philosophers';
+import { useScreenInsets } from '@/lib/layout';
 import { saveToNotebook, useNotes } from '@/lib/notebook';
 import { errorText, ROMAN, type Summary } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
@@ -57,7 +57,7 @@ export function SummaryScreen({
   generate: () => Promise<unknown>;
   footer?: ReactNode;
 }) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [copied, setCopied] = useState(false);

@@ -2,10 +2,10 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BackCircle } from '@/components/figma';
 import { DotGrid } from '@/components/ui';
+import { useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 export function AuthHeader({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -20,7 +20,7 @@ export function AuthHeader({ title, subtitle }: { title: string; subtitle?: stri
 
 /** Full auth screen: header + form at the top, actions pinned to the bottom (Figma y≈633). */
 export function AuthScreen({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: ReactNode; footer: ReactNode }) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   return (
     <KeyboardAvoidingView behavior="padding" style={s.screen}>
       <DotGrid />

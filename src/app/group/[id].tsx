@@ -2,7 +2,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Sheet } from '@/components/dialogue';
@@ -14,11 +13,12 @@ import { byId } from '@/data/philosophers';
 
 import { BusyError, LimitReachedError, makeMsg } from '@/lib/chat';
 import { GROUP_DAILY_REPLIES, LIMITS_ON, deleteGroup, getGroup, groupReply, loadGroupMessages, repliesUsedToday, saveGroupMessages, secondWord, updateGroup, type Group, type GroupMsg } from '@/lib/groups';
+import { useScreenInsets } from '@/lib/layout';
 import { colors, fonts } from '@/theme/tokens';
 
 export default function GroupChat() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   // undefined = still loading, null = no such group.
   const [group, setGroup] = useState<Group | null | undefined>(undefined);
   const [msgs, setMsgs] = useState<GroupMsg[]>([]);

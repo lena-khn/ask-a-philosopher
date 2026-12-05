@@ -1,18 +1,18 @@
 // Notebook — one saved reflection or summary, in full (private to you).
 import { router, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LockIcon } from '@/components/dialogue';
 import { DarkButton, HeaderBar } from '@/components/figma';
 import { NotebookList } from '@/components/notebook-list';
 import { DotGrid } from '@/components/ui';
+import { useScreenInsets } from '@/lib/layout';
 import { deleteNote, useNotes } from '@/lib/notebook';
 import { colors, fonts } from '@/theme/tokens';
 
 export default function Notebook() {
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const notes = useNotes();
   const note = id ? notes.find((n) => n.id === id) : undefined;
 
