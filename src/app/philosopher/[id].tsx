@@ -1,7 +1,7 @@
 // Philosopher start page — matches Figma "Private conversations" start screens (87:125807).
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { DotGrid, Portrait } from '@/components/ui';
@@ -9,6 +9,7 @@ import { Sheet } from '@/components/dialogue';
 import { BackCircle, BookCover, GradientButton, TONE_ORDER } from '@/components/figma';
 import { BOOKS } from '@/data/books';
 import { FACTS, IDEAS } from '@/data/feed';
+import { PROTECTED_BOOKS, findBookUrl } from '@/data/protected-books';
 import { SCHOOL, byId } from '@/data/philosophers';
 import { loadConversation, type ChatMsg } from '@/lib/chat';
 import { useScreenInsets } from '@/lib/layout';
@@ -199,7 +200,30 @@ export default function PhilosopherStart() {
             </Pressable>
           ))}
         </ScrollView>
-        {books.length === 0 && <Text style={s.aboutBody}>No free texts of {p.short} in the library yet — answers rely on documented teaching and are marked as such.</Text>}
+        {books.length === 0 && !PROTECTED_BOOKS[p.id] && <Text style={s.aboutBody}>No free texts of {p.short} in the library yet — answers rely on documented teaching and are marked as such.</Text>}
+        {PROTECTED_BOOKS[p.id] && (
+          <>
+            <Text style={s.h2}>Find {p.short}’s books</Text>
+            <Text style={s.aboutBody}>{PROTECTED_BOOKS[p.id].why}</Text>
+            <View style={s.findList}>
+              {PROTECTED_BOOKS[p.id].books.map((b, i, all) => (
+                <Pressable
+                  key={b.title}
+                  accessibilityRole="link"
+                  accessibilityLabel={`Find ${b.title} on Open Library`}
+                  onPress={() => Linking.openURL(findBookUrl(b.title, p.name)).catch(() => {})}
+                  style={({ pressed }) => [s.findRow, i === all.length - 1 && { borderBottomWidth: 0 }, pressed && { opacity: 0.7 }]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.findTitle}>{b.title}</Text>
+                    {!!b.note && <Text style={s.findNote}>{b.note}</Text>}
+                  </View>
+                  <Text style={s.findLink}>Find ↗</Text>
+                </Pressable>
+              ))}
+            </View>
+            <Text style={s.findNote}>Opens Open Library, a free non-profit library catalogue: borrow the book or see where to buy it.</Text>
+          </>
+        )}
 
         <Text style={[s.footer, { marginTop: 28 }]}>Private chats are never visible to anyone else.</Text>
       </ScrollView>
@@ -334,6 +358,11 @@ const s = StyleSheet.create({
   favText: { fontFamily: fonts.semibold, fontSize: 12.5, color: '#E6E6E6' },
   h2: { fontFamily: fonts.semibold, fontSize: 17, color: '#fff', marginTop: 30, marginBottom: 10 },
   about: { fontFamily: fonts.medium, fontSize: 13.5, color: colors.gold },
+  findList: { marginTop: 12, borderRadius: 14, borderWidth: 1, borderColor: '#2A2A2A', backgroundColor: '#141414', paddingHorizontal: 14 },
+  findRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#232323' },
+  findTitle: { fontFamily: fonts.medium, fontSize: 14.5, color: '#fff' },
+  findNote: { fontFamily: fonts.italic, fontSize: 12, lineHeight: 17, color: colors.textMuted, marginTop: 6 },
+  findLink: { fontFamily: fonts.semibold, fontSize: 13, color: colors.gold },
   aboutBody: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21, color: colors.textSecondary, marginTop: 6 },
   idea: { backgroundColor: '#161616', borderRadius: 14, borderWidth: 1, borderColor: '#262626', padding: 14, marginBottom: 10 },
   ideaTitle: { fontFamily: fonts.serif, fontSize: 17, color: '#fff' },

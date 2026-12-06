@@ -1,44 +1,41 @@
-// Paintings shown on Home "Discover" cards, so the feed isn't only text.
-// Each thinker gets public-domain paintings that fit their time, place or ideas (the same images
-// as the book covers; credits in image-credits.md). The card always prints the painting's credit,
-// so a mood picture is never passed off as a portrait of the person.
+// Pictures shown on Home "Discover" cards, so the feed isn't only text.
+// Each thinker gets the same famous images as their book covers: their well-known portrait or bust,
+// or artwork long tied to them (credits in image-credits.md). Thinkers with no authentic likeness
+// (Ibn Sina, al-Ghazali) and modern thinkers whose portraits are not public domain get a general
+// image of ancient philosophy instead of an invented face. The card always prints the credit.
 import { COVER_ART, type CoverArtKey } from './covers';
 
 const BY_THINKER: Record<string, CoverArtKey[]> = {
-  socrates: ['death', 'athens'],
-  plato: ['athens', 'mosaic'],
-  aristotle: ['aristotle', 'athens'],
-  alexander: ['issus', 'darius'],
-  epictetus: ['mosaic', 'pericles'],
-  'marcus-aurelius': ['lastwords', 'marcus'],
-  seneca: ['pericles', 'homer'],
-  nietzsche: ['wanderer', 'storm', 'chalk'],
-  'ibn-sina': ['astronomer', 'geographer'],
-  buddha: ['meditation', 'moon'],
-  'lao-tzu': ['fankuan'],
-  confucius: ['fankuan'],
+  socrates: ['socrates', 'death'],
+  plato: ['plato', 'athens', 'academy'],
+  aristotle: ['aristotleBust', 'aristotle'],
+  alexander: ['alexander'],
+  epictetus: ['epictetus'],
+  'marcus-aurelius': ['marcus', 'marcusRelief', 'lastwords'],
+  seneca: ['seneca'],
+  nietzsche: ['nietzsche1882', 'wanderer', 'nietzscheMunch'],
+  buddha: ['buddha'],
+  'lao-tzu': ['laozi'],
+  confucius: ['confucius', 'confuciusTang'],
   diogenes: ['diogenes'],
-  epicurus: ['primavera', 'parnassus'],
-  kant: ['astronomer', 'geographer'],
-  schopenhauer: ['isle', 'melencolia'],
-  descartes: ['meditation', 'astronomer'],
-  kierkegaard: ['monk', 'abbey'],
-  'al-ghazali': ['meditation', 'astronomer'],
-  'ibn-rushd': ['athens'],
-  machiavelli: ['goodgov', 'sanromano'],
-  musashi: ['moon', 'monk'],
-  spinoza: ['geographer', 'meditation'],
-  locke: ['airpump'],
-  camus: ['icarus', 'desolation'],
-  bacon: ['airpump', 'geographer'],
-  napoleon: ['arcole', 'alps', 'sphinx'],
-  emerson: ['oxbow', 'kindred'],
-  jung: ['nightmare', 'melencolia'],
-  wollstonecraft: ['sabine', 'horatii'],
+  epicurus: ['athens'],
+  kant: ['kant', 'kant1790'],
+  schopenhauer: ['schopenhauer', 'schopenhauerRuhl'],
+  descartes: ['descartes'],
+  kierkegaard: ['kierkegaard'],
+  'ibn-rushd': ['averroes'],
+  machiavelli: ['machiavelli'],
+  musashi: ['musashi'],
+  spinoza: ['spinoza'],
+  locke: ['locke'],
+  bacon: ['bacon', 'novumOrganum'],
+  napoleon: ['napoleonArcole', 'napoleonAlps', 'napoleonSphinx'],
+  emerson: ['emerson'],
+  wollstonecraft: ['wollstonecraft', 'wollstonecraft1790'],
 };
-const FALLBACK: CoverArtKey[] = ['moon', 'monk', 'wanderer', 'parnassus'];
+const FALLBACK: CoverArtKey[] = ['athens', 'academy'];
 
-/** A painting for a card about this thinker; `seed` (the card's key) picks among their paintings. */
+/** A picture for a card about this thinker; `seed` (the card's key) picks among their pictures. */
 export function feedArt(thinkerId: string, seed: string) {
   const list = BY_THINKER[thinkerId] ?? FALLBACK;
   let h = 0;

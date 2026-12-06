@@ -16,8 +16,8 @@
     "author": "epictetus",
     "translator": "Thomas Wentworth Higginson",
     "year": "1865",
-    "paragraphCount": 142,
-    "minutes": 37
+    "paragraphCount": 137,
+    "minutes": 32
   },
   {
     "id": "apology",
@@ -46,7 +46,7 @@
     "author": "lao-tzu",
     "translator": "James Legge",
     "year": "1891",
-    "paragraphCount": 292,
+    "paragraphCount": 291,
     "minutes": 46
   },
   {
@@ -56,7 +56,7 @@
     "author": "nietzsche",
     "translator": "Helen Zimmern",
     "year": "1906",
-    "paragraphCount": 371,
+    "paragraphCount": 365,
     "minutes": 272
   }
 ]

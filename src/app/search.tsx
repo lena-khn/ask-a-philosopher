@@ -16,6 +16,7 @@ import { PHILOSOPHERS, SCHOOL, byId } from '@/data/philosophers';
 import { listConversations, type ConversationSummary } from '@/lib/chat';
 import { getHighlights, type Highlight } from '@/lib/highlights';
 import { useScreenInsets } from '@/lib/layout';
+import { supabase } from '@/lib/supabase';
 import { colors, fonts } from '@/theme/tokens';
 
 const RECENT_KEY = 'recentSearches';
@@ -41,26 +42,74 @@ function verifiedQuote(q: (typeof QUOTES)[number]) {
 
 type Passage = { bookId: string; title: string; authorId: string; paragraph: number; text: string };
 
-function searchPassages(words: string[], limit = 12): { list: Passage[]; total: number } {
-  const list: Passage[] = [];
-  let total = 0;
+// Words that say nothing about what someone is looking for ("what is the meaning of life" → meaning, life).
+const STOP = new Set(
+  'a an and are as at be but by can do does for from how i if in into is it its me my of on or should so than that the their them then there these this to was we what when where which who why will with would you your about'.split(' '),
+);
+const escapeRe = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The search, ready to match: the whole phrase, its meaningful words, and a pattern for each word. */
+function terms(q: string) {
+  const all = q
+    .trim()
+    .toLowerCase()
+    .replace(/[“”"‘’.,!?;:()]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+  const kept = all.filter((w) => !STOP.has(w));
+  // "virtues" finds "virtue"; short words ("is", "us") and "-ss" words ("happiness") stay as typed.
+  const words = (kept.length ? kept : all).map((w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
+  // Each word must start a word in the text: "art" finds "artist" but not "heart".
+  const res = words.map((w) => new RegExp(`(?:^|[^a-z0-9\\u00C0-\\u024F])${escapeRe(w)}`, 'i'));
+  return { phrase: all.join(' '), words, res };
+}
+type Terms = ReturnType<typeof terms>;
+
+/**
+ * How well an item matches: 0 unless every word appears somewhere. Words in its name or title count
+ * most, and the exact phrase there counts most of all.
+ */
+function score(t: Terms, primary: string, secondary = ''): number {
+  if (!t.words.length) return 0;
+  const p = primary.toLowerCase();
+  const s2 = secondary.toLowerCase();
+  let sc = 0;
+  for (const re of t.res) {
+    if (re.test(p)) sc += 20;
+    else if (re.test(s2)) sc += 5;
+    else return 0;
+  }
+  if (t.phrase.length > 2 && p.includes(t.phrase)) sc += p.startsWith(t.phrase) ? 150 : 100;
+  else if (t.phrase.length > 2 && s2.includes(t.phrase)) sc += 30;
+  return sc;
+}
+function ranked<T>(items: T[], f: (x: T) => number): T[] {
+  return items
+    .map((x) => ({ x, s: f(x) }))
+    .filter((v) => v.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .map((v) => v.x);
+}
+
+/** Passages in the books on this phone, best first (the exact phrase first). */
+function searchPassages(t: Terms, limit = 12): { list: Passage[]; total: number } {
+  const hits: { p: Passage; s: number }[] = [];
   for (const meta of BOOKS) {
     const book = loadBook(meta.id); // bundled books and any book opened this session
     if (!book) continue;
     book.paragraphs.forEach((p, i) => {
       if (!('p' in p)) return;
-      const t = p.p.toLowerCase();
-      if (words.every((w) => t.includes(w))) {
-        total++;
-        if (list.length < limit) list.push({ bookId: meta.id, title: meta.title, authorId: meta.author, paragraph: i, text: p.p });
-      }
+      const s = score(t, p.p);
+      if (s > 0) hits.push({ p: { bookId: meta.id, title: meta.title, authorId: meta.author, paragraph: i, text: p.p }, s });
     });
   }
-  return { list, total };
+  hits.sort((a, b) => b.s - a.s);
+  return { list: hits.slice(0, limit).map((h) => h.p), total: hits.length };
 }
 
-function snippet(text: string, words: string[]) {
-  const i = text.toLowerCase().indexOf(words[0] ?? '');
+function snippet(text: string, t: Terms) {
+  const m = t.res.length ? t.res[0].exec(text) : null;
+  const i = m ? m.index : 0;
   const start = Math.max(0, i - 60);
   return (start > 0 ? '…' : '') + text.slice(start, start + 170) + (text.length > start + 170 ? '…' : '');
 }
@@ -90,22 +139,58 @@ export default function Search() {
     remember(term);
   };
 
-  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean).map((w) => w.replace(/s$/, ''));
-  const has = (text: string) => words.length > 0 && words.every((w) => text.toLowerCase().includes(w));
-
-  const concept = useMemo(() => IDEAS.find((i) => has(`${i.title} ${i.school}`)) ?? IDEAS.find((i) => has(`${i.title} ${i.school} ${i.body}`)), [q]); // eslint-disable-line react-hooks/exhaustive-deps
-  const people = useMemo(() => PHILOSOPHERS.filter((p) => has(`${p.name} ${SCHOOL[p.id]} ${(p.tags ?? []).join(' ')} ${p.tagline}`)), [q]); // eslint-disable-line react-hooks/exhaustive-deps
+  const t = useMemo(() => terms(q), [q]);
+  const words = t.words;
+  const concept = useMemo(() => ranked(IDEAS, (i) => score(t, i.title, `${i.school} ${i.body}`))[0], [t]);
+  const people = useMemo(() => ranked(PHILOSOPHERS, (p) => score(t, p.name, `${SCHOOL[p.id]} ${(p.tags ?? []).join(' ')} ${p.tagline}`)), [t]);
   const books = useMemo(
-    () => BOOKS.filter((b) => has(`${b.title} ${b.writtenBy ?? ''} ${b.translator ?? ''} ${b.featuring.map((f) => `${byId(f)?.name} ${(byId(f)?.tags ?? []).join(' ')}`).join(' ')}`)).slice(0, 12),
-    [q], // eslint-disable-line react-hooks/exhaustive-deps
+    () =>
+      ranked(BOOKS, (b) =>
+        score(t, `${b.title} ${b.writtenBy ?? ''} ${byId(b.author)?.name ?? ''}`, `${b.translator ?? ''} ${b.featuring.map((f) => `${byId(f)?.name} ${(byId(f)?.tags ?? []).join(' ')}`).join(' ')}`),
+      ).slice(0, 12),
+    [t],
   );
-  const passages = useMemo(() => (words.length ? searchPassages(words) : { list: [], total: 0 }), [q]); // eslint-disable-line react-hooks/exhaustive-deps
+  const local = useMemo(() => (words.length ? searchPassages(t) : { list: [], total: 0 }), [t, words.length]);
+
+  // Every book in the library, searched on the server (a moment after typing stops).
+  const [remote, setRemote] = useState<{ q: string; list: Passage[] }>({ q: '', list: [] });
+  useEffect(() => {
+    const term = q.trim();
+    if (term.length < 3) return;
+    const timer = setTimeout(() => {
+      supabase
+        .rpc('search_all_passages', { p_query: term, p_limit: 20 })
+        .then(({ data }) => {
+          const rows = (data ?? []) as { book_id: string; paragraph: number; content: string }[];
+          const list = rows.flatMap((r) => {
+            const meta = BOOKS.find((b) => b.id === r.book_id);
+            return meta ? [{ bookId: r.book_id, title: meta.title, authorId: meta.author, paragraph: r.paragraph, text: r.content }] : [];
+          });
+          setRemote({ q: term, list });
+        });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [q]);
+
+  // The exact phrase on this phone first, then the server's best matches, then the rest.
+  const passages = useMemo(() => {
+    const server = remote.q === q.trim() ? remote.list : [];
+    const phrase = local.list.filter((p) => t.phrase.length > 2 && p.text.toLowerCase().includes(t.phrase));
+    const seen = new Set<string>();
+    const list = [...phrase, ...server, ...local.list].filter((p) => {
+      const k = `${p.bookId}:${p.paragraph}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    return { list, total: Math.max(list.length, local.total) };
+  }, [remote, local, q, t]);
   const fromYou = useMemo(
     () => ({
-      hl: mine.hl.filter((h) => has(h.quote)).slice(0, 4),
-      chats: mine.chats.filter((c) => has(`${byId(c.philosopherId)?.name} ${c.last.text}`)).slice(0, 4),
+      hl: mine.hl.filter((h) => score(t, h.quote) > 0).slice(0, 4),
+      chats: mine.chats.filter((c) => score(t, `${byId(c.philosopherId)?.name} ${c.last.text}`) > 0).slice(0, 4),
     }),
-    [q, mine], // eslint-disable-line react-hooks/exhaustive-deps
+    [t, mine],
   );
   const show = (f: Filter) => filter === 'All' || filter === f;
   const nothing = words.length > 0 && !concept && !people.length && !books.length && !passages.list.length && !fromYou.hl.length && !fromYou.chats.length;
@@ -229,7 +314,7 @@ export default function Search() {
                     <BookCover width={30} title={p.title} author={byId(p.authorId)?.name ?? ''} edition="" tone={TONE_ORDER[BOOKS.findIndex((b) => b.id === p.bookId) % TONE_ORDER.length]} bookId={p.bookId} />
                     <View style={{ flex: 1 }}>
                       <Text style={s.rowTitle} numberOfLines={1}>{p.title}</Text>
-                      <Text style={s.passage} numberOfLines={3}>{snippet(p.text, words)}</Text>
+                      <Text style={s.passage} numberOfLines={3}>{snippet(p.text, t)}</Text>
                     </View>
                   </Pressable>
                 ))}

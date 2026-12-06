@@ -56,12 +56,22 @@ function devServer() {
   return host ? `http://${host}` : null;
 }
 
+// Bump when the library's text changes (e.g. ads and e-book notes cleaned out), so phones fetch the
+// new copy instead of reading the one they saved; the old copy is deleted on the way.
+const EDITION = 2;
+const savedName = (id: string, edition = EDITION) => (edition === 1 ? `library-${id}.json` : `library-e${edition}-${id}.json`);
+
 async function readCached(id: string): Promise<Book | null> {
   if (Platform.OS === 'web') return null;
   try {
     const { File, Paths } = await import('expo-file-system');
-    const f = new File(Paths.document, `library-${id}.json`);
-    return f.exists ? (JSON.parse(await f.text()) as Book) : null;
+    const f = new File(Paths.document, savedName(id));
+    if (f.exists) return JSON.parse(await f.text()) as Book;
+    for (let e = 1; e < EDITION; e++) {
+      const old = new File(Paths.document, savedName(id, e));
+      if (old.exists) old.delete();
+    }
+    return null;
   } catch {
     return null;
   }
@@ -70,7 +80,7 @@ async function writeCached(id: string, raw: string) {
   if (Platform.OS === 'web') return;
   try {
     const { File, Paths } = await import('expo-file-system');
-    const f = new File(Paths.document, `library-${id}.json`);
+    const f = new File(Paths.document, savedName(id));
     f.write(raw);
   } catch {
     /* no space or not available — the book will simply be downloaded again */
@@ -78,6 +88,12 @@ async function writeCached(id: string, raw: string) {
 }
 
 const pending = new Map<string, Promise<Book | undefined>>();
+
+/** The catalogue's title, author and featured thinkers win over the copy inside a downloaded file. */
+function withMeta(id: string, book: Book): Book {
+  const meta = BOOKS.find((b) => b.id === id);
+  return meta ? { ...book, ...meta } : book;
+}
 
 /** Any book: bundled → saved on the phone → downloaded (then saved for offline reading). */
 export function getBook(id: string): Promise<Book | undefined> {
@@ -95,8 +111,9 @@ export function getBook(id: string): Promise<Book | undefined> {
 async function fetchBook(id: string): Promise<Book | undefined> {
   const cached = await readCached(id);
   if (cached) {
-    cache.set(id, cached);
-    return cached;
+    const book = withMeta(id, cached);
+    cache.set(id, book);
+    return book;
   }
   const sources = [devServer() && `${devServer()}/library/${id}.json`, `${STORAGE}/${id}.json`].filter(Boolean) as string[];
   for (const url of sources) {
@@ -104,7 +121,7 @@ async function fetchBook(id: string): Promise<Book | undefined> {
       const res = await fetch(url);
       if (!res.ok) continue;
       const raw = await res.text();
-      const book = JSON.parse(raw) as Book;
+      const book = withMeta(id, JSON.parse(raw) as Book);
       cache.set(id, book);
       writeCached(id, raw);
       return book;
@@ -172,6 +189,39 @@ export function pagesOf(book: Book) {
 
 /** Short descriptions written for the book page (not quotations). */
 export const BOOK_INFO: Record<string, { summary: string; featuring?: string }> = {
+  // Books that are not simply the author speaking in his or her own voice say so.
+  'the-will-to-power-an-attempted-transvaluation-of-a-52914': {
+    summary:
+      'Not a book Nietzsche finished. After his collapse, his sister Elisabeth Förster-Nietzsche and Peter Gast arranged notes from his notebooks of the 1880s into this book and published it after his death. The words are his; the order, the title and the plan are theirs. Translated by Anthony M. Ludovici. Books I and II.',
+  },
+  'the-will-to-power-an-attempted-transvaluation-of-a-52915': {
+    summary:
+      'Not a book Nietzsche finished. After his collapse, his sister Elisabeth Förster-Nietzsche and Peter Gast arranged notes from his notebooks of the 1880s into this book and published it after his death. The words are his; the order, the title and the plan are theirs. Translated by Anthony M. Ludovici. Books III and IV.',
+  },
+  'der-wille-zur-macht-eine-auslegung-alles-geschehen-60360': {
+    summary:
+      'The German text of The Will to Power. Not a book Nietzsche finished: his sister Elisabeth Förster-Nietzsche and Peter Gast arranged it from his notebooks and published it after his death. The words are his; the order and the plan are theirs.',
+  },
+  'the-tragedies-of-seneca-translated-into-english-ve-57999': {
+    summary:
+      'Seneca’s plays, retelling Greek myths (Medea, Phaedra, Oedipus, Thyestes and others) in English verse by Frank Justus Miller. These are characters speaking, not Seneca giving his own views — for those, read his letters and dialogues.',
+  },
+  'two-tragedies-of-seneca-medea-and-the-daughters-of-46058': {
+    summary:
+      'Two of Seneca’s plays, Medea and The Daughters of Troy, in English verse by Ella Isabel Harris. These are characters speaking, not Seneca giving his own views — for those, read his letters and dialogues.',
+  },
+  'maria-or-the-wrongs-of-woman-134': {
+    summary:
+      'Mary Wollstonecraft’s unfinished novel, published after her death in 1798: a woman shut in an asylum by her husband. It is fiction — its characters speak, not Wollstonecraft — though it dramatises the injustices she argued against in A Vindication of the Rights of Woman.',
+  },
+  'mary-a-fiction-16357': {
+    summary:
+      'Mary Wollstonecraft’s first novel (1788), about a young woman of feeling trapped in a loveless marriage. It is fiction — its characters speak, not Wollstonecraft.',
+  },
+  'plutarch-life-of-alexander': {
+    summary:
+      'Plutarch’s life of Alexander the Great, written about four hundred years after Alexander’s death, from sources now lost. With Arrian’s Anabasis, it is one of the main ways we know what Alexander said and did. Translated by John Dryden and others, revised by Arthur Hugh Clough.',
+  },
   meditations: {
     summary:
       'Private notes Marcus Aurelius wrote to himself, many of them on campaign along the Danube. Short reminders on duty, mortality, difficult people and keeping a calm mind — never meant for publication.',
@@ -196,5 +246,9 @@ export const BOOK_INFO: Record<string, { summary: string; featuring?: string }> 
   'beyond-good-and-evil': {
     summary:
       'Nietzsche questions the hidden assumptions of philosophers and of morality itself, and calls for “free spirits” who dare to create their own values.',
+  },
+  'the-book-of-five-rings': {
+    summary:
+      'Musashi wrote these five scrolls (Earth, Water, Fire, Wind and Emptiness) in 1645, the year he died, for his students: on strategy, the sword, and a mind that does not stop. This is a new translation made for Ask a Philosopher with the help of AI, from the public-domain Japanese text printed in 1915.',
   },
 };

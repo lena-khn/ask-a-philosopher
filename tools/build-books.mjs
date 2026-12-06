@@ -6,6 +6,7 @@
 // as an internal reference and is never shown in the UI.
 import fs from 'node:fs';
 import path from 'node:path';
+import { cleanBook } from './clean-book.mjs';
 
 const LIB = process.argv[2];
 if (!LIB) throw new Error('Pass the library folder path');
@@ -61,8 +62,9 @@ for (const b of BOOKS) {
   // startAt skips front matter (e.g. the 1948 introduction in the Enchiridion edition)
   const from = b.startAt ? blocks.indexOf(b.startAt) : 0;
   if (from < 0) throw new Error(`startAt not found in ${b.id}`);
-  const paragraphs = blocks.slice(from).map((t) => (isHeading(t) ? { h: t } : { p: t }));
-  const words = blocks.slice(from).join(' ').split(' ').length;
+  // Ads, e-book notes and other text that is not the author's are taken out (clean-book.mjs).
+  const { paragraphs } = cleanBook(blocks.slice(from).map((t) => (isHeading(t) ? { h: t } : { p: t })), b);
+  const words = paragraphs.map((p) => p.p ?? p.h).join(' ').split(' ').length;
   const { startAt, ...meta } = b;
   const data = { ...meta, paragraphs };
   fs.writeFileSync(path.join(OUT, `${b.id}.json`), JSON.stringify(data));

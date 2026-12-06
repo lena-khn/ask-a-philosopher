@@ -1,0 +1,700 @@
+# About This Translation
+This is a new English translation of Miyamoto Musashi's Gorin no Sho (The Book of Five Rings), made for Ask a Philosopher with the help of AI, working directly from scans of the Japanese text.
+It follows the text printed in 1915 by the Kokusho Kankōkai in Tokyo (National Diet Library, digital collection 1764781), which is in the public domain. That edition compares two manuscript copies; where they differ, this translation follows the main text.
+Musashi wrote in a compact, repetitive style and used many terms of his own. The translation keeps his repetitions ("Consider this well") and gives his terms in plain English.
+Because it is a new translation, its wording is not the wording of the well-known printed editions.
+
+# Preface
+
+I have trained for many years in the Way of strategy, which I call Niten Ichi-ryū, the School of Two Heavens as One, and now for the first time I mean to set it down in writing. It is the first days of the tenth month of the twentieth year of Kan'ei (1643). I have climbed Mount Iwato in Higo, in Kyushu, bowed to Heaven, paid my respects to Kannon, and turned to face the Buddha. I am a warrior born in the province of Harima, Shinmen Musashi no Kami Fujiwara no Genshin, and I am sixty years old.
+
+From my youth my heart was set on the Way of strategy. At thirteen I fought my first duel. My opponent was a strategist of the Shintō school called Arima Kihei, and I beat him. At sixteen I beat a strong strategist called Akiyama, from the province of Tajima. At twenty-one I went up to the capital and met strategists from all over the country. I fought many duels and never once failed to win. After that I went from province to province, met strategists of every school, and fought more than sixty times without ever losing. All this happened between the ages of thirteen and twenty-eight or twenty-nine.
+
+When I was past thirty and looked back on it, I saw that I had not won because I had mastered strategy. Perhaps I had some natural gift for the Way and did not stray from the order of Heaven; or perhaps the strategy of the other schools was lacking. After that I trained from morning to night to find the deeper principle, and when I was about fifty I came, of myself, to the Way of strategy. Since then I have spent my days with no Way left to search for. Letting the principle of strategy guide me, I have practised many arts and skills, and in none of them have I had a teacher.
+
+In writing this book I do not borrow the words of the Buddhist law or of the Confucian teaching, nor do I use the old tales of war or the old manuals of warfare. To show the true spirit of this school, with Heaven and Kannon as my mirror, I take up the brush and begin to write on the night of the tenth day of the tenth month, at the hour of the tiger (about four in the morning).
+
+# The Book of Earth
+
+Strategy is the craft of the warrior's house. Commanders above all must practise it, and the men under them must know this Way as well. Yet in the world today there is no warrior who truly understands the Way of strategy.
+
+Think of the many Ways. There is the Buddhist law, a way of saving people. There is the Confucian way, which sets right the way of learning. The physician has a way of curing illness. The poet teaches the way of Japanese verse. There are men of taste, archers, and those of every other art and skill: each practises as he likes and loves what he chooses. But few people love the Way of strategy.
+
+First of all, the warrior's Way is said to be the double Way of letters and arms, and he should have a taste for both. Even if he has little talent for it, a warrior must work at strategy as far as his station allows.
+
+People commonly think that all a warrior's mind holds is the readiness to die. But readiness to die is not only for warriors. Priests, women, and even peasants and those below them know their duty, feel shame, and make up their minds to die; in this there is no difference between them. What sets the warrior's practice of strategy apart is that it is built on surpassing others in everything: winning a duel with one man, winning a fight against several, and so making a name for one's lord and for oneself, and rising in the world. This is the virtue of strategy.
+
+Some people think that even if they learn strategy, it will be of no use when the real moment comes. To that I say: train so that it is useful at every moment, and teach so that it is useful in everything. That is the true Way of strategy.
+
+# On the Way of Strategy
+
+In China and in Japan alike, those who follow this Way have been called masters of strategy. A warrior cannot leave this strategy unlearned.
+
+These days there are people who make their living in the world as strategists, but what they teach is only swordsmanship. The priests of the Kashima and Katori shrines in Hitachi founded schools which they said were handed down by the gods, and went from province to province teaching people; that is a recent thing. Of old, among the ten abilities and seven arts, there is one called "the art of advantage", and it counts as an art. But once it is called the art of advantage, it cannot be limited to swordsmanship. Swordsmanship itself is hard to understand by the advantage of swordsmanship alone, and the laws of strategy still less.
+
+When I look at the world, I see people turning the arts into goods for sale. They think of themselves as goods to be sold, and make their tools into wares. Of the flower and the fruit, there is more flower than fruit. In this Way of strategy above all, people dress it up in colour and make the flowers bloom: they show off their techniques and talk of "the first school" and "the second school", teaching the Way and learning it to make a profit. Someone once said, "Strategy half-learned is the source of great harm." How true that is.
+
+There are four ways for people to make their way through the world: those of the warrior, the farmer, the craftsman and the merchant.
+
+First, the way of the farmer. The farmer gets ready all kinds of farming tools, never forgets the turning of the four seasons, and so passes spring and autumn. This is the way of the farmer.
+
+Second, the way of the merchant. A man who brews sake obtains all the tools he needs and makes his living by the profit, good or bad, that he earns. Whatever his trade, the merchant makes his way in the world by earning a profit. This is the way of the merchant.
+
+Third, the way of the warrior. In the warrior's way, he makes all kinds of weapons and comes to know the virtue of each. That is surely the warrior's way. Not to care for weapons, and not to learn the advantage of each, shows a shallow devotion in a warrior.
+
+Fourth, the way of the craftsman. In the way of the carpenter, he skilfully makes all kinds of tools, learns to use each one well, measures true with square and ink-line, and works without rest to earn his living.
+
+These are the four ways of warrior, farmer, craftsman and merchant. I will explain strategy by comparing it to the way of the carpenter.
+
+The word "house" is used of the noble houses and the warrior houses, the four houses, the fall of a house, the continuing of a house; and we speak of a school, a style, a house. Because "house" is used in this way, I have compared strategy to the way of the carpenter. The word for carpenter is written "great craft", and since the Way of strategy is a great craft, I write of it by comparison with the carpenter. If you want to learn strategy, think over this book; the teacher is the needle, the pupil is the thread, and the pupil must practise without end.
+
+# Strategy Compared to Carpentry
+
+The commander, like the master carpenter, knows the measure of the whole country, sets right the measure of his own province, and knows the measure of his own house: that is the way of the master. The master carpenter remembers the plans of halls, pagodas and temples, knows the plans of palaces and towers, uses his men, and raises houses. The master carpenter and the master warrior are alike in this.
+
+To build a house, he chooses the timber. Wood that is straight, free of knots and good to look at he uses for the front pillars. Wood with a few knots but straight and strong he uses for the back pillars. Wood that is a little weak but has no knots and looks fine he uses for sills, lintels, doors and screens. Wood that has knots and twists but is strong he looks over carefully and uses where it suits each place in the house. Then the house will be strong and will not soon fall down. Even among the timbers, wood that is full of knots, crooked and weak can be used for scaffolding, and later for firewood.
+
+The master carpenter uses his men by knowing which are good, middling and poor. One does the alcoves, another the doors and screens, another the sills, lintels and ceilings, each according to his skill. A poor workman lays the floor joists, and a still poorer one carves wedges. When he uses his men with discernment, the work goes well and is well done. To have the work go well, to let nothing slip, to know what matters most, to know the high, middle and low of each man's spirit, to put heart into the work, and to know where a man has reached his limit: the master must keep all this in mind. The principle of strategy is the same.
+
+# The Way of Strategy
+
+The soldier is like the carpenter: he sharpens his own tools, makes all kinds of implements, and carries them in his tool box. Taking the master's orders, he shapes pillars and beams with the adze, planes the floors and shelves, does carving and fretwork, measures true, and finishes every corner and joint with care. That is the carpenter's work. When he has truly mastered the skills of his hands and knows the measure well, he can later become a master himself.
+
+What matters most for the carpenter is to have tools that cut well and to sharpen them whenever he has a moment. With these tools he makes shrines for the Buddha, bookshelves, tables and desks, even lanterns, chopping boards and pot lids, and does it like a master: that is the carpenter's special skill. The soldier is the same. Think it over well.
+
+The carpenter's care is that his work does not warp, that the joints meet, that it is planed true, that it is not scraped about, and that it does not later go out of shape. That is what matters most. If you want to learn this Way, take to heart each thing written here and think it over well.
+
+# The Five Books of This Book of Strategy
+
+I divide the Way into five and write of each in its own book, so that its features may be known: the books of Earth, Water, Fire, Wind and Emptiness.
+
+In the Book of Earth I write the outline of the Way of strategy and the view of my school. The true Way cannot be reached by swordsmanship alone. Know the great things through the small, and go from the shallow to the deep. Because this is like laying out a straight road on the ground, I call the first book Earth.
+
+The second is the Book of Water. Taking water as the model, the spirit is made like water. Water takes the shape of the vessel, square or round; it becomes a drop and it becomes the open sea. Water has the colour of a deep blue pool. Taking that clearness, I write of my school in this book. When you have clearly understood the principle of swordsmanship and can defeat one man freely, you can defeat anyone in the world. The spirit of defeating one man is the same for ten million enemies. The strategy of a commander is to make the small into the large, as a full-size statue of the Buddha is made from a small model. Such things are hard to set down in detail, but to know ten thousand things from one is the principle of strategy. I write of my school in this Book of Water.
+
+The third is the Book of Fire. In this book I write of fighting. Fire becomes great or small, and its spirit is fierce, so I write here of battle. The way of battle is the same whether it is one man against one or ten thousand against ten thousand. Make the spirit large, then make it small, and examine it well. The large is easy to see; the small is hard to see. With many men it is hard to change things at once; with one man, a single mind can change quickly, so the small is hard to know. Think it over well.
+
+What this Book of Fire is about happens in an instant, so you must practise daily, treat it as ordinary, and keep your mind unchanging: that is what matters most in strategy. So I write of the place of fighting and winning in the Book of Fire.
+
+The fourth is the Book of Wind. I call this book Wind not to write of my own school but of the strategy of the world and of its many schools. By "wind" I mean the old style and the present style, and the styles of each house. So I write clearly of the techniques of the world's strategy; that is the Book of Wind. Without knowing others well, you cannot know yourself.
+
+Whatever Way or task you follow, there is a mind that strays from it. Even if you work at your Way day after day, if your heart turns away from it you may think it a good Way, but seen from the true and straight, it is not the true Way. If you do not master the true Way, a small twist in the mind...
+...in the beginning will later become a great twist. Think it over well. It is fitting that people think the strategy of others is only swordsmanship. The principle and the technique of my strategy are something quite different. So that the strategy of the world may be known, I write of the other schools in the Book of Wind.
+
+The fifth is the Book of Emptiness. Once we say "emptiness", what is the inner depth and what is the entrance? When you have grasped the principle of the Way, you let go of the principle. In the Way of strategy you have freedom of yourself, you gain wonders of yourself, you know the rhythm that fits the moment, you strike of yourself and hit of yourself. All this is the Way of emptiness. That you enter the true Way of yourself, I set down in the Book of Emptiness.
+
+# Why This School Is Called "Two Swords"
+
+I speak of "two swords" because it is the duty of a warrior, commander and soldier alike, to wear two swords at his belt. In the old days they were called the tachi and the katana; now they are called the katana and the wakizashi. There is no need to write in detail of why a warrior wears these two. In our country, whether he knows the reason or not, wearing two swords at the belt is the warrior's way. It is to teach the advantage of these two that I call my school "Two Swords as One".
+
+The spear and the halberd are what we call outside weapons; they are among the warrior's tools. In the Way of my school, the beginner learns from the start by holding the long sword and the short sword, one in each hand. That is what matters. When you are about to give up your life, you want to use every weapon you have. To die with your weapons unused, still at your belt, is not what you should intend.
+
+But it is hard to hold a thing in both hands and use both left and right freely. The reason for learning to hold the long sword in one hand is this. The spear, the halberd and the larger weapons cannot be helped; but the long sword and the short sword are both weapons held in one hand. Holding a long sword in two hands is bad on horseback, bad when running, bad in marshes, swamps, stony fields, steep paths and crowds. If you carry a bow or spear in your left hand, or any other weapon, you must hold the long sword in one hand. Holding the long sword in both hands in a fighting stance is not the true Way. If you cannot cut a man down with one hand, then use both hands; there is time enough for that.
+
+It is to learn to swing the long sword easily in one hand that the two swords are used. Everyone finds the long sword heavy and hard to swing in one hand at first, but every weapon is like that at first: the bow is hard to draw, the halberd hard to swing. Once you are used to a weapon, the bow becomes easy to draw, and once you have got the knack of swinging the long sword, you gain the strength of the Way and swing it well.
+
+The way of the long sword is not to swing it fast. I will explain this in the second book, the Book of Water. The long sword is swung in wide places; the short sword in narrow ones. That is the basic idea of the Way. In my school you win with a long weapon and you win with a short one. So I do not fix the length of the sword: the spirit of my school is to win with anything.
+
+There are places where carrying two swords is better than carrying one: when you fight many enemies alone, or when you go against an armed man who has shut himself in a house. I will not set all of this out in detail now; from one thing, know ten thousand. When you have learned the Way of strategy, there will be nothing you cannot see. Think it over well.
+
+# Knowing the Two Characters of "Strategy"
+
+In this Way, a man who has mastered the long sword has been called a strategist. In the martial arts, a man who shoots the bow well is called an archer, and a man who has mastered the gun is called a gunner. A man who uses the spear is called a spearman, and a man who has learned the halberd a halberdier. But no one is called "a long-swordsman" or "a short-swordsman" for having learned the way of the long sword or of the short sword. Bows, guns, spears and halberds are all tools of the warrior's house, and each is part of the Way of strategy.
+
+Yet the reason the way of the long sword is called strategy is this: by the virtue of the long sword the world is governed and one governs oneself, so the long sword is the origin of strategy. When you have the virtue of the long sword, one man can beat ten. If one man can beat ten, a hundred can beat a thousand, and a thousand can beat ten thousand. So in my school's strategy, one man and ten thousand are the same; strategy is the whole law of the warrior, without exception.
+
+The Ways of the Confucian, the Buddhist, the man of taste, the master of etiquette and the dancer are not the warrior's Way. But even what is not your own Way, if you know it widely, you will meet it in everything. Whatever the Way, what matters is to polish your own.
+
+# Knowing the Advantage of Weapons in Strategy
+
+When you understand the advantage of each weapon, you can use any of them as the time and the moment require.
+
+The short sword is most useful in a cramped place or when you close in on the enemy. The long sword can be used to advantage almost anywhere. On the battlefield the halberd is somewhat inferior to the spear: the spear leads the attack, the halberd follows. Between two men of equal skill, the spear is a little stronger. Both spear and halberd depend on circumstances, and in a confined place they are of little use; they are not fit for taking a man who has shut himself in. They are weapons for the battlefield, and essential there. But if you learn their small advantages indoors, think too finely, and forget the true Way, they will be hard to use when it counts.
+
+The bow is good on the battlefield for advancing and retreating, and since it can shoot quickly alongside the spears and other weapons, it is especially good in battle on open ground. It is not enough for sieges, or against an enemy more than forty yards away. In these days the bow, like the other arts, has more flower than fruit; such arts are useless when it matters. Inside a fortress the gun has no equal. On open ground, too, before the fighting starts it has many advantages; once the fight begins it is not enough. One virtue of the bow is that you can...
+ see the arrow in flight; the shortcoming of the gun is that its bullet cannot be seen. Consider this well.
+
+As for horses, what matters is that they are strong and steady and have no bad habits. With all the tools of war it is the same: a horse should walk soundly, the long and short swords should cut soundly, the spear and halberd should pierce soundly, and the bow and gun should be strong and hard to damage.
+
+With weapons and everything else, do not have favourites. Too much is the same as too little. Do not imitate others; have weapons that suit you and fit your hand. For commanders and soldiers alike, it is bad to love some things and hate others. Think about this carefully.
+
+# The Rhythm of Strategy
+
+Everything has its rhythm, but the rhythm of strategy above all is hard to reach without training. Rhythm shows itself plainly in the world: in dance, and in the music of players on pipes and strings. These are rhythms that fit together and run true. In the martial arts too, in shooting the bow, firing the gun and even riding a horse, there is rhythm and measure. In all the arts and skills you must not go against the rhythm.
+
+There is rhythm even in things that cannot be seen. In a samurai's life there is the rhythm of rising in service and the rhythm of falling, the rhythm of things going right and the rhythm of things going wrong. In the way of trade there is the rhythm of growing rich and, once rich, the rhythm of losing it all. Every way has its own rhythms. In everything there is a rhythm of flourishing and a rhythm of decline. Learn to tell them apart.
+
+In strategy there are many kinds of rhythm. First know the rhythm that fits, and learn to see the rhythm that does not. Among the rhythms of large and small, slow and fast, know the rhythm that strikes home, the rhythm of the interval, and the rhythm that runs against. This is the heart of strategy. If you cannot grasp the rhythm that runs against, your strategy will never be sure. In battle, know each enemy's rhythm and use a rhythm he does not expect; let the true rhythm spring from the rhythm of wisdom, and win.
+
+In every scroll I write chiefly about rhythm. Study what is written and train well.
+
+# Closing of the Book of Earth
+
+Through practising this school of strategy morning after morning and evening after evening, the mind grows wide of itself. This is the first time I have set it down in writing, in five scrolls, Earth, Water, Fire, Wind and Emptiness, as a strategy for many and for one, to be handed on in the world.
+
+For anyone who wants to learn my strategy, these are the rules for walking the Way:
+
+First, think of what is not crooked.
+Second, train in the Way.
+Third, touch on the other arts.
+Fourth, know the ways of the other trades.
+Fifth, learn the gain and loss in everything.
+Sixth, learn to judge the true worth of all things.
+Seventh, perceive and understand what cannot be seen with the eyes.
+Eighth, pay attention even to small things.
+Ninth, do nothing that is of no use.
+
+Broadly, it is like this. Keep these principles in mind and train in the Way of strategy.
+
+In this Way above all, unless you can see what is straight in a wide view, you will not become a master of strategy. Once you have learned this method, even alone you need not lose to twenty or thirty enemies. First, never let strategy leave your mind, and work at the straight Way. Then you will beat others with your hands, and beat them with your eyes as well. Through training your whole body moves freely, so you beat others with your body; and with a mind that has grown used to this Way, you beat them with your mind. When you reach this point, how could you lose to anyone?
+
+In the larger strategy, you win by keeping good men, you win in leading numbers of men, you win by conducting yourself rightly, you win in governing a country, you win in caring for the people, and you win in carrying out the customs of the world. To know how not to lose to others in any way, to help yourself and raise your name: this is the Way of strategy.
+
+The twelfth day of the fifth month, Shōhō 2 (1645). Shinmen Musashi no Kami Genshin (seal).
+To Terao Magonojō and Furuhashi Sōzaemon.
+
+The fifth day of the second month, Kanbun 7 (1667). Terao Yumeyo Katsunobu (signature).
+To Yamamoto Gensuke.
+
+# The Book of Water
+
+The heart of the Niten Ichi school of strategy takes water as its model and works by the method of what brings advantage; so this is called the Book of Water, and in it I set down the school's ways of using the sword.
+
+None of this Way can be written out in fine detail exactly as it is in the mind. But even where the words do not follow on, the principle will make itself understood. Think over what is written here word by word and letter by letter. If you read it only roughly, you will often go astray.
+
+Where I write about strategy as if it were a duel between one man and another, understand it also as the principle of a battle between ten thousand and ten thousand, and see it on that large scale. This matters. In this Way above all, if you misread the Way even a little, or lose your way in it, you will fall into a bad path.
+
+You will not reach the Way of strategy just by reading these writings. Do not think of what is written here as something you are reading or something you are being taught, and do not copy it. Take it into yourself, as a principle you have found in your own heart, and always become it and work at it well.
+
+# The Mind in Strategy
+
+In the Way of strategy, do not let your mind be any different from your everyday mind. In daily life and in strategy alike, without the least change, keep your mind wide and straight. Do not pull it tight, and do not let it slacken at all. Keep it from leaning to one side; set it in the centre, let it move quietly, and do not let it stop moving even for an instant.
+
+Consider this well. When all is still, your mind is not still; when all is fast, your mind is not fast in the least. The mind is not dragged along by the body, nor the body by the mind. Be watchful in your mind, not in your body. Let the mind lack nothing, and let it have nothing to spare. Even if the surface of your mind is weak, keep its depths strong, and do not let others see into it.
+
+A man of small stature should know the large things thoroughly in his mind; a man of large stature should know the small things well. Large or small, keep your mind straight and do not favour yourself. This matters. Keep the inside of the mind clear and wide, and place wisdom in that wide space. Polish wisdom and mind without rest. Sharpen your wisdom, learn what is right and wrong in the world, know the good and bad in everything, pass through the ways of all the arts, and do not let the people of the world deceive you in the least. Only then does it become the wisdom of strategy.
+
+The wisdom of strategy is something quite apart. Even on the field of battle, when everything is rushed, master the principles of strategy and keep an unmoving mind. Consider this well.
+
+# The Bearing of the Body in Strategy
+
+As for bearing: the face is not turned down, not tilted up, not leaning to one side, not twisted. The eyes are not wandering. Do not wrinkle the forehead; draw the brows a little together, keep the eyeballs still, and try not to blink; narrow the eyes slightly. The face should look calm and composed. Keep the line of the nose straight, with the chin a little forward.
+
+Keep the back of the neck straight, put strength into the nape, and feel the whole body from the shoulders down as one. Lower both shoulders, keep the spine straight, and do not let the buttocks stick out. Put strength into the legs from the knees to the toes, and push the belly forward so the hips do not bend. There is a teaching called "tightening the wedge": brace the belly against the scabbard of the short sword so that the belt does not slacken.
+
+In strategy as a whole, it is essential to make your everyday bearing your bearing in strategy, and your bearing in strategy your everyday bearing. Consider this well.
+
+# How to Look in Strategy
+
+Your gaze should be broad and wide. There are two ways of looking: perceiving and seeing. Let perceiving be strong and seeing be weak. To see distant things as if they were near, and near things as if they were far: this is the heart of strategy. Know the enemy's sword without looking at it at all; this is a great matter in strategy. Work at it.
+
+This way of looking is the same in small-scale and large-scale strategy. It is essential to see to both sides without moving your eyes. You cannot learn this suddenly when things are rushed. Learn what is written here, make this your gaze at all times, and never let it change, whatever happens. Consider this well.
+
+# How to Hold the Sword
+
+Hold the sword with the thumb and forefinger light, the middle finger neither tight nor slack, and the ring finger and little finger firm. It is bad to have slack in the grip.
+
+It is wrong to take up the sword thinking only of holding it. Take it up thinking that it is the thing that cuts the enemy. When you cut, do not let your grip change, and hold it so your hands do not stiffen. If you have to knock aside the enemy's sword, take it, strike it or press it down, change only the thumb and forefinger a little, and take up the sword thinking always of cutting. Your grip when cutting a test body is no different from your grip when cutting a man.
+
+With the sword and with the hands alike, avoid becoming fixed. A fixed hand is a dead hand; a hand that does not become fixed is a living hand. Understand this well.
+
+# How to Move the Feet
+
+In moving the feet, lift the toes a little and tread firmly with the heel. Your footwork changes with the situation, large or small, slow or fast, but always as if you were walking normally. There are three ways of moving the feet to avoid: leaping, floating, and stamping in place.
+
+A great teaching of this Way is called "yin and yang feet". This is essential. Yin and yang feet means you never move only one foot. When you cut, when you draw back, when you take a blow, you step right, left, right, left, as yin and yang. Again and again: never move only one foot. Consider this well.
+
+# The Five Guards
+
+The five guards are the upper, middle and lower guards, the guard on the right side and the guard on the left side. Though the guards are divided into five, all of them are for cutting the enemy. There are no guards besides these five. Whatever guard you take, do not think of it as taking a guard; think of it as cutting.
+
+Whether the guard is large or small depends on the situation; follow what gives the advantage. The upper, middle and lower guards are the guards of substance; the two side guards are the guards of use. The right and left guards are for places where the space above or on one side is closed in. Choose right or left according to the place.
+
+A great teaching of this Way says: understand that the highest guard is the middle guard. The middle guard is the true meaning of the guards. Look at it as large-scale strategy: the middle guard is the seat of the general, and the other four guards follow the general. Consider this well.
+
+# The Path of the Sword
+
+To know the path of the sword means this: when you swing the sword you carry, even with two fingers, if you know its path well you can swing it freely. If you try to swing the sword fast, you go against its path and it is hard to swing. Swing the sword calmly, as it swings best. If you try to swing it fast, as you would a fan or a short knife, you go against the path of the sword and it is hard to swing. That is called "short-knife chopping", and with a sword you cannot cut a man that way. When you have brought the sword down, raise it along the path that suits it best;
+ when you swing it to the side, bring it back along the side, returning it along the path that suits it. Stretch out your elbows wide and swing strongly. This is the path of the sword. If you learn to use the five forms of my strategy, the path of your sword will become settled and easy to swing. Train well.
+
+# The First of the Five Forms
+
+The first guard is the middle guard. Point the tip of your sword at the enemy's face as you meet him. When the enemy strikes, deflect his sword to the right and ride over it. When he strikes again, turn your sword point back and strike from above; leave the sword where it fell, and when he strikes once more, strike his hands from below. This is the first form.
+
+In general, these five forms cannot be understood without taking a sword in hand. They are for practising the path of the sword with sword in hand. Through these five lines of the sword you learn the path of your own sword, and you learn how the enemy will strike, whatever he does. They teach that the guards of the two-sword school are no more than these five. Train in them.
+
+# The Second Form
+
+In the second form, take the upper guard, and strike the enemy at the very moment he strikes. If you miss, leave your sword where it is, and when he strikes again, scoop up from below and strike. Striking once more is the same. Within this form there are many attitudes of mind and many rhythms. If you train in this school through this form, you will come to know the five paths of the sword in detail and be able to win in any situation. Practise it.
+
+# The Third Form
+
+In the third form, hold the sword in the lower guard, as if letting it hang, and as the enemy strikes, strike his hands from below. As you strike his hands, he will try to knock your sword down; at that moment, with the rhythm of going over his action, cut his upper arm crosswise after he has struck. From the lower guard you stop the enemy's strike in one blow. You meet the lower guard often in the course of a fight, whether things go fast or slow. Take up a sword and train in it.
+
+# The Fourth Form
+
+In the fourth form, hold the sword level on your left side and strike the enemy's hands from below as he attacks. If he tries to knock down your sword as it rises, keep the intention of striking his hands, follow the path of the sword, and cut diagonally up past your shoulder. This is the path of the sword. And when the enemy strikes again, you also win by following the path of the sword. Consider this well.
+
+# The Fifth Form
+
+In the fifth form, hold the sword level on your right side. Read the position of the enemy's attack, bring your sword up diagonally from below, raise it to the upper guard, and cut straight down from above. This too is for knowing the path of the sword well. If you train in this form, you will be able to swing even a heavy sword freely.
+
+I do not write these five forms out in detail. Learn the path of the sword of my house as a whole, learn the general rhythms too, and learn to read the enemy's sword. First, work your hands constantly with these five forms. Even when you fight an enemy, use these paths of the sword to read his mind, and you can win by many rhythms and in any way. Consider this carefully.
+
+# The Teaching of "Guard and No Guard"
+
+"Guard and no guard" means that there is really no such thing as taking a guard with the sword. Yet since there are five directions, there are guards. You hold the sword according to the enemy's moves, the place and the situation, so that wherever you put it, it is easy to cut him.
+
+The upper guard, lowered a little as the moment requires, becomes the middle guard. The middle guard, raised a little as advantage requires, becomes the upper guard. The lower guard, raised a little when the occasion calls for it, becomes the middle guard. The side guards too, brought a little toward the centre as the position requires, become the middle or lower guard. That is why there is guard and yet no guard.
+
+Once you take up the sword, whatever happens, your mind is set on cutting the enemy. When the enemy cuts at you, you may take his sword, strike it aside, hit it, hold it or touch it; but understand that all of these are ways toward cutting him. If you think of taking, of striking aside, of hitting, of holding, of touching, you will fall short of cutting. It is essential to think of everything as a way toward cutting. Consider this well.
+
+In large-scale strategy, the deployment of troops is also a guard. Every one of these is a way toward winning the battle. It is bad to become fixed. Work at this well.
+
+# The Single-Beat Strike
+
+One rhythm for striking the enemy is called the single beat. When you are close enough to reach each other, and you sense that the enemy has not yet made up his mind, strike as fast and as directly as you can, without moving your body and without settling your mind. You strike before he has the thought of drawing back, striking aside or striking. This is the single beat. Learn this rhythm well, and train to strike quickly in the rhythm of the interval.
+
+# The Double-Beat Rhythm
+
+When you are about to strike and the enemy draws back quickly or strikes your sword away, feint a strike; then strike him as he relaxes after striking aside, or as he relaxes after drawing back. This is the double-beat strike. You will hardly learn it from what is written here alone; once you are taught it in person, you will understand it at once.
+
+# The Strike of No Thought and No Form
+
+When the enemy is about to strike and you are about to strike too, let your body become a striking body and your mind a striking mind, and let your hands strike out of the emptiness, late but strong, without your knowing when. This is called "no thought, no form", and it is the most important strike of all. You will meet with this strike again and again.
+ Learn it well and train in it.
+
+# The Flowing-Water Strike
+
+The flowing-water strike is for when you are locked with an enemy of equal strength. When he tries to draw back quickly, to slip away quickly, or to knock your sword aside quickly, let your body and mind grow large, and bring your sword after your body, as slowly as you can, as if it were lingering like still water in a stream, and strike broadly and strongly. Once you have learned this strike, it is sure. What matters is to read the enemy's position.
+
+# The Chance Hit
+
+When you strike out and the enemy tries to stop your sword or knock it aside, strike in one movement at his head, his hands and his legs. Striking whatever is there, all along one path of the sword: this is the chance hit. Learn this strike well; you will meet with it all the time. Strike often in practice and you will come to understand it.
+
+# The Spark-from-a-Flint Hit
+
+The spark-from-a-flint hit is for when your sword and the enemy's are almost touching. Without raising your sword at all, strike as strongly as you can. Strike fast with three things together: strong legs, a strong body and strong hands. It is hard to do without practising it many times. If you train well, it hits hard.
+
+# The Red-Leaves Strike
+
+The red-leaves strike means knocking down the enemy's sword and taking it from him. When the enemy holds his sword in front of you and means to strike, knock aside or take your blow, strike his sword hard with the strike of no thought and no form, or with the spark-from-a-flint strike; then, staying on it, strike downward with the point, and his sword will surely fall. If you train in this strike, it becomes easy to knock his sword down. Practise it.
+
+# The Body in Place of the Sword
+
+You could also call it the sword in place of the body. In general, when you strike an enemy, the sword and the body do not strike at the same moment. As the chance to strike comes, the body goes in first, as if striking, and the sword then strikes without regard to the body. Sometimes you strike with the sword while the body does not move, but mostly the body goes first and the sword strikes after. Consider this well and practise striking.
+
+# Striking and Hitting
+
+Striking and hitting are two different things. A strike, whichever strike it is, is made on purpose and with certainty. A hit is more like running into something; however strongly you hit, even if the enemy dies of it at once, it is only a hit. A strike is struck knowingly. Consider this. To hit the enemy's hands or legs means, first of all, hitting; you hit so that you can then strike hard. A hit is no more than a touch. Once you have truly learned this, you will see they are quite different things. Work at it.
+
+# The Body of the Autumn Monkey
+
+The body of the autumn monkey means not reaching out with your hands. When you move in close to the enemy, have no thought of reaching out your hands even a little; get your body in quickly, before he strikes. If you think of reaching out with your hands, your body is sure to stay far away. So move your whole body in quickly. At a distance where you could meet him with your hands, it is easy to get the body in as well. Consider this well.
+
+# The Body of Lacquer and Glue
+
+Lacquer and glue means sticking close when you move in and not coming apart. When you close in on the enemy's body, stick to him firmly with your head, with your body and with your legs. People tend to get their face and legs in quickly while the body hangs back. Stick your body close against the enemy's, so that there is not the least gap between you. Consider this well.
+
+# Comparing Heights
+
+Comparing heights means this: whenever you close in on the enemy, do not let your body shrink. Stretch your legs, stretch your hips, stretch your neck, and go in strongly, face beside his face. Grow tall, as if comparing your height with his and certain to win, and go in strongly. This matters. Work at it well.
+
+# Making It Stick
+
+When the enemy strikes and you strike too, and he takes your blow, move in as if your sword were sticking to his. Sticking means a sword that will not come away, but go in without too much force. When you move in with your sword stuck to his, you can go in as calmly as you like. Sticking and tangling are different: sticking is strong, tangling is weak. Understand the difference.
+
+# Striking with the Body
+
+Striking with the body means moving right up to the enemy and hitting him with your body. Turn your face a little aside, put your left shoulder forward, and hit him in the chest. Hit with your body as strong as it can be, going in with a bounce, in time with your breath. Once you have learned how to go in like this, you will be strong enough to send an enemy flying two or three ken (four or five metres). You can hit him hard enough to knock him senseless. Train in it well.
+
+# The Three Ways of Taking a Blow
+
+The three ways of taking a blow are these. When you move in on the enemy and must take the sword he strikes with: first, take it by thrusting your sword as if at his eyes and drawing his sword away to your right. Second, the "thrusting block": take his sword by thrusting as if at his right eye, as if to pin his neck. Third, when he strikes and you go in with the short sword, do not worry much about blocking his sword; go in as if to strike his face with your left hand. These are the three ways of taking a blow. Think of clenching your left hand and striking his face with your fist.
+ Train in this well.
+
+# Stabbing at the Face
+
+Stabbing at the face means this: when you face the enemy sword to sword, always keep in mind, in the space between his sword and yours, the thought of stabbing his face with the point of your sword. This matters. If you mean to stab his face, his face and body will lean back. Once you make the enemy lean back, there are many ways to win. Work at it well. In a fight, once the enemy's body leans back, you have already won. So never forget stabbing at the face. In practising strategy, train in this.
+
+# Stabbing at the Heart
+
+Stabbing at the heart is for when, in a fight, you are hemmed in above or at the sides, and cutting is impossible: then you stab the enemy. To slip the enemy's sword, show him the back of your blade, straight on, draw it back so that the point does not waver, and stab him in the chest. Use this especially when you are tired, or when your sword will no longer cut. Understand it well.
+
+# Katsu-Totsu
+
+Katsu-totsu is for when you have attacked and are driving the enemy back, and he looks as if he will strike back. Raise your sword from below as if to stab him, and strike on the return, both in a fast rhythm: "katsu" as you thrust up, "totsu" as you strike. You will meet this rhythm again and again in exchanges of blows. The way to do katsu-totsu is to raise the point as if to stab the enemy, and to strike in the same moment as you raise it. Practise it well and consider it.
+
+# The Parrying Strike
+
+Parrying means this: when you exchange blows with the enemy and the rhythm becomes clash, clash, you meet his strike with your sword, knocking it aside, and then strike. To knock it aside does not mean knocking it hard, nor does it mean blocking. In answer to his strike, you knock his sword aside, and you strike him even faster than you knocked it aside. Take the lead with the parry, and take the lead with the strike. This matters. If the rhythm of the parry is right, however hard the enemy strikes, if you knock it aside even a little, your sword's point will not drop. Learn this well and consider it.
+
+# Fighting Many Enemies
+
+Fighting many enemies means fighting a crowd alone. Draw both your long and short swords and hold them out wide to left and right, level with the ground. Even if the enemy comes from all four sides, drive them all in one direction. Watch which of them attack first and which after, meet quickly the one who comes forward first, keep a wide gaze, read how each one will strike, swing the right and left swords at the same time, crossing each other: cut the enemy in front with the outward stroke, and the enemy coming in from the side with the stroke coming back. It is bad to wait after crossing your swords. Quickly take the guard at both sides again, cut hard into the enemy who comes forward, drive him back and break him, then go straight at the next enemy who comes forward and break him too.
+
+Somehow drive them like a string of fish, all in one line, and when you see them pile up on each other, sweep into them hard without leaving them any gap. If you just chase them while they crowd together, you will get nowhere. If you keep thinking "where will the next one come from", you will be waiting, and you will get nowhere. Win by reading the enemy's rhythm and knowing where they will break. From time to time, gather a great many opponents in practice and drive them back; once you grasp the feeling, one enemy or ten or twenty are all the same. Practise this well and consider it.
+
+# The Principle of Exchanging Blows
+
+The principle of exchanging blows is how to know victory with the sword in strategy. I do not write it out in detail. Practise well and learn how to win. Broadly, it is the sword that shows the true Way of strategy. It is passed on by word of mouth.
+
+# The One Strike
+
+With the spirit of the one strike, you win for certain. Unless you learn strategy well, you will not understand it. If you train well in it, strategy becomes as you wish, and it is the way to win as you wish. Practise it well.
+
+# The Direct Transmission
+
+The spirit of the direct way is how the true way of the two-sword Ichi school is received and handed on. It is essential to train hard and make this strategy part of your body. It is passed on by word of mouth.
+
+# Closing of the Book of Water
+
+What I have written here is, in outline, the swordsmanship of this school, set down in this scroll.
+
+To learn to beat others with the sword in strategy, first learn the five guards through the five forms, learn the path of the sword, and let your whole body become soft and free. As your mind sharpens and you come to know the rhythms of the Way, your hands will become skilled with the sword of themselves, and your body and legs will move loose and free as your mind wishes. Then you beat one man, then two, and come to know what is good and bad in strategy. Practise each article of this book one by one, fight with enemies, and little by little you will grasp the principles of the Way. Keep it in your mind always, without hurrying; take it in hand from time to time and learn what it gives, cross swords with anyone, know their minds, and walk the road of a thousand miles one step at a time.
+
+Understand that it is the duty of a warrior to practise this method unhurriedly. Today, beat the self you were yesterday; tomorrow, beat those less skilled; later, beat those more skilled. Follow this book, and do not let your mind wander off into side roads even a little. However many enemies you beat, if you go against what you have been taught, you are not on the true Way. When you have grasped this principle, you will understand how one man can beat several dozen. After that, with the wisdom of swordsmanship you will grasp strategy for the many and for one. A thousand days of practice is forging; ten thousand days of practice is polishing. Consider this well.
+
+The twelfth day of the fifth month, Shōhō 2 (1645). Shinmen Musashi no Kami Genshin (seal).
+To Terao Magonojō and Furuhashi Sōzaemon.
+
+# The Book of Fire
+
+In the strategy of the two-sword Ichi school, I think of fighting as fire, and so I write about fighting and contests in this scroll, the Book of Fire.
+
+People in the world always think of the principles of strategy as small things. Some learn the tricks of the fingertips, of the wrist, a few inches of movement. Some take a fan and learn to be first or last from the elbow down. Or they practise with bamboo swords and learn small advantages of speed, train their hands and train their feet, and make a speciality of small, quick tricks.
+
+In my strategy, I have staked my life in many contests and come to know the line between life and death. I learned the path of the sword, came to know how strong or weak an enemy's blow is, learned how to use the edge and the back of the blade, and trained in how to cut an enemy down. In this, small and weak things do not even come to mind. Above all, when you are in full armour, small tricks are no use at all.
+
+So in a fight to the death, to fight alone against five or ten men and to know for certain the way to win: that is the strategy of my Way. What difference is there, then, between the principle of one man beating ten and a thousand men beating ten thousand? Consider this well.
+
+Of course, in everyday practice you cannot gather a thousand or ten thousand men to train in this Way. But even taking up the sword alone, gauge each enemy's tactics, know his strengths, weaknesses and methods, and by the wisdom and virtue of strategy master how to beat ten thousand. Become an expert in this Way, and settle it firmly in your mind: "Who else in the world will grasp the direct way of my strategy? Who else will master it?" Train morning and evening, polish it to the end, and then you will gain freedom on your own, gain wonders of yourself, and reach powers beyond understanding. This is the way of a warrior putting the method into practice.
+
+# The Place
+
+In judging the place, there is what is called "taking the sun on your back": take your stance with the sun behind you. If the place does not allow you to have the sun behind you, keep it on your right. Indoors, likewise, keep the light behind you or on your right. Make sure the ground behind you is not cramped, keep space on your left, and close in the ground on your right side as you take your stance. At night too, where you can see the enemy, keep the fire behind you and the light on your right in the same way.
+
+There is also "looking down on the enemy": take your stance on ground even a little higher than his. Indoors, think of the seat of honour as the high ground.
+
+Once the fight begins, drive the enemy round to your left, keep the difficult ground behind him, and always drive him toward difficult ground. This matters. On difficult ground there is what is called "not letting him see the place": do not let him turn his face to look around; press him hard without letting up. Indoors too, when you drive him toward thresholds, lintels, doors, sliding screens, verandas or pillars, it is the same: do not let him see the place.
+
+Always drive the enemy toward bad footing, or toward obstacles at his side. Make use of the advantages of the place and win by the place: keep this in mind above all. Consider this well and train in it.
+
+# The Three Ways of Taking the Lead
+
+There are three ways of taking the lead. The first is taking the lead when you attack the enemy; this is called the lead of attack. The second is taking the lead when the enemy attacks you; this is called the lead of waiting. The third is taking the lead when you and the enemy attack together; this is called the lead of meeting. These are the three. At the start of any fight there is no lead other than these three. How you take the lead decides the victory early. Taking the lead is the first thing in strategy.
+
+There are many details to taking the lead, but since you win by putting first the needs of the moment, reading the enemy's mind and using the wisdom of my strategy, they cannot be written out in detail.
+
+First, the lead of attack. When you mean to attack, stay calm, then attack suddenly and fast. Or attack strong and fast on the surface while keeping something in reserve beneath. Or make your mind as strong as it can be, move your feet a little faster than usual, and the moment you reach the enemy, press him hard. Or let your mind go free and, from first to last the same, crush the enemy with a mind that is strong to its depths. All of these are the lead of attack.
+
+Second, the lead of waiting. When the enemy attacks you, pay him no mind and seem weak; when he comes close, suddenly spring well away, as if to leap at him, and when you see him slacken, beat him at once and strongly. That is one way. Or, when the enemy attacks, you grow stronger still and go out to meet him; catch the moment his rhythm changes and win at once. This is the principle of the lead of waiting.
+
+Third, the lead of meeting. When the enemy attacks fast, you attack calmly and strongly; when he comes close, commit yourself completely, and when you see him hesitate, beat him at once and strongly. Or, when the enemy attacks calmly, you attack lightly and a little faster; when he comes close, close with him once, and as he shows how he means to move, beat him strongly. This is the lead of meeting.
+
+This cannot be explained in detail. Use what is written here and work it out for yourself. Use these three ways of taking the lead according to the moment and the advantage. You will not always be the one to attack first, but if you can, it is better to attack first and keep the enemy moving to your plan. Whichever way you take the lead, the point is to win for certain through the wisdom of strategy. Train in this well.
+
+# Holding Down the Pillow
+
+Holding down the pillow means not letting the enemy raise his head. In contests of strategy above all, it is bad to be pushed around by others and left following behind. Somehow you want to move the enemy around as you please. The enemy thinks the same, and you think it too, so you cannot manage it unless you take in what the other man is doing. In strategy you stop the enemy's strike, hold down his thrust, and tear yourself free when he grapples.
+
+Holding down the pillow means this: when you have grasped my true Way and you face the enemy, whatever he means to do, you see the first sign of it before he does it, hold down the first letter of "strike" and do not let him do the rest. That is holding down the pillow. For example, you hold down the first letter of "attack", of "leap", of "cut": it is all the same idea.
+
+When the enemy tries a technique on you, let him do what is of no use, but hold down what would be of use and do not let him do it. This is the heart of strategy. Even so, if you only try to hold down what the enemy does, you are already behind. First, do everything you do according to the Way, and as you do it, hold down the beginning of whatever technique the enemy means to try, make all of it useless, and master him. This is what an expert in strategy can do, because he has trained. Consider holding down the pillow well.
+
+# Crossing at the Ford
+
+Crossing at the ford means this. When you cross the sea there are narrow straits, and there are places where you cross forty or fifty ri of open sea; these are called fords. In passing through this human life too, there will be many places in a lifetime where you must cross a ford.
+
+On a sea voyage, you know where the ford is, you know your ship, and you know the weather well. Even without a companion ship, you take the conditions of the moment, use a side wind or take a following wind, and if the wind changes, you are ready to row the last two or three ri to harbour. So you take charge of the ship and cross the ford. Hold this spirit as you pass through human life too: when it matters most, think of it as crossing the ford.
+
+In strategy and in battle, crossing the ford is essential. Read the enemy's position, know your own skill, and cross by that principle, just as a good captain crosses the sea. Once you have crossed the ford, there is ease again. To cross the ford is to find the enemy's weakness and put yourself ahead; then, broadly, you have already won. In large and small strategy alike, the spirit of crossing the ford is essential. Consider this well.
+
+# Knowing the Condition
+
+Knowing the condition means this. In large-scale strategy, you know whether the enemy is rising or falling, know the minds of the enemy's troops, take in the place, read the enemy's condition well, decide how to use your own troops, grasp how you will surely win by the principles of this strategy, know your position of advantage, and fight.
+
+In single combat too, you read how the enemy flows, see what kind of man he is, find his strong and weak points, do what he does not expect, know his rises and falls, and know the rhythm between them well, and take the lead. This matters. If your wisdom is strong, you will always see the condition of things. When you reach freedom in strategy, you will have many ways to win by reading the enemy's mind well. Work at it.
+
+# Treading Down the Sword
+
+Treading down the sword is used above all in strategy. In large-scale strategy, with bows and guns: when the enemy shoots at you or attacks in any way, if you wait until he has shot before you attack, he will be fitting new arrows or loading his guns with powder, and it is hard to break in. With bows and guns too, the idea is to attack quickly while the enemy is still shooting. If you attack quickly, he will hardly be able to fit an arrow or fire his gun. Whatever the enemy attacks with, take it in at once, tread on what his side is doing, and win.
+
+In single combat too, if you strike after the enemy's sword has come down, it becomes clash, clash, and you get nowhere. Tread on the enemy's sword with your feet, as it were, as he strikes; win at the moment he strikes out, so that he cannot strike a second time. Treading is not only with the feet: tread with your body, tread with your mind, and of course tread with your sword, so that the enemy cannot make a second move. This is the spirit of taking the lead in everything. It does not mean colliding with the enemy at the same moment; it means following straight after him. Consider this well.
+
+# Knowing the Collapse
+
+Everything collapses. A house collapses, a body collapses, an enemy collapses; they collapse when the time comes and the rhythm goes wrong.
+
+In large-scale strategy, catch the rhythm of the enemy's collapse and pursue him without letting the moment slip. This matters. If you let the moment of collapse pass, he may recover. In single combat too, in a fight the enemy's rhythm goes wrong and he starts to crumble. If you are careless then, he will recover, come back fresh, and you will get nowhere. Follow his collapse and pursue him surely, so that he cannot right himself. This matters. Pursuing means pressing straight on. Strike so hard that he cannot recover. Understand "striking him away" well. If you do not break clean, the fight drags on. Work at it.
+
+# Becoming the Enemy
+
+Becoming the enemy means putting yourself in the enemy's place
+ and thinking from there. Look at the world: when a thief has shut himself up inside a house, people think of him as a strong enemy. But if you become that enemy and think as he does, he has the whole world against him, has fled inside, and has no way out. The man who has shut himself in is the pheasant; the man who goes in to kill him is the hawk. Work at this well.
+
+In large-scale strategy too, people think of "the enemy" as strong and become cautious. But if you have good troops, know the principles of strategy well, and understand well how to beat the enemy, there is nothing to worry about. In single combat too, put yourself in the enemy's place. He will think that if he meets someone who understands strategy well, is strong in its principles and an expert in the Way, he is sure to lose. Consider this well.
+
+# Letting Go of the Deadlock
+
+Letting go of the deadlock means this. When you and the enemy are both set on pushing against each other with the same spirit, the fight gets nowhere. When you see that it has become a contest of pushing, drop that spirit at once and know how to win by another means.
+
+In large-scale strategy too, if you stay deadlocked you get nowhere and lose men. It is essential to drop that spirit quickly and win by a means the enemy does not expect. In single combat too, when you feel a deadlock coming, change your mind at once, read the enemy's position, and find a quite different way to win. This matters. Understand it well.
+
+# Moving the Shadow
+
+Moving the shadow is for when you cannot see into the enemy's mind. In large-scale strategy, when you cannot judge the enemy's position at all, make as if to attack him strongly, and see what he means to do. Once you have seen his plan, it is easy to win by a different means.
+
+In single combat too, when the enemy holds his sword behind him or at his side, if you suddenly make as if to strike, he will show what is in his mind with his sword. Once it is shown and you know it, take that advantage and you will see how to win for certain. If you are careless, you will miss the rhythm. Consider this well.
+
+# Holding Down the Shadow
+
+Holding down the shadow is for when you can see the enemy's intention to attack. In large-scale strategy, this is called holding down what the enemy means to do. If you show the enemy strongly that you are holding down his advantage, he will be overpowered and change his mind. You too change your approach and, from an empty mind, take the lead and win.
+
+In single combat too, stop the strong intention rising in the enemy with a well-timed rhythm, and in the moment it stops, take the advantage and take the lead. Work at it well.
+
+# Passing It On
+
+Passing it on happens with everything. Sleepiness passes from one person to another; so does yawning; so does the mood of a time.
+
+In large-scale strategy, when the enemy is restless and you can see he is in a hurry, pay it no attention at all and show yourself to be completely relaxed; the enemy will catch it from you, and his spirit will slacken. When you see he has caught it, attack fast and strongly from an empty mind, and win.
+
+In single combat too, it is most important to be relaxed in body and mind, catch the moment the enemy slackens, attack strongly and quickly ahead of him, and win. There is something like this called "making him drunk": one way is the spirit of boredom, one is the spirit of carelessness, and one is the spirit of weakness. Work at it well.
+
+# Unsettling Him
+
+Unsettling can happen with anything. First by danger, second by the impossible, third by the unexpected. Consider this well. In large-scale strategy, unsettling the enemy is essential. Attack fiercely where he does not expect it, and before he has made up his mind, take the lead by your own advantage and win. This matters.
+
+In single combat too, look relaxed at first, then suddenly attack strongly, and following the rise and fall of his mind and his movements, without letting up for a breath, take the advantage at once and win. This matters. Consider this well.
+
+# Frightening Him
+
+Fright happens with everything. It is being frightened by what you did not expect. In large-scale strategy, you frighten the enemy not only by what is in front of his eyes. You frighten him with noise, or by making something small look large, or by threatening him suddenly from the side. That is where fright comes from. Catch the rhythm of his fright, and win by that advantage.
+
+In single combat too, frighten him with your body, frighten him with your sword, frighten him with your voice; suddenly do something he did not have in mind, take the advantage of his fright, and win at once. This matters. Consider this well.
+
+# Blending In
+
+When you and the enemy are close and both are pushing hard against each other, and you see you are getting nowhere, at once blend in with the enemy, become one with him, and win by the advantage that comes from being mixed together. This matters.
+
+In large and small strategy alike, when you and the enemy stand apart and push against each other with no result, at once mix in with the enemy so that there is no longer any line between you; gain the advantage within that, find the victory within that, and win strongly. Consider this well.
+
+# Injuring the Corners
+
+Injuring the corners means this. When you push against anything strong, you cannot push straight into it.
+ In large-scale strategy too, look at the enemy's troops, strike at the corner of the strong part that juts out, and gain the advantage there. As the corner weakens, the whole weakens with it. Even as it weakens, keep striking at its corners; that is how you win. This matters.
+
+In single combat too, if you wound the corners of the enemy's body, and his body grows even a little weaker and starts to give way, it is easy to win. Consider this well, and learn where to win.
+
+# Confusing Him
+
+Confusing the enemy means not letting him feel sure of himself. In large-scale strategy, on the field of battle, gauge the enemy's mind, and by the wisdom of my strategy make his mind waver: make him think "this way or that", "too slow or too fast"; catch the rhythm when he becomes confused, and know how to win for certain.
+
+In single combat too, when the moment comes, try many techniques on him: make as if to strike, or as if to thrust, or make him think you will close in; when you catch the sign that he is confused, you win as you please. This is the heart of fighting. Consider this well.
+
+# The Three Shouts
+
+The three shouts are the shouts of beginning, middle and end, three kinds of shout. It is important to shout according to the situation. A shout carries force, so people shout at fires, and at wind and waves; the voice shows strength.
+
+In large-scale strategy, the shout at the start of battle is made as loud and overwhelming as possible. The shout during the fighting is low in pitch and comes up from deep inside as you attack. After you have won, you shout loud and strong. These are the three shouts.
+
+In single combat too, to move the enemy, make as if to strike and shout "Ei!" at the start, and bring your sword out after the shout. And the shout after you have cut the enemy announces your victory. These are called the shouts before and after. You never shout loudly at the same moment as your sword strikes. A shout during the fight rides on the rhythm and is low. Consider this well.
+
+# Mixing In
+
+In a large battle, when the two armies face each other and the enemy is strong, mixing in means this: attack one part of the enemy; when you see it giving way, leave it and attack another strong part, broadly moving in a zigzag, like a winding mountain path.
+
+In single combat too, this is the spirit when you face many enemies alone. Deal with them one side at a time, and when one side gives way, attack the stronger side next. Catch the enemy's rhythm, move left and right in a zigzag in a good rhythm, watch how the enemy shows himself, and attack. Once you have read his position and are breaking through, have no thought of falling back at all, and win strongly. In single combat too, when you close with a strong enemy, it is the same spirit. Mixing in means going on without ever knowing how to take a step back. Understand this well.
+
+# Crushing
+
+Crushing means seeing the enemy as weak, making yourself strong, and crushing him. In large-scale strategy, when you see that the enemy's force is small, or even if it is large, when it is confused and weakening, pile on from the top and crush it completely. If you crush weakly, he may recover. Understand the feeling of crushing something in your fist.
+
+In single combat too, when the enemy is less skilled than you, or his rhythm goes wrong and he starts to give ground, do not give him a moment to breathe, do not even let him meet your eyes, and crush him outright. This matters. Above all, do not let him get up again even a little. Consider this well.
+
+# Mountain and Sea
+
+Mountain and sea means it is bad to do the same thing again and again in a fight with the enemy. You may have to do the same thing twice, but never three times. When you try a technique on the enemy and it does not work the first time, you may press it once more; if that still does not work, suddenly try something quite different, and if that gets nowhere either, try something different again. So if the enemy expects the mountain, come at him as the sea; if he expects the sea, come at him as the mountain. This is the Way of strategy. Consider this well.
+
+# Knocking Out the Bottom
+
+Knocking out the bottom means this. When you fight an enemy and win on the surface by the principles of the Way, the enemy's spirit may not be extinguished: he is beaten on the surface but not beaten in his heart. When that happens, change your spirit at once, extinguish his spirit, and make sure he is beaten from the bottom of his heart. This matters.
+
+You can knock out the bottom with the sword, with the body, or with the mind. It cannot be understood in one way only. When the enemy has collapsed from the bottom, you need not keep your guard up; otherwise, keep it up. If he still has heart left, he will not easily collapse. In large and small strategy alike, train well in knocking out the bottom.
+
+# Starting Afresh
+
+Starting afresh means this: when you and the enemy are fighting and it becomes tangled and gets nowhere, throw off your previous spirit and think of starting everything new; catch that rhythm and find how to win. Whenever you feel that you and the enemy are grinding against each other, change your mind at once and win by a quite different advantage. In large-scale strategy too, it is important to understand starting afresh. With the wisdom of strategy you will see it at once. Consider this well.
+
+# Rat's Head, Ox's Neck
+
+Rat's head, ox's neck means this. In a fight with the enemy, when you are both absorbed in small details and it becomes tangled, always think of the Way of strategy as "rat's head, ox's neck, rat's head, ox's neck": in the middle of the smallest detail, suddenly become large. Switching between small and large is one of the main attitudes of strategy. It is essential for a warrior to keep this "rat's head, ox's neck" in mind even in daily life. In large-scale and small-scale strategy alike, never lose this spirit. Consider this well.
+
+# The General Knows His Troops
+
+The general knows his troops means this. Whenever it comes to a fight, once you have reached the way you intend to fight, practise strategy without a break, gain the wisdom of strategy, and think of every enemy as your own troops, to do with as you wish. When you mean to move the enemy around freely, you are the general and the enemy is your troops. Work at this.
+
+# Letting Go of the Hilt
+
+There are many meanings in letting go of the hilt. There is the spirit of winning without a sword, and there is the spirit of not winning with the sword. Where this leads cannot be written down. Train well.
+
+# The Body of a Rock
+
+The body of a rock: when you have mastered strategy, you suddenly become like a great rock, which nothing can strike and nothing can move. This is passed on by word of mouth.
+
+# Closing of the Book of Fire
+
+What I have written here is only what has constantly come to my mind about the practice of swordsmanship in this school. Since this is the first time I have written these principles down, things may be out of order, and it is hard to explain them in detail. Even so, it should serve as a guide for anyone who wants to learn this Way.
+
+Since my youth I have given my mind to the Way of strategy. I have worn out my body and my hands in every part of swordsmanship, tried every kind of spirit, and looked into the other schools. Some of them talk cleverly; some do fine tricks with their hands that look good to others; but not one of them is the true Way. Even if you practise such things and think you are training your body and mind, all of it becomes a sickness of the Way that stays with you and is hard to lose. It is how the direct Way of strategy decays in the world and the Way falls into ruin.
+
+To fight an enemy and win, by swordsmanship that has become the true Way, there is not the slightest need to change this method. If you gain the wisdom of my strategy and practise what is straight, there can be no doubt that you will win.
+
+The twelfth day of the fifth month, Shōhō 2 (1645). Shinmen Musashi no Kami Genshin (seal).
+To Terao Magonojō and Furuhashi Sōzaemon.
+
+# The Book of Wind
+
+Knowing the ways of other schools of strategy: in this scroll, the Book of Wind, I write about the other schools. Without knowing the ways of other schools, you cannot truly understand the principles of my own.
+
+Looking into other schools of strategy, there are some that take up a large sword and make strength their whole art. There are schools that follow their Way with a short sword, which they call the kodachi. Some devise many sword techniques, and hand down their Way through sword positions they call "surface" forms and "inner" forms. In the later part of this scroll I show clearly that none of these is the true Way, and make known what is good and bad, right and wrong in them. The principles of my school are a different thing.
+
+The other schools make an art of it to earn a living: they add colour, make it flower and turn it into something to sell. Is that not why they are not the true Way? And strategy in the world sees only swordsmanship, and that narrowly: people learn to swing a sword, train the body, and think that winning comes from quick hands. None of this is a sure Way. In this book I set down the shortcomings of the other schools one by one. Consider them well and understand the principles of the two-sword Ichi school.
+
+# Schools That Use an Extra-Long Sword
+
+Some schools prefer an extra-long sword. From the point of view of my strategy, I see them as weak schools. The reason is that they do not know the principle of beating others by any means at all; they rely on the length of the sword and want to win from far away, and that is why they prefer a long sword. People say "an inch longer is an advantage", but that is the talk of people who do not know strategy. So, without the principles of strategy, they try to win from a distance by length. That comes from a weak spirit, and that is why I see it as weak strategy.
+
+If the enemy comes close, near enough to grapple, the longer the sword, the less you can strike with it; there is no room to use it, the sword becomes a burden, and you are worse off than a man with a short sword. Those who like a long sword will have their reasons, but those reasons are only good for themselves. Seen from the true Way in the world, they have no sense.
+
+Must you always lose if you have a short sword and no long sword? In some places, hemmed in above, below or at the sides, or where only short swords are allowed, to want a long sword is to doubt strategy, and that is a bad spirit. Some people are not strong; some cannot wear a long sword because of their build. Since old times it has been said that the large includes the small, so I do not dislike length for no reason. What I dislike is a mind that leans toward length.
+
+In large-scale strategy, the long sword is a large army, the short sword is a small one. Can a small army not fight a large one? To win with a small army is the virtue of strategy. In the past there have been many cases of a small force beating a large one. In my school I dislike such a one-sided, narrow mind.
+ Consider this well.
+
+# The "Strong Sword" of Other Schools
+
+There should be no such thing as a strong sword or a weak sword. A sword swung with a strong spirit is rough, and roughness alone will hardly win. And if, when you cut a man with a so-called strong sword, you try to cut with forced strength, you will fail to cut. Even when cutting a test body, it is bad to try to cut strongly.
+
+No one, when crossing swords with an enemy, thinks of cutting weakly or cutting strongly. When you mean only to cut a man down and kill him, there is no thought of strength, and of course no thought of weakness; you think only of killing him. If you knock the enemy's sword hard with a strong sword, you go too far and it always goes badly. If you hit his sword hard, your own sword may break. So there is no such thing as a strong sword.
+
+In large-scale strategy too, if you have strong troops and mean to win the battle by strength, the enemy too has strong troops and means to fight strongly. It is the same on both sides. In anything, you cannot win without the right principle. In my Way, we do not think of forcing anything in the least; with the wisdom of strategy we find how to win in any situation. Work at this well.
+
+# The Short Sword of Other Schools
+
+To think of winning with a short sword alone is not the true Way. Since ancient times the words tachi and katana have been used to mark the long and the short. A strong man in the world can swing even a large sword lightly, so there is no reason to prefer the short one by force; such men use length, and carry spears and halberds too.
+
+To think of slipping in with a short sword, leaping in or grabbing when the enemy's sword leaves a gap is one-sided and bad. Waiting for a gap makes you always look a step behind, and it leads to tangling, so I dislike it. Trying to get inside the enemy's guard and grapple with a short weapon is no use among many enemies. Those who are good with the short sword may think they will cut through a crowd, leap freely and grapple, but everything they do becomes defence, they get caught up, and it is not a sure Way.
+
+It is better to keep yourself strong and straight, chase others around, make them jump and dodge, set them in confusion, and make winning for certain the main thing. The same principle holds in large-scale strategy: if you can, attack the enemy with superior numbers, overwhelm him on the spot and crush him at once. That is the heart of strategy.
+
+When people in the world train in anything, if they always practise blocking, dodging, slipping away and ducking, their minds are pulled by these tricks and others push them around. Since the Way of strategy is straight and true, it is essential to chase others and make them follow you by the true principle. Consider this well.
+
+# The Many Sword Techniques of Other Schools
+
+To teach a great many sword techniques is to make the Way into something to sell, so that beginners will be impressed that you know so many. This is a mind that strategy rejects. The reason is that to think there are many ways of cutting a man is a confused mind. In this world there is no different way of cutting a man. Whether one knows the art or not, even a woman or a child, there are not many ways of striking and cutting. Apart from that, there is only stabbing and slashing.
+
+Since it is first of all a way of cutting, there is no reason for many techniques. Even so, depending on the place and the situation, where you are hemmed in above or at the side, you hold the sword so it is not blocked, and so there are the five guards in the five directions. Beyond that, twisting the hands, turning the body, leaping aside and dodging to cut a man is not the true Way. You cannot cut a man by twisting, cannot cut him by turning, cannot cut him by leaping, cannot cut him by dodging. None of it is any use.
+
+In my strategy, keep your bearing and your mind straight, make the enemy twist and bend, and win where his mind is twisted and turned. This matters. Consider this well.
+
+# The Sword Guards of Other Schools
+
+To make sword guards the main thing is a mistake. Guards in this world are for when there is no enemy. The reason is that laying down rules from old precedent or present-day custom has no place in the way of contest. You plan to put the opponent at a disadvantage.
+
+In everything, a guard means making use of what does not move. Building a castle, or setting up a camp, means staying firm and unmoved when others attack: that is its ordinary meaning. But in the way of contest in strategy, you always aim to take the lead in everything. The spirit of taking a guard is the spirit of waiting for the other to take the lead. Consider this and work at it well.
+
+In the way of contest in strategy, you move the other man's guard, do what is not in his mind, unsettle him or frighten him, and win by taking the rhythm of the moment he is confused. So I dislike guards, which mean being a step behind. That is why my Way speaks of "guard and no guard": there are guards, and yet no guards.
+
+In large-scale strategy too, judge how many the enemy are, take in the battlefield, know the state of your own troops, then set out your troops and begin the battle: this is the heart of battle. Whether the other side takes the lead against you or you take it against them makes twice the difference. To learn to hold a good guard, take the enemy's sword well and parry well, is like making a fence of spears and halberds. When you strike the enemy, it should be as if you pulled up the fence posts and used them as spears and halberds. Consider this well.
+
+# Where Other Schools Fix the Eyes
+
+Depending on the school, some fix their eyes on the enemy's sword, some on his hands, some on his face, some on his feet. If you try to fix your eyes on one particular thing like this, your mind becomes confused, and it turns into what is called a sickness of strategy.
+
+The reason is this. People who play kickball do not keep their eyes fixed on the ball, yet they can kick it with every kind of difficult kick, chasing it, turning as they kick, because they have grown used to it; they do not need to look at it closely. Jugglers too, once they are used to their art, can balance a door on their nose and juggle several swords like balls. None of them fixes his eyes on anything, but because they handle these things all the time, they see them naturally.
+
+In the Way of strategy too, once you have grown used to one enemy after another, have learned how heavy or light a man's mind is, and have mastered the Way, you see everything, even how near or far and how fast or slow the sword is. In strategy, the gaze is broadly the eye fixed on the other man's mind. In large-scale strategy, it is the eye fixed on the state of the enemy's troops.
+
+Of the two ways of looking, perceiving and seeing, make perceiving strong: see the enemy's mind, see the state of the place, look widely, see the condition of the battle and how strong or weak each moment is, and win rightly. This is the main thing. In large and small strategy alike, there is no fixing your eyes on small things. As I wrote before, if you fix your eyes on fine, small things, you forget the large things, your mind goes astray, and a sure victory slips away. Consider this principle well and train in it.
+
+# The Footwork of Other Schools
+
+In the way they step, other schools speak of floating feet, leaping feet, springing feet, stamping feet, crow's feet and so on, all kinds of quick steps. From the point of view of my strategy, all of these fall short.
+
+I dislike floating feet because in a fight the feet tend to float, so the way is to tread as firmly as you can. I do not like leaping feet: a leap needs a start, and after leaping you become fixed; there is no reason to leap again and again, so leaping feet are bad. With springing feet, the spirit of springing gets you nowhere. Stamping feet are waiting feet, and I truly dislike them. There are also crow's feet and other quick steps.
+
+You may have to fight an enemy in a marsh or a bog, by mountain streams, on stony ground or on a narrow path; in some places you cannot leap or spring, and quick steps cannot be made. In my strategy the footwork does not change. Always, as if walking along a road, follow the enemy's rhythm, find the right bearing for haste and for calm, and move the feet neither too little nor too much, never in disorder.
+
+In large-scale strategy too, moving the feet is essential. If you attack too quickly without knowing the enemy's mind, the rhythm goes wrong and it is hard to win. And if your step is too slow, you will not see when the enemy is confused and starting to collapse, and you will let the victory slip and fail to settle the fight quickly. See when the enemy is confused and collapsing, and win without giving him the least chance to recover. This matters. Train in it well.
+
+# Speed in Other Schools
+
+Speed in strategy is not the true Way. We speak of fast and slow when something is out of rhythm. When someone becomes skilled in his Way, he does not look fast. For example, there are fast walkers who go forty or fifty ri in a day; even they do not run fast from morning to night. A poor walker may seem to run all day and yet get nowhere.
+
+In Noh dance, if a poor singer sings along with a skilled one, he falls behind and seems rushed. When drums are played for Oimatsu, a slow piece, the poor drummer falls behind or rushes ahead even there. Takasago is a fast piece, but if you go too fast you stumble, as they say, and miss the rhythm. Of course, being slow is bad too. What a skilled man does looks unhurried, yet never misses the beat. Whatever it is, what an experienced man does never looks rushed. Learn the principle of the Way from these examples.
+
+Above all, in the Way of strategy, speed is bad. The reason is that in some places, such as marshes and bogs, you cannot move your body and feet fast. With a sword, all the less can you cut fast. If you try to cut fast, as if it were a fan or a short knife, a quick flick will not cut at all. Understand this well.
+
+In large-scale strategy too, an eager, hurrying mind is bad. With the spirit of holding down the pillow, you will never be even a little late. And when the other man is reckless and fast, it is essential to go against him: become calm and do not follow him. Work at this spirit and train in it.
+
+# The "Inner" and "Surface" Teachings of Other Schools
+
+In strategy, what should be called the surface and what the inner part? In some arts, depending on the matter, there are inner and outer teachings, called "secrets" and "the ultimate". But when it comes to the principle of exchanging blows with the enemy, it is not that you fight with the surface and cut with the inner part.
+
+In teaching my strategy, I first have a beginner practise the techniques he can do easily and teach him first the principles he can grasp quickly. As for what his mind cannot yet reach, I watch to see how far his mind has opened, and teach him the deeper principles later, step by step. Even so, since in the main I have him learn what fits the real situation, there is no such thing as an inner part and an entrance.
+
+So it is in the world: when you go into the mountains looking for the innermost part, if you go further in you come out at the entrance again. In any Way there are times when the inner part is what is needed, and times when it is better to bring out the entrance.
+ In the principles of this kind of fighting, what is there to hide, and what to reveal?
+
+So in handing on my Way, I do not care for written oaths and pledges with penalties. I gauge the understanding of the person learning this Way, teach him the straight Way, have him throw away the bad habits of the "five ways" and "six ways" of strategy, let him enter of himself the true Way of the warrior's method, and make his mind free of doubt. That is the Way of my strategy. Train in it well.
+
+# Closing of the Book of Wind
+
+Above, in the Book of Wind, I have written in outline about the strategy of other schools under nine headings. I could have set down clearly each school's teachings, from the entrance to the inner part, but I have deliberately not named any school or any of its great secrets. The reason is that each school's view and each way's teaching depend on the person and what he thinks, so each has its own opinions, and even within the same school the spirit differs a little. For the sake of the future, I have not written down the lineages of the schools.
+
+I have divided the other schools broadly into nine. Seen from the way of the world and from the straight principles of human beings, they lean toward length or make a principle of shortness, they lean toward strength or weakness, roughness or fineness. All of these are crooked ways, so even without my naming the entrance and inner teachings of the other schools, everyone can recognise them.
+
+In my school, there is no entrance and no inner part to the sword, and no ultimate guard. Only to understand its virtue with the mind: this is the essence of strategy.
+
+The twelfth day of the fifth month, Shōhō 2 (1645). Shinmen Musashi no Kami Genshin (seal).
+To Terao Magonojō and Furuhashi Sōzaemon.
+
+# The Book of Emptiness
+
+The Way of strategy of the two-sword Ichi school is set down here as the Book of Emptiness.
+
+What is meant by emptiness is that which has nothing in it, that which cannot be known: that is seen as emptiness. Of course, emptiness is nothing. Knowing what exists, you know what does not exist. That is emptiness.
+
+People in the world, seeing wrongly, take not understanding things for emptiness. That is not true emptiness; it is all confusion. In this Way of strategy too, when a warrior walks the Way without knowing the warrior's method, that is not emptiness. People are confused in many ways and call it emptiness when they do not know what to do; but this is not true emptiness.
+
+A warrior learns the Way of strategy surely, works well at the other martial arts too, is not in the least dark about the Way a warrior walks, has no confusion in his mind, and, never slackening, morning after morning and hour after hour, polishes both heart and mind and sharpens both eyes, perceiving and seeing. When there is not the least cloud, when the clouds of confusion have cleared: that is where you should know true emptiness.
+
+As long as you do not know the true Way, whether by the Buddha's teaching or by the ways of the world, each of you thinks his own way sure and good. But if you look from the straight way of the mind, and measure against the great standard of the world, each person's partiality to himself and the distortions of each person's eyes turn him away from the true Way. Know this spirit, take what is straight as your foundation, take the true mind as your Way, practise strategy widely, rightly and clearly, think in terms of what is large, take emptiness as the Way, and see the Way as emptiness.
+
+In emptiness there is good and no evil.
+Wisdom exists. Principle exists. The Way exists.
+The mind is emptiness.
+
+The twelfth day of the fifth month, Shōhō 2 (1645). Shinmen Musashi no Kami Genshin (seal).
+To Terao Magonojō and Furuhashi Sōzaemon.
+
+# A Later Note by a Copyist
+
+(This note is not by Musashi. It was added by a later copyist in Furuhashi Sōzaemon's line, and is missing from one of the manuscripts the 1915 edition compared.)
+
+My handwriting is poor and this copy falls short, but I have written it out and send it to you as a keepsake. Read it closely and work at it. I am especially grateful for this book. Since I first read it, some of my confusion about the Way has cleared: it comes down to the two, life and death. On no account show it to others.
+
+Lord Bushū (Musashi), in his old age in Higo, when his strategy had ripened, at last took on three disciples and gave them licences like this one. When he was young he was short-tempered and never took on disciples at all, but in old age he left these instructions.
+
+The three disciples he took were Terao Magonojō, his younger brother Motome, and Furuhashi Sōzaemon. It is said there were no others. He never had them sign oaths or pledges, and there were no secret places or secret teachings; his view was, "Why hold anything back from a sincere person?" Of the three, Furuhashi Sōzaemon was somewhat less skilled in strategy. I am of Furuhashi's line.
+
+His last instruction to the three disciples was this: those he licensed in his school were to sign a pledge that if they fought a man of another school and lost, they would not go on living. That was the only pledge he had them write. It was a commitment with no way out, and that is why nothing was kept secret: firmly resolve to die, and then fight.
+
+He died on the nineteenth day of the fifth month. On the twelfth he called the three to him and told them to remember well the things he had said in their everyday talks; there was no book of his, and after reading this writing they were to burn it. So it is said he handed it to them.
+
+Terao Magonojō: first disciple, swordsman, stipend of 200 koku.
+His brother Motome no Suke: second disciple, practised the forms, useful in all things, stipend of 500 koku. He served at Shimabara.
+Furuhashi Sōzaemon: third disciple, a little behind the other two in swordsmanship, it is said, and he trained little; a later disciple. Stipend of 200 koku. A fine writer, he was secretary to the late Lord of Etchū. Later he asked for leave, went to Edo, and died there. I am of this line.
+
+End of the Book of Five Rings.

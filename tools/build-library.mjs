@@ -7,6 +7,7 @@
 // Gutenberg for these texts. `pgId` is kept only as an internal reference.
 import fs from 'node:fs';
 import path from 'node:path';
+import { cleanBook } from './clean-book.mjs';
 
 const LIB = process.argv[2];
 if (!LIB) throw new Error('Pass the library folder path');
@@ -48,11 +49,24 @@ const FOLDERS = {
 };
 
 // Xenophon wrote many non-philosophical works; keep only the ones about Socrates.
+// Still in copyright where the app is sold: Jung died in 1961, so his works stay protected in the EU and UK
+// until the end of 2031 (these 1915–16 translations are free only in the US). Chat only until then.
+const PROTECTED = new Set([48225, 65903, 66041]);
+// Left out of the library (6 Dec 2026), so search never takes other people's words for the philosopher's:
+// anthologies of many writers (Harvard Classics essays under Kant, Davis's "Chinese Literature" under
+// Confucius), Plutarch's Lives in full (dozens of other lives; only the Life of Alexander is kept, in
+// tools/texts) and the children's retelling, and copies of books already here (Republic ×2, Long's
+// Marcus Aurelius again, Joyful Wisdom again, Spinoza's Ethics in five parts besides the whole).
+const LEFT_OUT = new Set([5637, 10056, 674, 14033, 14114, 14140, 44315, 2484, 150, 55201, 15877, 52124, 919, 920, 948, 971, 975]);
+// Translators the file names leave out.
+const TRANSLATORS = { 2680: 'Meric Casaubon' };
 const SOCRATIC_XENOPHON = /^(The Apology|The Memorabilia|The Memorable Thoughts of Socrates|The Symposium|The Economist)/;
 // Books already bundled in the app keep their short ids.
 const BUNDLED = { 6920: 'meditations', 45109: 'enchiridion', 1656: 'apology', 2017: 'dhammapada', 216: 'tao-te-ching', 4363: 'beyond-good-and-evil' };
 // Short display titles for well-known editions.
-const TITLES = { 6920: 'Meditations', 45109: 'The Enchiridion', 1656: 'Apology', 2017: 'The Dhammapada', 216: 'Tao Te Ching', 4363: 'Beyond Good and Evil' };
+const TITLES = { 6920: 'Meditations', 45109: 'The Enchiridion', 1656: 'Apology', 2017: 'The Dhammapada', 216: 'Tao Te Ching', 4363: 'Beyond Good and Evil', 1171: "Xenophon's Apology of Socrates" };
+// Plato's dialogues of Socrates' trial and death also appear on Socrates' page (the famous Apology is Plato's).
+const ALSO_FEATURING = { 1656: ['socrates'], 13726: ['socrates'] };
 const START_AT = { 6920: 'THE THOUGHTS OF MARCUS AURELIUS ANTONINUS.', 45109: 'THE ENCHIRIDION' };
 // [first block, last block]: skips title pages, transcribers' notes and editors' prefaces and endnotes, so
 // nobody else's words are taken for the author's (rule 4).
@@ -60,6 +74,8 @@ const RANGE = {
   2434: [6], 45988: [9], 5500: [16], 575: [15], 39862: [12], 2944: [5], 2945: [3], 29433: [11], 6312: [13], 12843: [63], 71393: [21], 69258: [23], 39827: [9],
   48225: [23], 65903: [172], 66041: [67], 50750: [14], 37499: [108, 2986], 53967: [41], 53968: [20], 53969: [17], 53970: [23], 50118: [7],
   3420: [33], 62757: [7], 3529: [18], 67466: [12], 134: [18], 16357: [7], 34413: [74],
+  // Plato's Apology: starts at the speech itself, after Jowett's introduction.
+  1656: [35],
 };
 const FURNITURE = /^(\*\s?)+$|^-{3,}$|^\[(Illustration|Picture)|^_?Published for Henry|^_To face p|^(Produced|Transcribed|E-text prepared) (by|from)|^\[?Transcriber/i;
 const BACK_MATTER = /^(THE END|FINIS|END OF .{3,30}|INDEX( OF FIRST LINES)?|GLOSSARY|.?.?.?Transcriber.s notes?|APPENDIX TO ESSAYS)([ .:]|$)/i;
@@ -95,9 +111,11 @@ for (const [folder, meta] of Object.entries(FOLDERS)) {
     for (const f of fs.readdirSync(path.join(dir, sub.name))) {
       const m = f.match(/^(.*?)(?: - tr\. (.*?))? \[PG (\d+)\]\.txt$/);
       if (!m) continue;
-      const [, rawTitle, translator, pg] = m;
+      const [, rawTitle, fileTranslator, pg] = m;
       const pgId = Number(pg);
+      const translator = TRANSLATORS[pgId] ?? fileTranslator;
       if (/An Index/i.test(rawTitle)) continue;
+      if (PROTECTED.has(pgId) || LEFT_OUT.has(pgId)) continue;
       if (meta.id === 'socrates' && !SOCRATIC_XENOPHON.test(rawTitle)) continue;
       if (seen.has(pgId)) {
         // Same book in two folders (Diogenes Laertius for Diogenes and Epicurus): add the philosopher.
@@ -125,8 +143,12 @@ for (const [folder, meta] of Object.entries(FOLDERS)) {
         const last = blocks.findIndex((t, i) => i > blocks.length * 0.6 && BACK_MATTER.test(t));
         blocks = blocks.slice(0, last > 0 ? last : undefined).filter((t) => !FURNITURE.test(t));
       }
-      const paragraphs = blocks.map((t) => (isHeading(t) || EXTRA_HEADING[pgId]?.test(t) ? { h: t.length > 120 ? t.slice(0, t.indexOf(';') > 0 ? t.indexOf(';') : 120) : t } : { p: t }));
-      const words = blocks.join(' ').split(' ').length;
+      // Ads, e-book notes, indexes and other text that is not the author's are taken out (clean-book.mjs).
+      const { paragraphs } = cleanBook(
+        blocks.map((t) => (isHeading(t) || EXTRA_HEADING[pgId]?.test(t) ? { h: t.length > 120 ? t.slice(0, t.indexOf(';') > 0 ? t.indexOf(';') : 120) : t } : { p: t })),
+        { translator },
+      );
+      const words = paragraphs.map((p) => p.p ?? p.h).join(' ').split(' ').length;
       // Strip "Complete Works, Volume…" and any word left dangling ("The Genealogy of Morals The").
       const title = TITLES[pgId] ?? rawTitle.replace(/ Complete Works, Volume.*$/i, '').replace(/\s+/g, ' ').trim().replace(/\s+Complete?$/, '').replace(/\s+(The|A|An|And|Of)$/, '');
       const entry = {
@@ -134,7 +156,7 @@ for (const [folder, meta] of Object.entries(FOLDERS)) {
         pgId,
         title,
         author: meta.id,
-        featuring: [meta.id],
+        featuring: [meta.id, ...(ALSO_FEATURING[pgId] ?? [])],
         writtenBy: writtenBy ?? null,
         translator: translator ?? null,
         language: LANGS[langName] ?? 'en',
@@ -145,6 +167,29 @@ for (const [folder, meta] of Object.entries(FOLDERS)) {
       catalog.push(entry);
     }
   }
+}
+
+// Texts we prepared ourselves (tools/texts): our own translations of public-domain originals whose
+// printed English translations are still in copyright, and public-domain translations that are not
+// on Project Gutenberg (typed up from scans). "# " lines are headings, every other line a paragraph.
+const OWN_TRANSLATIONS = [
+  { id: 'the-book-of-five-rings', file: 'the-book-of-five-rings.txt', title: 'The Book of Five Rings', author: 'musashi', translator: 'Ask a Philosopher (AI-assisted)' },
+  // Collier's 1701 translation as revised by Alice Zimmern, from a scan of the 1887 printing.
+  { id: 'meditations-collier', file: 'meditations-collier.txt', title: 'The Meditations of Marcus Aurelius', author: 'marcus-aurelius', translator: 'Jeremy Collier (revised by Alice Zimmern, 1887)' },
+  // Plutarch's Life of Alexander alone, cut from the Dryden–Clough Lives (Project Gutenberg 674).
+  { id: 'plutarch-life-of-alexander', file: 'plutarch-life-of-alexander.txt', title: 'Life of Alexander', author: 'alexander', writtenBy: 'Plutarch', translator: 'John Dryden (revised by Arthur Hugh Clough)' },
+];
+for (const o of OWN_TRANSLATIONS) {
+  const paragraphs = fs
+    .readFileSync(path.resolve('tools/texts', o.file), 'utf8')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => (l.startsWith('# ') ? { h: l.slice(2) } : { p: l }));
+  const words = paragraphs.map((p) => p.p ?? p.h).join(' ').split(' ').length;
+  const entry = { id: o.id, pgId: 0, title: o.title, author: o.author, featuring: [o.author], writtenBy: o.writtenBy ?? null, translator: o.translator, language: 'en', minutes: Math.max(1, Math.round(words / 230)), bundled: false };
+  fs.writeFileSync(path.join(OUT, `${o.id}.json`), JSON.stringify({ ...entry, paragraphs }));
+  catalog.push(entry);
 }
 
 catalog.sort((a, b) => (a.language === 'en' ? 0 : 1) - (b.language === 'en' ? 0 : 1) || a.author.localeCompare(b.author) || a.title.localeCompare(b.title));

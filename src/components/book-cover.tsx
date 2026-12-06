@@ -1,5 +1,5 @@
-// Book covers, drawn like printed paperbacks: a painting with a title panel, a full-bleed painting, a framed
-// plate on coloured paper, or an ornament on coloured paper — with a spine crease, page edge and gloss.
+// Book covers, drawn like printed paperbacks: a picture with a title panel, a full-bleed picture, a framed
+// plate on coloured paper, a first edition's title page, or an ornament on coloured paper — with a spine crease, page edge and gloss.
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
@@ -130,6 +130,7 @@ export function BookCover({ title, author, edition, width = 132, bookId }: { tit
   const cover: Cover = meta ? coverFor(meta) : { layout: 'motif', motif: 'laurel', tone: 0 };
   const c = PAPERS[cover.tone % PAPERS.length];
   const art = cover.art ? COVER_ART[cover.art].image : null;
+  const focus = cover.art ? { left: '50%', ...COVER_ART[cover.art].focus } : undefined;
   const name = shortTitle(title);
   const words = name.split(/\s+/);
   const longest = Math.max(...words.map((w) => w.length));
@@ -163,7 +164,7 @@ export function BookCover({ title, author, edition, width = 132, bookId }: { tit
       style={{ width, height: h, borderTopLeftRadius: 2 * k, borderBottomLeftRadius: 2 * k, borderTopRightRadius: 4 * k, borderBottomRightRadius: 4 * k, overflow: 'hidden', backgroundColor: c.paper }}>
       {cover.layout === 'panel' && art && (
         <>
-          <Image source={art} style={{ width: '100%', height: tiny ? '100%' : '63%' }} contentFit="cover" />
+          <Image source={art} style={{ width: '100%', height: tiny ? '100%' : '63%' }} contentFit="cover" contentPosition={focus} />
           {!tiny && (
             <View style={{ flex: 1, backgroundColor: c.paper, borderTopWidth: 2.5 * k, borderTopColor: c.accent, paddingLeft: 13 * k, paddingRight: 8 * k, paddingVertical: 5 * k, justifyContent: 'center', gap: 3.5 * k }}>
               {authorText(c.accent)}
@@ -176,7 +177,7 @@ export function BookCover({ title, author, edition, width = 132, bookId }: { tit
 
       {cover.layout === 'full' && art && (
         <>
-          <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={focus} />
           {!tiny && (
             <>
               <LinearGradient colors={['rgba(0,0,0,0.72)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.65)']} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
@@ -199,7 +200,7 @@ export function BookCover({ title, author, edition, width = 132, bookId }: { tit
         <View style={{ flex: 1, paddingLeft: (tiny ? 4 : 13) * k, paddingRight: (tiny ? 4 : 9) * k, paddingTop: 10 * k, paddingBottom: 9 * k, gap: 7 * k }}>
           {!tiny && <View style={{ minHeight: 44 * k, justifyContent: 'center' }}>{titleText(c.ink, 18, 3)}</View>}
           <View style={{ flex: 1, borderWidth: Math.max(1, 1.4 * k), borderColor: c.accent, padding: 2 * k }}>
-            <Image source={art} style={{ flex: 1 }} contentFit="cover" />
+            <Image source={art} style={{ flex: 1 }} contentFit="cover" contentPosition={focus} />
           </View>
           {!tiny && (
             <View style={{ gap: 2 * k }}>
@@ -207,6 +208,13 @@ export function BookCover({ title, author, edition, width = 132, bookId }: { tit
               {editionText(c.ink)}
             </View>
           )}
+        </View>
+      )}
+
+      {cover.layout === 'page' && art && (
+        // The first edition's own title page, as printed.
+        <View style={{ flex: 1, backgroundColor: '#EFE6D2' }}>
+          <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={focus} />
         </View>
       )}
 

@@ -1,7 +1,8 @@
 // Reader — matches the Figma "Library & Reader" section:
 //   Reader — Selection toolbar (54:90899), Reader — Ask Marcus (55:90899), Reader — Explain simply (55:92599),
 //   Reader — Reading settings (55:94250) and Reader — Light mode (108:118197).
-// Tap a paragraph to select it: highlight colours, copy, share, Ask <author>, Explain simply.
+// Selecting text: on phones, press and hold a word, then drag the two handles (a magnifier shows the words
+// under your finger); with a mouse, select as usual. Then: highlight colours, copy, share, Ask <author>, Explain simply.
 import * as Clipboard from 'expo-clipboard';
 import { router, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -10,7 +11,7 @@ import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable,
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { HeaderBar, SmallIconCircle, SparkleIcon } from '@/components/figma';
-import { ReaderParagraph, snapToWords } from '@/components/reader-paragraph';
+import { ReaderParagraph, TOUCH_SELECT, snapToWords } from '@/components/reader-paragraph';
 import { Skeleton, SkeletonLines } from '@/components/skeleton';
 import { Portrait, T } from '@/components/ui';
 import { pagesOf, sectionOf, useBook, type Block } from '@/data/books';
@@ -139,6 +140,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
   }
   const pinch = useRef<number | null>(null);
   const [pinching, setPinching] = useState(false);
+  const [draggingSel, setDraggingSel] = useState(false); // a selection handle is being dragged
   const touchGap = (e: GestureResponderEvent) => {
     const t = e.nativeEvent.touches;
     return t.length >= 2 ? Math.hypot(t[0].pageX - t[1].pageX, t[0].pageY - t[1].pageY) : 0;
@@ -231,7 +233,8 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
 
   // Web: read the browser selection when the mouse / finger is released.
   useEffect(() => {
-    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    // (Touch screens use the paragraph's own handles instead.)
+    if (Platform.OS !== 'web' || TOUCH_SELECT || typeof document === 'undefined') return;
     const handler = (ev: Event) => {
       const target = ev.target as HTMLElement | null;
       if (target?.closest?.('[data-reader-ui]')) return; // clicks inside the toolbar / cards
@@ -361,7 +364,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
             windowSize={9}
             // Clipping breaks text selection on Android; while two fingers are down, scrolling pauses so a pinch isn't cancelled.
             removeClippedSubviews={false}
-            scrollEnabled={!pinching}
+            scrollEnabled={!pinching && !draggingSel}
             onContentSizeChange={() => onDrawn(place.n, place.index)}
             onViewableItemsChanged={onViewable}
             viewabilityConfig={VIEWABILITY}
@@ -376,6 +379,10 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
                   index={index}
                   highlights={hlByPara.get(index) ?? NO_HIGHLIGHTS}
                   onNativeSelect={onSelect}
+                  selStart={isSel ? sel.start : -1}
+                  selEnd={isSel ? sel.end : -1}
+                  loupeBg={th.background}
+                  onDragging={setDraggingSel}
                   style={{ ...s.p, color: th.text, fontSize: size, lineHeight: Math.round(size * 1.3) }}
                 />
               );
