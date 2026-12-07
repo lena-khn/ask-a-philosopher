@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View, type FlatListProps, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
+import { useDiscussBook } from '@/components/discuss-sheet';
 import { HeaderBar, SmallIconCircle, SparkleIcon } from '@/components/figma';
 import { ReaderParagraph, TOUCH_SELECT, snapToWords } from '@/components/reader-paragraph';
 import { Skeleton, SkeletonLines } from '@/components/skeleton';
@@ -91,6 +92,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
   const [explain, setExplain] = useState<Explain | null>(null);
   const [askOpen, setAskOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const discussBook = useDiscussBook(author?.id, book?.id);
   const insets = useScreenInsets();
   const list = useRef<FlatList<Block>>(null);
   /**
@@ -327,13 +329,24 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
 
   return (
     <View style={[s.fill, { backgroundColor: th.background }]}>
-      <View style={{ paddingTop: insets.top + 14, paddingBottom: 10, backgroundColor: th.background }}>
+      {/* readerUi: clicking the header (e.g. Ask) must not clear the text selection first. */}
+      <View style={{ paddingTop: insets.top + 14, paddingBottom: 10, backgroundColor: th.background }} {...({ dataSet: { readerUi: '1' } } as object)}>
         <HeaderBar
           title={book.title}
           titleStyle={{ fontFamily: fonts.semibold, fontSize: 18 }}
           tint={{ circle: th.circle, icon: th.icon, text: th.title }}
           right={
-            <SmallIconCircle label={`Ask ${author.short}`} color={th.circle} onPress={() => setAskOpen(true)}>
+            <SmallIconCircle
+              label={`Ask ${author.short}`}
+              color={th.circle}
+              onPress={() => {
+                // With text selected, ask about exactly that text (not the paragraph at the top of the screen).
+                if (sel && selText) {
+                  setAskText({ paragraph: sel.paragraph, text: selText });
+                  closeSel();
+                }
+                setAskOpen(true);
+              }}>
               <SparkleIcon color={th.icon} />
             </SmallIconCircle>
           }
@@ -563,13 +576,15 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
             <ToolIcon kind="search" color={th.icon} />
           </Pressable>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Discuss with ${author.short}`} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: author.id, book: book.id } })} style={[s.discuss, { backgroundColor: th.bar }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Discuss with ${author.short}`} onPress={discussBook.discuss} style={[s.discuss, { backgroundColor: th.bar }]}>
           <Text style={[s.discussText, { color: th.title }]}>Discuss</Text>
           <Svg width={18} height={18} viewBox="0 0 14 14">
             <Path d="M7 2.2c3 0 5.2 1.9 5.2 4.3S10 10.8 7 10.8c-.6 0-1.2-.1-1.7-.2L2.6 12l.7-2.3C2.4 8.9 1.8 7.8 1.8 6.5 1.8 4.1 4 2.2 7 2.2z" stroke={th.icon} strokeWidth={1.1} fill="none" strokeLinejoin="round" />
           </Svg>
         </Pressable>
       </View>
+
+      {discussBook.sheet}
 
       {askOpen && (
         <AskSheet
@@ -579,6 +594,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
           section={sectionOf(book, askText?.paragraph ?? current)}
           paragraph={askText?.paragraph ?? current}
           passage={askText?.text || paraText(askText?.paragraph ?? current)}
+          selected={!!askText?.text}
           onClose={() => {
             setAskOpen(false);
             setAskText(null);
@@ -731,7 +747,7 @@ function ReaderScreen({ id, at, mark }: { id: string; at?: string; mark?: string
 }
 
 /** "Ask <author>" sheet — Figma "Reader — Ask Marcus" (55:90899). */
-function AskSheet({ authorId, bookId, bookTitle, section, paragraph, passage, onClose }: { authorId: string; bookId: string; bookTitle: string; section: string; paragraph: number; passage: string; onClose: () => void }) {
+function AskSheet({ authorId, bookId, bookTitle, section, paragraph, passage, selected, onClose }: { authorId: string; bookId: string; bookTitle: string; section: string; paragraph: number; passage: string; selected: boolean; onClose: () => void }) {
   const a = byId(authorId)!;
   const insets = useScreenInsets();
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
@@ -785,7 +801,7 @@ function AskSheet({ authorId, bookId, bookTitle, section, paragraph, passage, on
 
         <ScrollView style={{ maxHeight: 420 }} contentContainerStyle={{ gap: 12, paddingBottom: 8 }}>
           <View style={s.selPassage}>
-            <Text style={s.selLabel}>SELECTED PASSAGE</Text>
+            <Text style={s.selLabel}>{selected ? 'SELECTED PASSAGE' : 'PASSAGE ON SCREEN'}</Text>
             <Text style={s.selText} numberOfLines={4}>{passage}</Text>
           </View>
           {msgs.length === 0 && (

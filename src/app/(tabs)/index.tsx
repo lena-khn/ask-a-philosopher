@@ -18,7 +18,7 @@ import { addHighlight, getHighlights, removeHighlight } from '@/lib/highlights';
 import { useContentWidth, useScreenInsets } from '@/lib/layout';
 import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
-import { onTabRepress } from '@/lib/tab-events';
+import { onTabRepress, requestReadingList } from '@/lib/tab-events';
 import { getProgress, type Progress } from '@/state/storage';
 import { cardGradient, colors, fonts, innerHighlight } from '@/theme/tokens';
 
@@ -79,6 +79,8 @@ export default function Home() {
   const [dailySaved, setDailySaved] = useState(false);
   const [toast, setToast] = useState('');
   const [stoic, setStoic] = useState<Progress | null>(null);
+  // Scrolled past the greeting: a dark bar appears behind the header icons, which always stay in reach.
+  const [scrolled, setScrolled] = useState(false);
   const loadMore = useCallback(() => {
     setFeed((f) => [...f, ...feedPage(feedSeed, pages)]);
     setPages((n) => n + 1);
@@ -167,6 +169,11 @@ export default function Home() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#9C9C9C" colors={['#9C9C9C']} progressBackgroundColor="#1C1C1C" />}
         contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: 110 + insets.bottom }}
         showsVerticalScrollIndicator={false}
+        onScroll={(e) => {
+          const past = e.nativeEvent.contentOffset.y > 40;
+          if (past !== scrolled) setScrolled(past);
+        }}
+        scrollEventThrottle={64}
         ListFooterComponent={<ActivityIndicator color="#5A5A5A" style={{ marginVertical: 24 }} />}
         ListHeaderComponent={
           <View>
@@ -176,11 +183,8 @@ export default function Home() {
             <Text style={s.hello}>Hello</Text>
             <Text style={s.name}>{name ? `${name}!` : ' '}</Text>
           </View>
-          <View style={s.headerIcons}>
-            <HeaderIcon kind="search" label="Search" onPress={() => router.push('/search')} />
-            <HeaderIcon kind="bell" label="Notifications" onPress={() => router.push('/notifications')} />
-            <HeaderIcon kind="menu" label="Menu" onPress={() => setMenuOpen(true)} />
-          </View>
+          {/* Room for the header icons, which float above the list (below) so they stay while scrolling. */}
+          <View style={s.headerIconsSpace} />
         </View>
 
         {/* Philosophers */}
@@ -264,7 +268,15 @@ export default function Home() {
             <Svg width={7} height={7} viewBox="0 0 8 8"><Path d="M6.6 3.4A2.8 2.8 0 104 6.8" stroke="#F4F4F4" strokeWidth={0.9} fill="none" strokeLinecap="round" /><Path d="M6.9 1.6v2H4.9" stroke="#F4F4F4" strokeWidth={0.9} fill="none" strokeLinecap="round" /></Svg>
             <Text style={s.section}>Continue</Text>
           </View>
-          <Text style={s.seeAll} onPress={() => router.push('/books')}>See all</Text>
+          {/* The books you're reading (Library with the Reading filter), not the whole library. */}
+          <Text
+            style={s.seeAll}
+            onPress={() => {
+              requestReadingList();
+              router.push('/books');
+            }}>
+            See all
+          </Text>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.continueRow}>
           {(reading.length ? reading : [{ bookId: 'meditations', paragraph: 0, total: 1, updatedAt: 0 }]).map((p, i) => {
@@ -297,6 +309,12 @@ export default function Home() {
           </View>
         }
       />
+      <View pointerEvents="none" style={[s.headerBar, { height: insets.top + 14 + 3 + 40 + 10 }, !scrolled && { opacity: 0 }]} />
+      <View style={[s.headerIcons, s.headerIconsFixed, { top: insets.top + 14 + 3 }]}>
+        <HeaderIcon kind="search" label="Search" onPress={() => router.push('/search')} />
+        <HeaderIcon kind="bell" label="Notifications" onPress={() => router.push('/notifications')} />
+        <HeaderIcon kind="menu" label="Menu" onPress={() => setMenuOpen(true)} />
+      </View>
       {!!toast && (
         <View pointerEvents="none" style={[s.toast, { bottom: insets.bottom + 110 }]}>
           <Text style={s.toastText}>{toast}</Text>
@@ -354,7 +372,10 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', paddingLeft: 20, paddingRight: 20 },
   hello: { fontFamily: fonts.extralight, fontSize: 17.6, color: '#fff', lineHeight: 22 },
   name: { fontFamily: fonts.semibold, fontSize: 24, color: '#fff', lineHeight: 30 },
-  headerIcons: { flexDirection: 'row', gap: 10, marginTop: 3 },
+  headerIcons: { flexDirection: 'row', gap: 10 },
+  headerIconsSpace: { width: 140, height: 43 },
+  headerIconsFixed: { position: 'absolute', right: 20 },
+  headerBar: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: 'rgba(14,14,14,0.94)', borderBottomWidth: 1, borderBottomColor: '#1E1E1E' },
   headerIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#1E1E1E', borderWidth: 1, borderColor: '#2E2E2E', alignItems: 'center', justifyContent: 'center' },
 
   sectionSmall: { fontFamily: fonts.regular, fontSize: 12.5, color: '#fff' },

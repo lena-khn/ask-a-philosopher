@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { useDiscussBook } from '@/components/discuss-sheet';
 import { BookCover, HeaderBar, SmallIconCircle, TONE_ORDER, shortTitle } from '@/components/figma';
 import { SkeletonLines } from '@/components/skeleton';
 import { DotGrid } from '@/components/ui';
@@ -43,6 +44,7 @@ export default function BookPage() {
   );
   const meta = BOOKS.find((b) => b.id === id);
   const loaded = useBook(id);
+  const discussBook = useDiscussBook(meta?.author, meta?.id);
   if (!meta) return null;
   const book = loaded || null;
   const author = byId(meta.author);
@@ -102,7 +104,7 @@ export default function BookPage() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Discuss this book"
-            onPress={() => author && router.push({ pathname: '/chat/[id]', params: { id: author.id, book: meta.id } })}
+            onPress={discussBook.discuss}
             style={({ pressed }) => [s.bigBtn, s.darkBtn, { flex: 1 }, pressed && { opacity: 0.85 }]}>
             <Text style={[s.bigBtnText, { color: '#E5E5E5' }]} numberOfLines={1}>Discuss this book</Text>
           </Pressable>
@@ -131,6 +133,7 @@ export default function BookPage() {
           ))}
         </View>
       </ScrollView>
+      {discussBook.sheet}
     </View>
   );
 }

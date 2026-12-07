@@ -23,7 +23,19 @@ export type ChatMsg = {
   context?: { bookId: string; bookTitle: string; paragraph: number; text: string };
 };
 
-export type ConversationSummary = { philosopherId: string; last: ChatMsg; count: number; modes: ChatMode[] };
+// A philosopher can have several conversations: the general one (thread id = philosopher id) and one per
+// book discussed from the library ("marcus-aurelius@meditations"). Each is stored as chat:<thread id>,
+// so it syncs to the account like any other chat, and its name lives in chatMeta under the thread id.
+export const threadId = (philosopherId: string, bookId?: string) => (bookId ? `${philosopherId}@${bookId}` : philosopherId);
+export function parseThread(thread: string): { philosopherId: string; bookId?: string } {
+  const at = thread.indexOf('@');
+  return at < 0 ? { philosopherId: thread } : { philosopherId: thread.slice(0, at), bookId: thread.slice(at + 1) };
+}
+
+/** Route params that open a conversation (a book's chat opens with its book). */
+export const chatParams = (c: { philosopherId: string; bookId?: string }) => (c.bookId ? { id: c.philosopherId, book: c.bookId } : { id: c.philosopherId });
+
+export type ConversationSummary = { threadId: string; philosopherId: string; bookId?: string; last: ChatMsg; count: number; modes: ChatMode[] };
 
 /** Every conversation on this phone, newest first (for the Chats inbox). */
 export async function listConversations(): Promise<ConversationSummary[]> {
@@ -34,7 +46,8 @@ export async function listConversations(): Promise<ConversationSummary[]> {
     for (const [k, raw] of pairs) {
       const msgs = raw ? (JSON.parse(raw) as ChatMsg[]) : [];
       if (!msgs.length) continue;
-      out.push({ philosopherId: k.slice(5), last: msgs[msgs.length - 1], count: msgs.length, modes: [...new Set(msgs.map((m) => m.mode ?? 'chat'))] });
+      const thread = k.slice(5);
+      out.push({ threadId: thread, ...parseThread(thread), last: msgs[msgs.length - 1], count: msgs.length, modes: [...new Set(msgs.map((m) => m.mode ?? 'chat'))] });
     }
     return out.sort((a, b) => b.last.createdAt - a.last.createdAt);
   } catch {
@@ -54,7 +67,8 @@ export class LimitReachedError extends Error {}
 /** Every free AI engine is at its rate limit right now; try again in a minute. */
 export class BusyError extends Error {}
 
-const key = (philosopherId: string) => `chat:${philosopherId}`;
+/** `thread` is a philosopher id (their general chat) or a book chat's thread id (see threadId). */
+const key = (thread: string) => `chat:${thread}`;
 /** Builds a message with a fresh id and timestamp (kept out of components for render purity). */
 export function makeMsg(role: ChatMsg['role'], text: string, extra: Partial<ChatMsg> = {}): ChatMsg {
   return { id: newId(), role, text, createdAt: Date.now(), ...extra };

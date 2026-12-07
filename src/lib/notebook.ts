@@ -89,9 +89,11 @@ export async function isSaved(sourceKey: string) {
  * Start a fresh chat with a philosopher: the current conversation is first kept in the Notebook
  * (so nothing is lost), then cleared.
  */
-export async function archiveChat(philosopherId: string, philosopherName: string, title?: string) {
-  const { loadConversation, saveConversation } = await import('@/lib/chat');
-  const messages = await loadConversation(philosopherId);
+export async function archiveChat(thread: string, philosopherName: string, title?: string) {
+  const { loadConversation, parseThread, saveConversation } = await import('@/lib/chat');
+  // `thread` is the philosopher id, or a book chat's thread id ("marcus-aurelius@meditations").
+  const { philosopherId } = parseThread(thread);
+  const messages = await loadConversation(thread);
   if (messages.length) {
     const date = new Date(messages[0].createdAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
     const short = byId(philosopherId)?.short ?? philosopherName;
@@ -100,8 +102,8 @@ export async function archiveChat(philosopherId: string, philosopherName: string
       title: `${title || `Chat with ${philosopherName}`} · ${date}`,
       body: messages.map((m) => `${m.role === 'user' ? 'You' : short}: ${m.text}`).join('\n\n'),
       source: { type: 'Chat', philosopherId },
-      sourceKey: `chat:${philosopherId}:${messages[0].createdAt}`,
+      sourceKey: `chat:${thread}:${messages[0].createdAt}`,
     });
   }
-  await saveConversation(philosopherId, []);
+  await saveConversation(thread, []);
 }

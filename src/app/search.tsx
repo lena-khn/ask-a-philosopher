@@ -8,12 +8,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { bookTitle } from '@/components/discuss-sheet';
 import { BackCircle, BookCover, SearchIcon, TONE_ORDER } from '@/components/figma';
 import { DotGrid, Portrait } from '@/components/ui';
 import { BOOKS, loadBook } from '@/data/books';
 import { IDEAS } from '@/data/feed';
 import { PHILOSOPHERS, SCHOOL, byId } from '@/data/philosophers';
-import { listConversations, type ConversationSummary } from '@/lib/chat';
+import { chatParams, listConversations, type ConversationSummary } from '@/lib/chat';
 import { getHighlights, type Highlight } from '@/lib/highlights';
 import { useScreenInsets } from '@/lib/layout';
 import { supabase } from '@/lib/supabase';
@@ -349,10 +350,10 @@ export default function Search() {
                   </Pressable>
                 ))}
                 {fromYou.chats.map((c) => (
-                  <Pressable key={c.philosopherId} accessibilityRole="button" onPress={() => router.push({ pathname: '/chat/[id]', params: { id: c.philosopherId } })} style={s.row}>
+                  <Pressable key={c.threadId} accessibilityRole="button" onPress={() => router.push({ pathname: '/chat/[id]', params: chatParams(c) })} style={s.row}>
                     <Portrait source={byId(c.philosopherId)!.portrait} size={30} />
                     <View style={{ flex: 1 }}>
-                      <Text style={s.rowTitle}>Chat with {byId(c.philosopherId)?.short}</Text>
+                      <Text style={s.rowTitle}>Chat with {byId(c.philosopherId)?.short}{bookTitle(c.bookId) ? ` · ${bookTitle(c.bookId)}` : ''}</Text>
                       <Text style={s.passage} numberOfLines={1}>{c.last.text}</Text>
                     </View>
                   </Pressable>

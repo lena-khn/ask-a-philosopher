@@ -1,7 +1,8 @@
 // All philosophers ("See all" on Home). Tap one to open their page, or switch to
-// "Make a group" to pick up to 5 and start a group chat .
+// "Make a group" to pick up to 5 and start a group chat.
+// Opened with ?pick=favourites (Profile → Favourite philosophers → Add): tap several to tick them, then "Add".
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -12,6 +13,7 @@ import { DotGrid, Portrait, PortraitStack } from '@/components/ui';
 import { PHILOSOPHERS, SCHOOL } from '@/data/philosophers';
 import { GROUP_DAILY_REPLIES, GROUP_MAX, LIMITS_ON, createGroup, type GroupSettings } from '@/lib/groups';
 import { useContentWidth, useScreenInsets } from '@/lib/layout';
+import { updateProfile, useProfile } from '@/lib/profile';
 import { colors, fonts } from '@/theme/tokens';
 
 function Check() {
@@ -37,8 +39,14 @@ function ToggleRow({ title, sub, value, onChange, last }: { title: string; sub: 
 export default function Philosophers() {
   const insets = useScreenInsets();
   const { width } = useContentWidth();
+  const profile = useProfile();
+  const favMode = useLocalSearchParams<{ pick?: string }>().pick === 'favourites';
   const [groupMode, setGroupMode] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
+  // Choosing favourites starts with the ones you already have ticked (tap to take one out).
+  // Until the first tap it follows the saved profile, so a late-loading profile is never lost.
+  const [favPicked, setFavPicked] = useState<string[] | null>(null);
+  const chosen = favMode ? (favPicked ?? profile.favourites) : selected;
   const [settings, setSettings] = useState<GroupSettings>({ autoReply: true, respondToEachOther: true, brief: false });
   const [busy, setBusy] = useState(false);
   const [groupName, setGroupName] = useState('');
@@ -47,11 +55,26 @@ export default function Philosophers() {
   const col = Math.floor((Math.min(width, 520) - 44) / 3);
   const size = Math.min(92, col - 22);
 
+  const picking = groupMode || favMode;
+  const added = favMode ? chosen.filter((id) => !profile.favourites.includes(id)) : [];
+  const removed = favMode ? profile.favourites.filter((id) => !chosen.includes(id)) : [];
+
   function tap(id: string) {
+    if (favMode) return setFavPicked(chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id]);
     if (!groupMode) return router.push({ pathname: '/philosopher/[id]', params: { id } });
     if (!selected.includes(id) && selected.length >= GROUP_MAX) return setProblem(`A group can have up to ${GROUP_MAX} philosophers. Tap one to take them out first.`);
     setProblem('');
     setSelected((sel) => (sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]));
+  }
+
+  async function saveFavourites() {
+    if (busy || (!added.length && !removed.length)) return;
+    setBusy(true);
+    // Keep the order they already had; new ones go at the end.
+    await updateProfile({ favourites: [...profile.favourites.filter((id) => chosen.includes(id)), ...added] });
+    setBusy(false);
+    if (router.canGoBack()) router.back();
+    else router.replace('/profile');
   }
 
   async function create() {
@@ -69,8 +92,9 @@ export default function Philosophers() {
     <KeyboardAvoidingView behavior="padding" style={s.screen}>
       <DotGrid />
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <HeaderBar title="Philosophers" />
+        <HeaderBar title={favMode ? 'Favourite philosophers' : 'Philosophers'} />
 
+        {!favMode && (
         <View style={s.segment}>
           {[
             ['Chat one-on-one', false],
@@ -90,23 +114,26 @@ export default function Philosophers() {
             </Pressable>
           ))}
         </View>
+        )}
 
         <View style={s.sectionRow}>
-          <Text style={s.section}>{groupMode ? 'Invite philosophers' : 'Chat with philosophers'}</Text>
+          <Text style={s.section}>{favMode ? 'Choose your favourites' : groupMode ? 'Invite philosophers' : 'Chat with philosophers'}</Text>
           {groupMode && <Text style={s.count}>{selected.length} selected · up to {GROUP_MAX}</Text>}
+          {favMode && <Text style={s.count}>{chosen.length} selected</Text>}
         </View>
 
         <View style={s.grid}>
           {PHILOSOPHERS.map((p) => {
-            const on = selected.includes(p.id);
+            const on = chosen.includes(p.id);
             return (
               <Pressable
                 key={p.id}
-                accessibilityRole={groupMode ? 'checkbox' : 'button'}
-                accessibilityState={groupMode ? { checked: on } : undefined}
+                accessibilityRole={picking ? 'checkbox' : 'button'}
+                accessibilityState={picking ? { checked: on } : undefined}
                 accessibilityLabel={`${p.name}, ${SCHOOL[p.id]}`}
                 onPress={() => tap(p.id)}
                 onLongPress={() => {
+                  if (favMode) return tap(p.id);
                   if (!groupMode) setGroupMode(true);
                   setSelected((sel) => (sel.includes(p.id) ? sel : [...sel, p.id].slice(0, GROUP_MAX)));
                 }}
@@ -122,7 +149,9 @@ export default function Philosophers() {
           })}
         </View>
 
-        {groupMode ? (
+        {favMode ? (
+          <Text style={s.foot}>Tap the philosophers you like, then Add. Tap again to take one out.</Text>
+        ) : groupMode ? (
           <>
             <Text style={[s.section, { marginLeft: 22, marginTop: 28 }]}>Group name</Text>
             <TextInput
@@ -146,6 +175,27 @@ export default function Philosophers() {
           <Text style={s.foot}>Tap a philosopher to open their page. Long-press, or switch to “Make a group”, to chat with several at once.</Text>
         )}
       </ScrollView>
+
+      {/* Choosing favourites: the button that saves them, always in reach. */}
+      {favMode && (
+        <View style={[s.bar, { paddingBottom: insets.bottom + 14 }]}>
+          <View style={s.barRow}>
+            {added.length > 0 && <PortraitStack sources={added.map((id) => PHILOSOPHERS.find((p) => p.id === id)!.portrait)} size={34} />}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ disabled: (!added.length && !removed.length) || busy }}
+              disabled={(!added.length && !removed.length) || busy}
+              onPress={saveFavourites}
+              style={{ flex: 1, opacity: (!added.length && !removed.length) || busy ? 0.45 : 1 }}>
+              <LinearGradient colors={colors.primaryGradient} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.cta}>
+                <Text style={s.ctaText}>
+                  {busy ? 'Saving…' : removed.length ? 'Save favourites' : added.length ? `Add ${added.length} to favourites` : 'Tap philosophers to add'}
+                </Text>
+              </LinearGradient>
+            </Pressable>
+          </View>
+        </View>
+      )}
 
       {/* Always in reach: who you've picked, and the button that starts the group. */}
       {groupMode && (

@@ -22,6 +22,7 @@ import {
   reportAnswer,
   saveConversation,
   setChatMeta,
+  threadId,
   type ChatMeta,
   type ChatMode,
   type ChatMsg,
@@ -107,10 +108,14 @@ function SourceCard({ src }: { src: Source }) {
 }
 
 export default function Chat() {
-  const { id, book: bookId } = useLocalSearchParams<{ id: string; book?: string }>();
-  const aboutBook = bookId ? BOOKS.find((b) => b.id === bookId) : undefined;
+  // `book`: this book's own conversation with the philosopher ("Discuss" → New chat / Continue).
+  // `from`: their general conversation, opened from a book (so the philosopher knows which book).
+  const { id, book: bookId, from } = useLocalSearchParams<{ id: string; book?: string; from?: string }>();
+  const aboutBook = BOOKS.find((b) => b.id === (bookId || from));
   const about = aboutBook ? shortTitle(aboutBook.title) : undefined;
   const p = byId(id);
+  // Where this conversation is stored: the philosopher's general chat, or the book's chat.
+  const thread = threadId(id, bookId && aboutBook ? aboutBook.id : undefined);
   const insets = useScreenInsets();
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [text, setText] = useState('');
@@ -130,16 +135,18 @@ export default function Chat() {
   const [renameText, setRenameText] = useState('');
   const [editing, setEditing] = useState<ChatMsg | null>(null);
   const [toast, setToast] = useState('');
+  // A book's chat is named after the book unless they rename it.
+  const title = meta.title || (thread !== id ? about : undefined);
 
   useEffect(() => {
     if (!p) return;
-    loadConversation(p.id).then((all) => {
+    loadConversation(thread).then((all) => {
       setMessages(all);
       // The app was closed before an answer came: offer to ask again.
       if (all.at(-1)?.role === 'user') setFailed(true);
     });
-    getChatMeta().then((all) => setMeta(all[p.id] ?? {}));
-  }, [p]);
+    getChatMeta().then((all) => setMeta(all[thread] ?? {}));
+  }, [p, thread]);
 
   function flash(t: string) {
     setToast(t);
@@ -158,7 +165,7 @@ export default function Chat() {
       const r = await askPhilosopher({ philosopherId: p.id, mode, history: messages, about });
       const all = [...messages, makeMsg('assistant', r.reply, { sources: r.sources, followups: r.followups })];
       setMessages(all);
-      saveConversation(p.id, all);
+      saveConversation(thread, all);
     } catch (e) {
       if (e instanceof LimitReachedError) setNotice(`That’s today’s messages. ${p.short} will be here again tomorrow.`);
       else setFailed(true);
@@ -180,7 +187,7 @@ export default function Chat() {
     setEditing(null);
     const next = [...base, mine];
     setMessages(next);
-    saveConversation(p.id, next);
+    saveConversation(thread, next);
     setBusy(true);
     try {
       const r = await askPhilosopher({ philosopherId: p.id, mode, history: next, about });
@@ -188,7 +195,7 @@ export default function Chat() {
       const reply = makeMsg('assistant', r.reply, { sources: r.sources, followups: r.followups });
       const all = [...next, reply];
       setMessages(all);
-      saveConversation(p.id, all);
+      saveConversation(thread, all);
     } catch (e) {
       if (e instanceof LimitReachedError) setNotice(`That’s today’s messages. Your conversation is saved — ${p.short} will be here again tomorrow.`);
       else setFailed(true);
@@ -213,7 +220,7 @@ export default function Chat() {
       const r = await askPhilosopher({ philosopherId: p.id, mode, history, about });
       const all = [...history, makeMsg('assistant', r.reply, { sources: r.sources, followups: r.followups })];
       setMessages(all);
-      saveConversation(p.id, all);
+      saveConversation(thread, all);
     } catch (e) {
       // Keep the answer they had rather than losing it.
       setMessages(before);
@@ -227,8 +234,8 @@ export default function Chat() {
   async function startNewChat() {
     if (!p) return;
     convo.current += 1;
-    await archiveChat(p.id, p.name, meta.title);
-    setMeta(await setChatMeta(p.id, { title: undefined }));
+    await archiveChat(thread, p.name, title);
+    setMeta(await setChatMeta(thread, { title: undefined }));
     setMessages([]);
     setFailed(false);
     setNotice(null);
@@ -240,7 +247,7 @@ export default function Chat() {
   async function removeChat() {
     if (!p) return;
     convo.current += 1;
-    await deleteConversation(p.id);
+    await deleteConversation(thread);
     setSheet(null);
     if (router.canGoBack()) router.back();
     else router.replace('/chat');
@@ -281,7 +288,7 @@ export default function Chat() {
             <Text style={s.headerName} numberOfLines={1}>{p.name}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 }}>
               <View style={s.ai}><Text style={s.aiText}>AI</Text></View>
-              <Text style={s.headerSub} numberOfLines={1}>{meta.title || 'Private chat'}</Text>
+              <Text style={s.headerSub} numberOfLines={1}>{title || 'Private chat'}</Text>
             </View>
           </View>
         </Pressable>
@@ -303,7 +310,7 @@ export default function Chat() {
         {messages.length === 0 && (
           <View style={s.intro}>
             <Portrait source={p.portrait} size={64} />
-            <Text style={s.introTitle}>Talk with {p.short}</Text>
+            <Text style={s.introTitle}>{thread !== p.id ? `${about}, with ${p.short}` : `Talk with ${p.short}`}</Text>
             <Text style={s.introText}>{p.tagline}. Talk about whatever is on your mind. Sources from the books appear under the replies.</Text>
             <View style={{ gap: 8, marginTop: 14, alignSelf: 'stretch' }}>
               {(STARTERS[p.id] ?? DEFAULT_STARTERS).map((q) => (
@@ -444,15 +451,15 @@ export default function Chat() {
 
       {sheet === 'options' && (
         <Sheet onClose={() => setSheet(null)}>
-          <Text style={s.sheetTitle}>{meta.title || `Chat with ${p.short}`}</Text>
-          <SheetRow icon="plus" label={`New chat with ${p.short}`} onPress={() => setSheet(messages.length ? 'new' : null)} />
+          <Text style={s.sheetTitle}>{title || `Chat with ${p.short}`}</Text>
+          <SheetRow icon="plus" label={thread !== p.id ? `New chat about ${about}` : `New chat with ${p.short}`} onPress={() => setSheet(messages.length ? 'new' : null)} />
           <SheetRow icon="search" label="Search in this chat" onPress={() => (setSheet(null), setSearch(''))} />
-          <SheetRow icon="pencil" label="Rename chat" onPress={() => (setRenameText(meta.title ?? ''), setSheet('rename'))} />
+          <SheetRow icon="pencil" label="Rename chat" onPress={() => (setRenameText(title ?? ''), setSheet('rename'))} />
           <SheetRow
             icon="pin"
             label={meta.pinned ? 'Unpin from Chats' : 'Pin to top of Chats'}
             onPress={async () => {
-              setMeta(await setChatMeta(p.id, { pinned: !meta.pinned }));
+              setMeta(await setChatMeta(thread, { pinned: !meta.pinned }));
               setSheet(null);
               flash(meta.pinned ? 'Unpinned' : 'Pinned to the top of Chats');
             }}
@@ -468,7 +475,7 @@ export default function Chat() {
           <GradientButton
             label="Save"
             onPress={async () => {
-              setMeta(await setChatMeta(p.id, { title: renameText.trim() || undefined }));
+              setMeta(await setChatMeta(thread, { title: renameText.trim() || undefined }));
               setSheet(null);
             }}
             style={{ marginTop: 16 }}

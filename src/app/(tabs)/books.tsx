@@ -1,7 +1,9 @@
 // Library — matches Figma "Launch v1 — Library" (142:172764), now with every book in the library.
 // Search finds books by title, philosopher, translator or topic ("stoicism", "politics"…).
+// The title and search bar stay at the top while the books scroll; tapping Library again goes back to the top.
+// Home → Continue → "See all" opens it on the books you're reading.
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
@@ -10,6 +12,7 @@ import { DotGrid } from '@/components/ui';
 import { BOOKS, type BookMeta } from '@/data/books';
 import { PHILOSOPHERS, byId } from '@/data/philosophers';
 import { useContentWidth, useScreenInsets } from '@/lib/layout';
+import { onTabRepress, takeReadingListRequest } from '@/lib/tab-events';
 import { getProgress, type Progress } from '@/state/storage';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -44,6 +47,11 @@ export default function Library() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('All');
   const [progress, setProgress] = useState<Record<string, Progress>>({});
+  const listRef = useRef<FlatList<BookMeta>>(null);
+  const toTop = useCallback(() => listRef.current?.scrollToOffset({ offset: 0, animated: true }), []);
+
+  // Tap Library again while on it: back to the top.
+  useEffect(() => onTabRepress('books', toTop), [toTop]);
 
   // Phones: two columns scaled from the Figma layout (402 wide: 44 · 132 · 49 · 132 · 45).
   // Wider screens (large phones in landscape, tablets): three or four columns of the same cover size.
@@ -55,12 +63,18 @@ export default function Library() {
 
   useFocusEffect(
     useCallback(() => {
+      // Home's "See all" under Continue asks for the books being read.
+      if (takeReadingListRequest()) {
+        setFilter('Currently Reading');
+        setQuery('');
+        toTop();
+      }
       Promise.all(BOOKS.map((b) => getProgress(b.id))).then((list) => {
         const map: Record<string, Progress> = {};
         list.forEach((p) => p && (map[p.bookId] = p));
         setProgress(map);
       });
-    }, []),
+    }, [toTop]),
   );
 
   const pct = useCallback((id: string) => {
@@ -73,16 +87,18 @@ export default function Library() {
     return INDEX.filter(({ book: b, text }) => {
       if (words.length && !words.every((w) => text.includes(w.replace(/s$/, '')))) return false;
       if (filter === 'Original languages') return b.language !== 'en';
-      if (!words.length && b.language !== 'en') return false; // originals appear when searched or filtered
-      if (filter === 'Popular') return isPopular(b);
+      // Your own reading shows every book, original languages too.
       if (filter === 'Currently Reading') return pct(b.id) > 0 && pct(b.id) < 98;
       if (filter === 'Finished Reading') return pct(b.id) >= 98;
+      if (!words.length && b.language !== 'en') return false; // originals appear when searched or filtered
+      if (filter === 'Popular') return isPopular(b);
       return true;
     }).map((x) => x.book);
   }, [query, filter, pct]);
 
-  const header = (
-    <View>
+  // Stays at the top while scrolling.
+  const top = (
+    <View style={[s.top, { paddingTop: insets.top + 14 }]}>
       <HeaderBar
         back={false}
         title="Library"
@@ -109,6 +125,11 @@ export default function Library() {
           </Pressable>
         )}
       </View>
+    </View>
+  );
+
+  const header = (
+    <View>
       {/* Filters in one row; slide sideways for the rest. */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.chipScroll} contentContainerStyle={[s.chips, { paddingHorizontal: side }]}>
         {FILTERS.map((f) => (
@@ -125,7 +146,9 @@ export default function Library() {
   return (
     <View style={s.screen}>
       <DotGrid />
+      {top}
       <FlatList
+        ref={listRef}
         data={books}
         keyExtractor={(b) => b.id}
         key={cols} // a FlatList can't change its number of columns in place
@@ -135,7 +158,7 @@ export default function Library() {
         initialNumToRender={8}
         windowSize={7}
         columnWrapperStyle={{ paddingHorizontal: side, gap, marginBottom: 26 }}
-        contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: 110 + insets.bottom }}
+        contentContainerStyle={{ paddingBottom: 110 + insets.bottom }}
         ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No books match. Try a title, a philosopher (e.g. “Seneca”) or a topic (e.g. “stoicism”).</Text>}
         renderItem={({ item: b }) => {
           const author = byId(b.author);
@@ -168,9 +191,10 @@ export default function Library() {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  top: { backgroundColor: colors.background, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: '#1A1A1A' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 49, borderRadius: 62, backgroundColor: '#1C1C1C', marginTop: 18, paddingHorizontal: 20 },
   searchInput: { flex: 1, height: 46, color: '#fff', fontFamily: fonts.medium, fontSize: 13, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
-  chipScroll: { flexGrow: 0, marginTop: 18 },
+  chipScroll: { flexGrow: 0, marginTop: 14 },
   chips: { flexDirection: 'row', gap: 8 },
   count: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted, marginTop: 18, marginBottom: 14 },
   title: { fontFamily: fonts.semibold, fontSize: 12, color: '#fff', marginTop: 10 },

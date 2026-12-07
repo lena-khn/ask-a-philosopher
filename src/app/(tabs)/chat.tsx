@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Image } from 'expo-image';
 
 import { Stack } from '@/components/dialogue';
+import { bookTitle } from '@/components/discuss-sheet';
 import { Chip, PAINTINGS, SearchIcon } from '@/components/figma';
 import { DotGrid, Portrait, PortraitStack } from '@/components/ui';
 import { PHILOSOPHERS, SCHOOL, byId } from '@/data/philosophers';
@@ -60,7 +61,7 @@ export default function Chats() {
       const load = () => {
         listConversations().then(async (cs) => {
           setConvos(cs);
-          const entries = await Promise.all(cs.map(async (c) => [c.philosopherId, await loadConversation(c.philosopherId)] as const));
+          const entries = await Promise.all(cs.map(async (c) => [c.threadId, await loadConversation(c.threadId)] as const));
           setAllMsgs(Object.fromEntries(entries));
         });
         getChatMeta().then(setMeta);
@@ -79,15 +80,17 @@ export default function Chats() {
   const has = (t: string | undefined) => !!t && t.toLowerCase().includes(q);
   // The latest message in a conversation that contains the search words (shown instead of the last message).
   const hitIn = (id: string) => (q ? [...(allMsgs[id] ?? [])].reverse().find((m) => has(m.text)) : undefined);
+  // A book's own chat is named after the book (unless renamed); the general chat after the philosopher.
+  const chatTitle = (c: ConversationSummary) => meta[c.threadId]?.title || bookTitle(c.bookId) || byId(c.philosopherId)?.short || '';
   const shown = convos.filter((c) => {
     const p = byId(c.philosopherId);
-    if (q && !has(`${p?.name ?? ''} ${p?.short ?? ''} ${meta[c.philosopherId]?.title ?? ''}`) && !hitIn(c.philosopherId)) return false;
+    if (q && !has(`${p?.name ?? ''} ${p?.short ?? ''} ${chatTitle(c)}`) && !hitIn(c.threadId)) return false;
     if (filter === 'Debates') return c.modes.includes('debate');
     if (filter === 'Mentor') return c.modes.includes('mentor');
     return true;
   });
   // Pinned chats first (Chat options → "Pin to top of Chats").
-  shown.sort((a, b) => Number(!!meta[b.philosopherId]?.pinned) - Number(!!meta[a.philosopherId]?.pinned));
+  shown.sort((a, b) => Number(!!meta[b.threadId]?.pinned) - Number(!!meta[a.threadId]?.pinned));
   const free = PHILOSOPHERS.filter((p) => p.free);
   const mentors = useSessions('mentor');
   const debates = useSessions('debate');
@@ -275,23 +278,23 @@ export default function Chats() {
           {shown.map((c) => {
             const p = byId(c.philosopherId);
             if (!p) return null;
-            const msg = hitIn(c.philosopherId) ?? c.last;
-            const fromBook = msg.context?.bookTitle;
-            const preview = `${msg.role === 'user' ? 'You: ' : ''}${msg.text}`;
+            const msg = hitIn(c.threadId) ?? c.last;
+            const fromBook = c.bookId ? undefined : msg.context?.bookTitle;
+            const preview = `${c.bookId ? `${p.short} · ` : ''}${msg.role === 'user' ? 'You: ' : ''}${msg.text}`;
             return (
               <Pressable
-                key={c.philosopherId}
+                key={c.threadId}
                 accessibilityRole="button"
-                accessibilityLabel={`Conversation with ${p.name}`}
-                onPress={() => router.push({ pathname: '/chat/[id]', params: { id: p.id } })}
+                accessibilityLabel={c.bookId ? `${chatTitle(c)}, conversation with ${p.name}` : `Conversation with ${p.name}`}
+                onPress={() => router.push({ pathname: '/chat/[id]', params: c.bookId ? { id: p.id, book: c.bookId } : { id: p.id } })}
                 style={({ pressed }) => [s.row, pressed && { backgroundColor: '#161616' }]}>
                 <Portrait source={p.portrait} size={50} />
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    {meta[c.philosopherId]?.pinned && (
+                    {meta[c.threadId]?.pinned && (
                       <Svg width={11} height={11} viewBox="0 0 18 18"><Path d="M11 2.5l4.5 4.5-2.5 1-3 3 .5 3-1.5 1.5-7-7L3.5 7l3 .5 3-3zM2.5 15.5l4-4" stroke="#D6AA5A" strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Svg>
                     )}
-                    <Text style={s.rowName} numberOfLines={1}>{meta[c.philosopherId]?.title || p.short}</Text>
+                    <Text style={s.rowName} numberOfLines={1}>{chatTitle(c)}</Text>
                     {c.modes.includes('debate') && <View style={s.tag}><Text style={s.tagText}>DEBATE</Text></View>}
                     {c.modes.includes('mentor') && <View style={s.tag}><Text style={s.tagText}>MENTOR</Text></View>}
                     {c.modes.includes('ask') && <View style={s.tag}><Text style={s.tagText}>BOOK</Text></View>}

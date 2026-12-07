@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { bookTitle } from '@/components/discuss-sheet';
 import { BookCover, TONE_ORDER } from '@/components/figma';
 import { DotGrid, Portrait } from '@/components/ui';
 import { BOOKS } from '@/data/books';
@@ -13,7 +14,7 @@ import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { Avatar } from '@/components/avatar';
 import { NotebookList } from '@/components/notebook-list';
-import { listConversations, type ConversationSummary } from '@/lib/chat';
+import { chatParams, listConversations, type ConversationSummary } from '@/lib/chat';
 import { getBookmarks, getHighlights, timeAgo, type Bookmark, type Highlight } from '@/lib/highlights';
 import { useAuth } from '@/state/auth';
 import { getProgress, type Progress } from '@/state/storage';
@@ -125,7 +126,7 @@ export default function Profile() {
         ) : tab === 'liked' ? (
           <>
             <Text style={s.section}>Favourite philosophers</Text>
-            <Text style={s.sectionSub}>Tap the heart on a philosopher’s page to add them</Text>
+            <Text style={s.sectionSub}>Tap Add to choose several at once</Text>
             <View style={s.favGrid}>
               {profile.favourites.map((id) => {
                 const ph = byId(id);
@@ -136,7 +137,7 @@ export default function Profile() {
                   </Pressable>
                 ) : null;
               })}
-              <Pressable accessibilityRole="button" accessibilityLabel="Find philosophers" onPress={() => router.push('/philosophers')} style={s.favItem}>
+              <Pressable accessibilityRole="button" accessibilityLabel="Add favourite philosophers" onPress={() => router.push({ pathname: '/philosophers', params: { pick: 'favourites' } })} style={s.favItem}>
                 <View style={s.favAdd}><Text style={s.favPlus}>+</Text></View>
                 <Text style={s.favName}>Add</Text>
               </Pressable>
@@ -150,10 +151,10 @@ export default function Profile() {
               {convos.slice(0, 6).map((c) => {
                 const ph = byId(c.philosopherId);
                 return ph ? (
-                  <Pressable key={c.philosopherId} accessibilityRole="button" accessibilityLabel={`Conversation with ${ph.name}`} onPress={() => router.push({ pathname: '/chat/[id]', params: { id: ph.id } })} style={s.listRow}>
+                  <Pressable key={c.threadId} accessibilityRole="button" accessibilityLabel={`Conversation with ${ph.name}`} onPress={() => router.push({ pathname: '/chat/[id]', params: chatParams(c) })} style={s.listRow}>
                     <Portrait source={ph.portrait} size={40} />
                     <View style={{ flex: 1 }}>
-                      <Text style={s.listTitle}>{ph.short}</Text>
+                      <Text style={s.listTitle}>{ph.short}{bookTitle(c.bookId) ? ` · ${bookTitle(c.bookId)}` : ''}</Text>
                       <Text style={s.listSub} numberOfLines={1}>{c.last.role === 'user' ? 'You: ' : ''}{c.last.text}</Text>
                     </View>
                     <Text style={s.listTime}>{timeAgo(c.last.createdAt)}</Text>
