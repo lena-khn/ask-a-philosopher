@@ -4,7 +4,7 @@ import { TabList, TabSlot, TabTrigger, Tabs, type TabTriggerSlotProps } from 'ex
 import { usePathname } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { emitTabRepress } from '@/lib/tab-events';
 import { colors, innerHighlight } from '@/theme/tokens';
@@ -18,9 +18,11 @@ function TabIcon({ name, color }: { name: IconName; color: string }) {
       {name === 'home' && <Path d="M3 9.2L10 3l7 6.2V17H12.5v-4.5h-5V17H3z" {...p} />}
       {name === 'chat' && <Path d="M10 3.2c4 0 7 2.6 7 5.9s-3 5.9-7 5.9c-.8 0-1.6-.1-2.3-.3L4 16.3l.9-3.2C3.7 12 3 10.6 3 9.1 3 5.8 6 3.2 10 3.2z" {...p} />}
       {name === 'books' && (
+        // The owner's shelf: two upright spines and a third book with a slanted top, solid.
         <>
-          <Path d="M10 5.5C8.3 4.2 5.8 3.8 3 4v11.5c2.8-.2 5.3.2 7 1.5 1.7-1.3 4.2-1.7 7-1.5V4c-2.8-.2-5.3.2-7 1.5z" {...p} />
-          <Path d="M10 5.5V17" {...p} />
+          <Rect x={3.9} y={3} width={1.45} height={14} rx={0.72} fill={color} />
+          <Rect x={7.9} y={3} width={1.45} height={14} rx={0.72} fill={color} />
+          <Path d="M12.3 3.75L16.1 5.8V16.6H12.3Z" fill={color} stroke={color} strokeWidth={0.8} strokeLinejoin="round" />
         </>
       )}
       {name === 'profile' && (

@@ -1,12 +1,13 @@
-// Which cover each book gets. No invented pairings: a book shows the picture its best-known editions
-// carry — the author's famous portrait (Santi di Tito's Machiavelli, the 1882 photograph of Nietzsche,
-// Becker's Kant…), the artwork long tied to that work (Friedrich's Wanderer for Zarathustra, David's
-// Death of Socrates for the trial dialogues, Feuerbach's Symposium), or, for books in their original
-// language, the title page of the first edition. All public domain (one photo CC BY: see its credit).
+// Book covers. Each book has its own cover picture, baked by tools/build-covers.py from famous-edition art:
+// the painting long used on that book, or one of its subject or of the person it is about (Friedrich's
+// Wanderer for Zarathustra, five different Deaths of Socrates for the trial dialogues, Saenredam's Cave for
+// the Republic) — each book its own painting, layout and colour, so no two covers look alike.
 // Thinkers with no authentic likeness (al-Ghazali, Ibn Sina) get an ornament instead of a made-up face.
+// COVER_ART below is the same art, used whole by the Home feed cards (credits in image-credits.md).
 import { BOOKS, type BookMeta } from './books';
+import { COVER_IMAGES } from './cover-images';
+import PLAN from './cover-plan.json';
 
-export type CoverLayout = 'panel' | 'full' | 'frame' | 'motif' | 'page';
 export type CoverMotif = 'sun' | 'lotus' | 'wave' | 'star' | 'laurel' | 'column';
 /** Where to anchor the crop (like CSS object-position), so faces are not cut off. */
 export type ArtFocus = { top: string; left?: string };
@@ -71,122 +72,25 @@ export const COVER_ART = {
 } as const;
 export type CoverArtKey = keyof typeof COVER_ART;
 
-export type Cover = { layout: CoverLayout; art?: CoverArtKey; motif: CoverMotif; tone: number };
+/** editorial: off-white paper over a torn-edge painting · classic: the painting full-bleed over a colour
+ * band · motif: an ornament. Variant 1 flips the layout. */
+export type CoverFamily = 'editorial' | 'classic' | 'motif';
+export type Cover = { family: CoverFamily; variant: 0 | 1; image: number; paper: string; accent: string; num: string; credit: string; motif: CoverMotif };
 
-/** Covers chosen book by book. */
-const BY_ID: Record<string, [CoverArtKey, CoverLayout]> = {
-  meditations: ['marcusRelief', 'panel'],
-  'meditations-collier': ['marcus', 'frame'],
-  'meditations-2680': ['lastwords', 'panel'],
-  'the-meditations-of-the-emperor-marcus-aurelius-ant-55317': ['marcus', 'frame'],
-  'novum-organum-45988': ['novumOrganum', 'frame'],
-  'napoleons-maxims-of-war-50750': ['napoleonAlps', 'full'],
-  'napoleons-letters-to-josephine-37499': ['napoleonArcole', 'panel'],
-  'napoleons-appeal-to-the-british-nation-50118': ['napoleonAlps', 'panel'],
-  'the-anabasis-of-alexander-46976': ['alexander', 'frame'],
-  'plutarch-life-of-alexander': ['alexander', 'panel'],
-  'the-lives-and-opinions-of-eminent-philosophers-57342': ['diogenes', 'panel'],
-  'the-book-of-five-rings': ['musashi', 'panel'],
-  'also-sprach-zarathustra-ein-buch-fur-alle-und-kein-7205': ['pageZarathustra', 'page'],
-  'jenseits-von-gut-und-bose-7204': ['pageJenseits', 'page'],
-  'gotzen-dammerung-7203': ['pageGoetzen', 'page'],
-  'menschliches-allzumenschliches-ein-buch-fuer-freie-7207': ['pageMenschliches', 'page'],
-  'kants-gesammelte-schriften-band-v-kritik-der-urthe-55925': ['pageUrtheilskraft', 'page'],
-  'discours-de-la-methode-13846': ['pageDiscours', 'page'],
-};
-
-/** The artwork tied to a famous work, in any edition or language. First match wins. A fourth entry limits it
- * to one author (Xenophon also wrote a Symposium and an Apology). */
-const BY_TITLE: [RegExp, CoverArtKey, CoverLayout, string?][] = [
-  [/zarathust/i, 'wanderer', 'full'],
-  [/\bprince\b|principe/i, 'machiavelli', 'panel'],
-  [/republic|πολιτεία/i, 'athens', 'panel', 'plato'],
-  [/symposium|banquet|συμπόσιον/i, 'symposium', 'panel', 'plato'],
-  [/apology|apologia|απολογία|crito\b|phaedo\b|φαίδων|last days/i, 'death', 'panel', 'plato'],
-  [/works of plato|dialogues of plato/i, 'academy', 'frame'],
-  [/nicomachean|νικομάχεια/i, 'aristotle', 'panel'],
-  [/birth of tragedy|geburt der trag/i, 'nietzsche1872', 'panel'],
-  [/ecce homo/i, 'nietzscheMunch', 'panel'],
-  [/antichrist|twilight|götzen/i, 'nietzscheOlde', 'panel'],
-  [/beyond good|genealogy/i, 'nietzsche1882', 'panel'],
-  [/world as will/i, 'schopenhauer', 'panel'],
-  [/essays of arthur|aphorismen|essays of schopenhauer/i, 'schopenhauerRuhl', 'panel'],
-  [/tao te ching|道德經|老子/i, 'laozi', 'panel'],
-  [/dhammapada|path of virtue/i, 'buddha', 'panel'],
-  [/enchiridion|encheiridion|discourses of epictetus|golden sayings/i, 'epictetus', 'panel'],
-];
-
-/** Otherwise, the author's famous portraits, taken in turn so neighbouring books differ. */
-const BY_AUTHOR: Record<string, CoverArtKey[]> = {
-  plato: ['plato'],
-  socrates: ['socrates'],
-  aristotle: ['aristotleBust', 'aristotle'],
-  'marcus-aurelius': ['marcus', 'marcusRelief'],
-  seneca: ['seneca'],
-  epictetus: ['epictetus'],
-  nietzsche: ['nietzsche1882', 'nietzscheOlde', 'nietzsche1872', 'nietzscheMunch'],
-  kant: ['kant', 'kant1790'],
-  schopenhauer: ['schopenhauer', 'schopenhauerRuhl'],
-  kierkegaard: ['kierkegaard'],
-  spinoza: ['spinoza'],
-  descartes: ['descartes'],
-  locke: ['locke'],
-  machiavelli: ['machiavelli'],
-  alexander: ['alexander'],
-  bacon: ['bacon'],
-  napoleon: ['napoleonCoronation', 'napoleonSphinx', 'napoleonArcole', 'napoleonAlps'],
-  emerson: ['emerson'],
-  wollstonecraft: ['wollstonecraft', 'wollstonecraft1790'],
-  diogenes: ['diogenes'],
-  'lao-tzu': ['laozi'],
-  confucius: ['confucius', 'confuciusTang'],
-  buddha: ['buddha'],
-  musashi: ['musashi'],
-  'ibn-rushd': ['averroes'],
-};
+type PlanEntry = { family: CoverFamily; variant: 0 | 1; paper: string; accent: string; num: string; credit: string };
+const plan = PLAN as Record<string, PlanEntry>;
 // No authentic likeness survives: an ornament from their own tradition, not an invented face.
 const MOTIF_AUTHORS: Record<string, CoverMotif> = { 'al-ghazali': 'star', 'ibn-sina': 'star' };
-/** Plato's early dialogues are Socrates in conversation: his bust; the later ones get Plato's. */
-const SOCRATIC = /charmides|laches|lysis|euthyphro|ευθύφρων|\bion\b|\bmeno\b|μένων|gorgias|protagoras|πρωταγόρας|euthydemus|ευθύδημος|menexenus|μενέξεν|cratylus|κρατύλος|phaedrus|φαίδρος|ιππίας/i;
-// Portraits are never full-bleed: the title would sit on the face.
-const LAYOUTS: CoverLayout[] = ['panel', 'frame'];
 
-/** Place of each book among its own author's books, so neighbours on the shelf look different. */
-const PLACE = new Map<string, number>();
-const seen: Record<string, number> = {};
-for (const b of BOOKS) {
-  PLACE.set(b.id, seen[b.author] ?? 0);
-  seen[b.author] = (seen[b.author] ?? 0) + 1;
+export function coverFor(meta: BookMeta): Cover | undefined {
+  const p = plan[meta.id];
+  const image = COVER_IMAGES[meta.id];
+  if (!p || !image) return undefined;
+  return { ...p, image, motif: MOTIF_AUTHORS[meta.author] ?? 'laurel' };
 }
 
-const cache = new Map<string, Cover>();
-export function coverFor(meta: BookMeta): Cover {
-  const hit = cache.get(meta.id);
-  if (hit) return hit;
-  const n = PLACE.get(meta.id) ?? 0;
-  const motif = MOTIF_AUTHORS[meta.author] ?? 'laurel';
-  const layout = LAYOUTS[n % LAYOUTS.length];
-  const byId = BY_ID[meta.id];
-  const famous = BY_TITLE.find(([re, , , who]) => re.test(meta.title) && (!who || who === meta.author));
-  let cover: Cover;
-  if (byId) cover = { layout: byId[1], art: byId[0], motif, tone: n };
-  else if (famous) {
-    // The same work in several editions keeps its picture but changes layout.
-    const repeat = BOOKS.filter((b) => famous[0].test(b.title) && (!famous[3] || famous[3] === b.author)).findIndex((b) => b.id === meta.id);
-    const order: CoverLayout[] = [famous[2], famous[2] === 'frame' ? 'panel' : 'frame'];
-    cover = { layout: order[Math.max(0, repeat) % order.length], art: famous[1], motif, tone: n };
-  } else if (meta.author === 'plato' && SOCRATIC.test(meta.title)) cover = { layout, art: 'socrates', motif, tone: n };
-  else {
-    const arts = BY_AUTHOR[meta.author];
-    cover = arts ? { layout, art: arts[n % arts.length], motif, tone: n } : { layout: 'motif', motif, tone: n };
-  }
-  cache.set(meta.id, cover);
-  return cover;
-}
-
-/** "Santi di Tito, Portrait of Niccolò Machiavelli", or '' for ornament covers. */
+/** "Raphael, The School of Athens", or '' for ornament covers. */
 export function coverCredit(id: string): string {
   const meta = BOOKS.find((b) => b.id === id);
-  const key = meta ? coverFor(meta).art : undefined;
-  return key ? COVER_ART[key].credit : '';
+  return (meta && plan[meta.id]?.credit) || '';
 }

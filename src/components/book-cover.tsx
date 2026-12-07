@@ -1,32 +1,22 @@
-// Book covers, drawn like printed paperbacks: a picture with a title panel, a full-bleed picture, a framed
-// plate on coloured paper, a first edition's title page, or an ornament on coloured paper — with a spine crease, page edge and gloss.
+// Book covers, in two looks that alternate on the shelf, both with the book's painting in its own colours:
+// an editorial hardcover (off-white paper, a letter-spaced serif title, an ornament rule, the painting
+// beyond a torn-paper edge) and a classic paperback (the painting full-bleed, the title on a colour band).
+// Each book's picture is baked by tools/build-covers.py; here the words go on top. A spine crease, gloss and page edge
+// make it a printed object.
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, G, Path } from 'react-native-svg';
 
 import { BOOKS } from '@/data/books';
-import { COVER_ART, coverFor, type Cover, type CoverMotif } from '@/data/covers';
+import { coverFor, type CoverMotif } from '@/data/covers';
 import { fonts } from '@/theme/tokens';
-
-/** Paper colour, ink, and a lighter accent — the way a small press prints two-colour covers. */
-const PAPERS = [
-  { paper: '#F1E8D6', ink: '#2A1D14', accent: '#9C3B2A' },
-  { paper: '#1F2E4A', ink: '#F4ECDD', accent: '#D6AA5A' },
-  { paper: '#B5472F', ink: '#FBF1E2', accent: '#F2C879' },
-  { paper: '#E9DFC6', ink: '#1E2B24', accent: '#2F5D4A' },
-  { paper: '#24392F', ink: '#F2ECD9', accent: '#D8B66A' },
-  { paper: '#D9A441', ink: '#2B1B10', accent: '#7C2E1F' },
-  { paper: '#4A1F2B', ink: '#F6E9DC', accent: '#E0B57A' },
-  { paper: '#DCE3E4', ink: '#1C2A36', accent: '#3F6C88' },
-] as const;
-
 /** The part of a title that would be printed on the front. */
 export const shortTitle = (t: string) => {
   const cut = t
     .replace(/\s*[;:(].*$/, '')
     .replace(/,\s*(or|vol|volume|with|and other)\b.*$/i, '')
-    .replace(/\s+(Complete Works|Collected Works|Volume [\dIVX]+|Vol\.|Being|MDCXC|Edited|A Translation|A New (Translation|Rendering)|A Philosophical Essay|A Treatise|A Book for|In (Ten|\w+) Books|with (Selections|Critical|the Hymn|the Enchei)|From the (Earliest|Essays)|Based on)\b.*$/i, '')
+    .replace(/\s+(Complete Works|Collected Works|Volume [\dIVX]+|Vol\.|Being|MDCXC|Edited|A Translation|A New (Translation|Rendering)|A Philosophical Essay|A Treatise|A Book for|In (Ten|\w+) Books|with (Selections|Critical|the Hymn|the Enchei)|From the (Earliest|Essays)|Based on|Ein Buch|Eine Auslegung|Eine Streitschrift|Wie man|Versuch einer|Vorspiel)\b.*$/i, '')
     .replace(/[\s,.–-]+$/, '')
     .trim();
   return cut.length > 2 ? cut : t;
@@ -123,111 +113,114 @@ function Binding({ k, width }: { k: number; width: number }) {
   );
 }
 
+const CREAM = '#F1E8D8';
+
+/** A short rule with a diamond in the middle, as under the title of a hardcover. */
+function Rule({ color, k }: { color: string; k: number }) {
+  const line = { width: 22 * k, height: Math.max(0.6, 0.7 * k), backgroundColor: color, opacity: 0.75 };
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: 4 * k }}>
+      <View style={line} />
+      <View style={{ width: 3.4 * k, height: 3.4 * k, backgroundColor: color, transform: [{ rotate: '45deg' }] }} />
+      <View style={line} />
+    </View>
+  );
+}
+
 export function BookCover({ title, author, edition, width = 132, bookId }: { title: string; author: string; edition?: string; tone?: string; width?: number; bookId?: string }) {
   const k = width / 132;
   const h = Math.round(202 * k);
   const meta = bookId ? BOOKS.find((b) => b.id === bookId) : undefined;
-  const cover: Cover = meta ? coverFor(meta) : { layout: 'motif', motif: 'laurel', tone: 0 };
-  const c = PAPERS[cover.tone % PAPERS.length];
-  const art = cover.art ? COVER_ART[cover.art].image : null;
-  const focus = cover.art ? { left: '50%', ...COVER_ART[cover.art].focus } : undefined;
+  const cover = meta ? coverFor(meta) : undefined;
+  const family = cover?.family ?? 'motif';
+  const flip = cover?.variant === 1;
+  const accent = cover?.accent ?? '#D6AA5A';
   const name = shortTitle(title);
   const words = name.split(/\s+/);
   const longest = Math.max(...words.map((w) => w.length));
-  // Printed titles are set as large as they fit: shrink for long words and long titles.
-  const fit = Math.min(1, 10 / longest) * (name.length > 46 ? 0.66 : name.length > 30 ? 0.78 : name.length > 18 ? 0.9 : 1);
+  const lengthFit = name.length > 46 ? 0.66 : name.length > 30 ? 0.78 : name.length > 18 ? 0.9 : 1;
   const tiny = width < 48; // too small for words: the picture alone, like a thumbnail
-  const titleSize = (base: number) => base * k * fit;
   const label = volumeOf(title) || edition || '';
+  const num = cover?.num ?? '01';
 
-  const authorText = (color: string, size = 7.2) => (
-    <Text style={{ fontFamily: fonts.semibold, fontSize: size * k, letterSpacing: 1.1 * k, color, textAlign: 'center' }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+  // Editorial: capitals, letter-spaced, in the cover's muted colour.
+  const capsSize = 15.5 * k * Math.min(1, 8.5 / longest) * lengthFit;
+  const capsTitle = (
+    <Text style={{ fontFamily: fonts.serif, fontSize: capsSize, lineHeight: capsSize * 1.12, letterSpacing: capsSize * 0.08, color: accent, textAlign: 'center' }} numberOfLines={4}>
+      {name.toUpperCase()}
+    </Text>
+  );
+  const smallCaps = (text: string, color: string, size = 4.9) => (
+    <Text style={{ fontFamily: fonts.medium, fontSize: size * k, letterSpacing: 0.9 * k, color, textAlign: 'center' }} numberOfLines={2}>
+      {text.toUpperCase()}
+    </Text>
+  );
+  // long names get smaller (adjustsFontSizeToFit does nothing on the web)
+  const authorCaps = (color: string, size = 8.6) => (
+    <Text style={{ fontFamily: fonts.serif, fontSize: Math.min(size, (size * 14) / Math.max(author.length, 1)) * k, letterSpacing: 1.3 * k, color, textAlign: 'center' }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
       {author.toUpperCase()}
     </Text>
   );
-  const titleText = (color: string, base: number, lines = 4) => (
-    <Text style={{ fontFamily: fonts.serif, fontSize: titleSize(base), lineHeight: titleSize(base) * 1.1, color, textAlign: 'center' }} numberOfLines={lines}>
-      {name}
+  // Classic: the title in cream capitals on the colour band under (or over) the painting.
+  const bandSize = 12.5 * k * Math.min(1, 9 / longest) * lengthFit;
+  const bandTitle = (
+    <Text style={{ fontFamily: fonts.serif, fontSize: bandSize, lineHeight: bandSize * 1.12, letterSpacing: bandSize * 0.07, color: CREAM, textAlign: 'center' }} numberOfLines={3}>
+      {name.toUpperCase()}
     </Text>
   );
-  const editionText = (color: string) =>
-    label ? (
-      <Text style={{ fontFamily: fonts.italic, fontSize: 5.6 * k, color, textAlign: 'center', opacity: 0.85 }} numberOfLines={1}>
-        {label}
-      </Text>
-    ) : null;
+  const band = (
+    <View style={{ flex: 1, justifyContent: 'center', gap: 4 * k }}>
+      {smallCaps(author, accent, 5.4)}
+      {bandTitle}
+      {!!label && smallCaps(label, 'rgba(241,232,216,0.6)', 4.4)}
+    </View>
+  );
+  const pad = { paddingLeft: 13 * k, paddingRight: 9 * k };
 
   return (
     <View
       accessible
       accessibilityLabel={`Cover of ${title}`}
-      style={{ width, height: h, borderTopLeftRadius: 2 * k, borderBottomLeftRadius: 2 * k, borderTopRightRadius: 4 * k, borderBottomRightRadius: 4 * k, overflow: 'hidden', backgroundColor: c.paper }}>
-      {cover.layout === 'panel' && art && (
+      style={{ width, height: h, borderTopLeftRadius: 2 * k, borderBottomLeftRadius: 2 * k, borderTopRightRadius: 4 * k, borderBottomRightRadius: 4 * k, overflow: 'hidden', backgroundColor: cover?.paper ?? '#2F2720' }}>
+      {cover && <Image source={cover.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} />}
+
+      {!tiny && family === 'editorial' && !flip && (
         <>
-          <Image source={art} style={{ width: '100%', height: tiny ? '100%' : '63%' }} contentFit="cover" contentPosition={focus} />
-          {!tiny && (
-            <View style={{ flex: 1, backgroundColor: c.paper, borderTopWidth: 2.5 * k, borderTopColor: c.accent, paddingLeft: 13 * k, paddingRight: 8 * k, paddingVertical: 5 * k, justifyContent: 'center', gap: 3.5 * k }}>
-              {authorText(c.accent)}
-              {titleText(c.ink, 17, 3)}
-              {editionText(c.ink)}
+          <View style={[pad, { height: h * 0.5, paddingTop: 11 * k, alignItems: 'center' }]}>
+            {smallCaps(`No. ${num}`, '#8C8273')}
+            <View style={{ flex: 1, justifyContent: 'center', gap: 5 * k, alignSelf: 'stretch' }}>
+              {capsTitle}
+              <Rule color={accent} k={k} />
+              {!!label && smallCaps(label, '#7D7468', 4.6)}
             </View>
-          )}
-        </>
-      )}
-
-      {cover.layout === 'full' && art && (
-        <>
-          <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={focus} />
-          {!tiny && (
-            <>
-              <LinearGradient colors={['rgba(0,0,0,0.72)', 'rgba(0,0,0,0.25)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.65)']} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
-              <View style={{ flex: 1, paddingLeft: 14 * k, paddingRight: 9 * k, paddingTop: 14 * k, paddingBottom: 11 * k, justifyContent: 'space-between' }}>
-                <View style={{ gap: 5 * k }}>
-                  {titleText('#FFF7E8', 21)}
-                  <View style={{ alignSelf: 'center', width: 22 * k, height: Math.max(1, 1 * k), backgroundColor: '#E6C27A' }} />
-                </View>
-                <View style={{ gap: 2 * k }}>
-                  {authorText('#FFF7E8', 7.8)}
-                  {editionText('#E9DFCB')}
-                </View>
-              </View>
-            </>
-          )}
-        </>
-      )}
-
-      {cover.layout === 'frame' && art && (
-        <View style={{ flex: 1, paddingLeft: (tiny ? 4 : 13) * k, paddingRight: (tiny ? 4 : 9) * k, paddingTop: 10 * k, paddingBottom: 9 * k, gap: 7 * k }}>
-          {!tiny && <View style={{ minHeight: 44 * k, justifyContent: 'center' }}>{titleText(c.ink, 18, 3)}</View>}
-          <View style={{ flex: 1, borderWidth: Math.max(1, 1.4 * k), borderColor: c.accent, padding: 2 * k }}>
-            <Image source={art} style={{ flex: 1 }} contentFit="cover" contentPosition={focus} />
           </View>
-          {!tiny && (
-            <View style={{ gap: 2 * k }}>
-              {authorText(c.accent)}
-              {editionText(c.ink)}
+          <View style={[pad, { position: 'absolute', left: 0, right: 0, bottom: 10 * k }]}>{authorCaps('#FBF4E6')}</View>
+        </>
+      )}
+
+      {!tiny && family === 'editorial' && flip && (
+        <>
+          <View style={[pad, { position: 'absolute', left: 0, right: 0, top: 10 * k }]}>{authorCaps('#FBF4E6')}</View>
+          <View style={[pad, { position: 'absolute', left: 0, right: 0, bottom: 0, top: h * 0.5, paddingBottom: 9 * k, alignItems: 'center' }]}>
+            <View style={{ flex: 1, justifyContent: 'center', gap: 5 * k, alignSelf: 'stretch' }}>
+              {capsTitle}
+              <Rule color={accent} k={k} />
+              {!!label && smallCaps(label, '#7D7468', 4.6)}
             </View>
-          )}
-        </View>
+            {smallCaps(`No. ${num}`, '#8C8273')}
+          </View>
+        </>
       )}
 
-      {cover.layout === 'page' && art && (
-        // The first edition's own title page, as printed.
-        <View style={{ flex: 1, backgroundColor: '#EFE6D2' }}>
-          <Image source={art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={focus} />
-        </View>
+      {!tiny && family === 'classic' && (
+        <View style={[pad, { position: 'absolute', left: 0, right: 0, height: h * 0.31, paddingVertical: 6 * k }, flip ? { top: 0 } : { bottom: 0 }]}>{band}</View>
       )}
 
-      {(cover.layout === 'motif' || !art) && (
+      {family === 'motif' && (
         <View style={{ flex: 1, paddingLeft: (tiny ? 2 : 14) * k, paddingRight: (tiny ? 2 : 9) * k, paddingVertical: 11 * k, alignItems: 'center', justifyContent: tiny ? 'center' : 'space-between' }}>
-          {!tiny && authorText(c.accent)}
-          <Motif kind={cover.motif} size={(tiny ? 100 : 82) * k} color={c.ink} accent={c.accent} />
-          {!tiny && (
-            <View style={{ gap: 4 * k, alignSelf: 'stretch' }}>
-              {titleText(c.ink, 19, 3)}
-              {editionText(c.ink)}
-            </View>
-          )}
+          {!tiny && authorCaps(accent, 7.4)}
+          <Motif kind={cover?.motif ?? 'laurel'} size={(tiny ? 100 : 78) * k} color={CREAM} accent={accent} />
+          {!tiny && <View style={{ alignSelf: 'stretch', gap: 4 * k }}>{bandTitle}{!!label && smallCaps(label, 'rgba(241,232,216,0.62)', 4.6)}</View>}
         </View>
       )}
 

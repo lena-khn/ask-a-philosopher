@@ -1,0 +1,2239 @@
+{
+"-23839": {
+"num": "06",
+"file": "zh-23839.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#A8884F",
+"credit": "Confucius, after Wu Daozi (stone rubbing)",
+"shot": "confucius-tang/a2"
+},
+"-24039": {
+"num": "02",
+"file": "zh-24039.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#6E7342",
+"credit": "Zhang Lu, Laozi Riding an Ox (16th century)",
+"shot": "laozi/1"
+},
+"-27816": {
+"num": "13",
+"file": "el-27816.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Jusepe de Ribera, Aristotle (1637)",
+"shot": "aristotle-ribera/0"
+},
+"-27895": {
+"num": "12",
+"file": "el-27895.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#7A3434",
+"credit": "Johann Jakob Dorner the Elder (attr.), Aristotle",
+"shot": "aristotle-dorner/a1"
+},
+"-27896": {
+"num": "11",
+"file": "el-27896.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#6E7342",
+"credit": "Johann Jakob Dorner the Elder (attr.), Aristotle",
+"shot": "aristotle-dorner/0"
+},
+"-28626": {
+"num": "10",
+"file": "el-28626.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Raphael, Plato and Aristotle (School of Athens, detail)",
+"shot": "plato-aristotle-a/0"
+},
+"-29011": {
+"num": "09",
+"file": "el-29011.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Wenceslas Hollar, The Golden Mean (17th century)",
+"shot": "golden-mean/0"
+},
+"-30741": {
+"num": "31",
+"file": "el-30741.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Mosaic of Plato’s Academy, Pompeii (1st century)",
+"shot": "academy-mosaic/2"
+},
+"-30748": {
+"num": "33",
+"file": "el-30748.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Antonio Canova, The Apology of Socrates before his Judges (1790–92)",
+"shot": "apology-canova/1"
+},
+"-31400": {
+"num": "37",
+"file": "el-31400.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#4F6475",
+"credit": "Athanasius Kircher, Map of Atlantis (Mundus Subterraneus, 1664)",
+"shot": "atlantis-kircher/0"
+},
+"-31402": {
+"num": "32",
+"file": "el-31402.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "Bust of Plato, after Silanion (Capitoline Museums)",
+"shot": "plato-capitoline/a1"
+},
+"-31436": {
+"num": "55",
+"file": "el-31436.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Jean-Baptiste Regnault, Socrates Tears Alcibiades from the Embrace of Sensual Pleasure (1791)",
+"shot": "socrates-regnault/a1"
+},
+"-34820": {
+"num": "50",
+"file": "el-34820.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Jusepe de Ribera, Protagoras (1637)",
+"shot": "protagoras-ribera/0"
+},
+"-34874": {
+"num": "57",
+"file": "el-34874.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#A8884F",
+"credit": "Jean-François-Pierre Peyron, The Death of Socrates (1787)",
+"shot": "death-peyron/1"
+},
+"-34879": {
+"num": "36",
+"file": "el-34879.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#AD5A3B",
+"credit": "Hendrick ter Brugghen, Heraclitus (1628)",
+"shot": "heraclitus-brugghen/a1"
+},
+"-34880": {
+"num": "35",
+"file": "el-34880.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Raphael, The Parnassus (1509–11)",
+"shot": "parnassus/1"
+},
+"-34881": {
+"num": "38",
+"file": "el-34881.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Bust of Plato, after Silanion (Capitoline Museums)",
+"shot": "plato-capitoline/a2"
+},
+"-34896": {
+"num": "49",
+"file": "el-34896.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#4F6475",
+"credit": "Philipp Foltz, Pericles’ Funeral Oration (1852)",
+"shot": "pericles/a2"
+},
+"-34951": {
+"num": "51",
+"file": "el-34951.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Mosaic of Plato’s Academy, Pompeii (1st century)",
+"shot": "academy-mosaic/a2"
+},
+"-35020": {
+"num": "34",
+"file": "el-35020.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Head of Plato, after Silanion (Glyptothek, Munich)",
+"shot": "plato-munich/a1"
+},
+"-35453": {
+"num": "01",
+"file": "el-35453.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#7A3434",
+"credit": "Raphael, Plato holding the Timaeus (School of Athens, detail)",
+"shot": "plato-timaeus/a1"
+},
+"-35604": {
+"num": "56",
+"file": "el-35604.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#8A6A3E",
+"credit": "Franz Caucig, Socrates and Alcibiades with Diotima (c. 1810)",
+"shot": "diotima-caucig/a1"
+},
+"-35789": {
+"num": "52",
+"file": "el-35789.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#6E7342",
+"credit": "Pietro Testa, The Drunken Alcibiades Interrupting the Symposium (1648)",
+"shot": "symposium-testa/0"
+},
+"-36049": {
+"num": "02",
+"file": "el-36049.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Athanasius Kircher, Map of Atlantis (Mundus Subterraneus, 1664)",
+"shot": "atlantis-kircher/a1"
+},
+"-36088": {
+"num": "01",
+"file": "el-36088.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Head of Plato, after Silanion (Glyptothek, Munich)",
+"shot": "plato-munich/a3"
+},
+"-36191": {
+"num": "03",
+"file": "el-36191.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Mosaic of Plato’s Academy, Pompeii (1st century)",
+"shot": "academy-mosaic/3"
+},
+"-36262": {
+"num": "05",
+"file": "el-36262.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#8A6A3E",
+"credit": "Mosaic of Plato’s Academy, Pompeii (1st century)",
+"shot": "academy-mosaic/a1"
+},
+"-36284": {
+"num": "04",
+"file": "el-36284.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Bust of Plato, after Silanion (Capitoline Museums)",
+"shot": "plato-capitoline/a3"
+},
+"-39462": {
+"num": "30",
+"file": "el-39462.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Jacques-Louis David, The Death of Socrates (1787)",
+"shot": "death-david/1"
+},
+"-39633": {
+"num": "39",
+"file": "el-39633.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Nicolas-André Monsiau, Aspasia Conversing with Socrates and Alcibiades (1801)",
+"shot": "aspasia-monsiau/a1"
+},
+"-39963": {
+"num": "08",
+"file": "el-39963.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#4F6475",
+"credit": "Charles Laplante, Aristotle tutoring Alexander (engraving)",
+"shot": "aristotle-alexander/0"
+},
+"-7337": {
+"num": "03",
+"file": "zh-7337.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Zhang Lu, Laozi Riding an Ox (16th century)",
+"shot": "laozi/a1"
+},
+"1-39476": {
+"num": "01",
+"file": "el-1-39476.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#A8884F",
+"credit": "Jan Saenredam after Cornelis van Haarlem, Plato’s Cave (1604)",
+"shot": "cave-saenredam/0"
+},
+"2-39493": {
+"num": "02",
+"file": "el-2-39493.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Raphael, Plato and Aristotle (School of Athens, detail)",
+"shot": "plato-aristotle-raphael/1"
+},
+"3-39524": {
+"num": "03",
+"file": "el-3-39524.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Jan Saenredam after Cornelis van Haarlem, Plato’s Cave (1604)",
+"shot": "cave-saenredam/1"
+},
+"4-39530": {
+"num": "04",
+"file": "el-4-39530.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#AD5A3B",
+"credit": "Raphael, Plato and Aristotle (School of Athens, detail)",
+"shot": "plato-aristotle-raphael/a1"
+},
+"a-compendium-on-the-soul-58186": {
+"num": "01",
+"file": "en-a-compendium-on-the-soul-58186.webp",
+"family": "motif",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": ""
+},
+"a-discourse-of-a-method-for-the-well-guiding-of-re-25830": {
+"num": "01",
+"file": "en-a-discourse-of-a-method-for-the-well-guiding-of-re-25830.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#6E7342",
+"credit": "After Frans Hals, Portrait of René Descartes",
+"shot": "descartes-hals/0"
+},
+"a-selection-from-the-discourses-of-epictetus-with--10661": {
+"num": "02",
+"file": "en-a-selection-from-the-discourses-of-epictetus-with--10661.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Hadrian and Epictetus, medieval manuscript (Bodleian Library)",
+"shot": "epictetus-hadrian/0"
+},
+"a-theological-political-treatise-part-iii-991": {
+"num": "03",
+"file": "en-a-theological-political-treatise-part-iii-991.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#4F6475",
+"credit": "Samuel Hirszenberg, Excommunicated Spinoza (1907)",
+"shot": "spinoza-excommunicated/0"
+},
+"a-theological-political-treatise-part-iv-992": {
+"num": "04",
+"file": "en-a-theological-political-treatise-part-iv-992.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Samuel Hirszenberg, Uriel da Costa and the young Spinoza (1888)",
+"shot": "spinoza-dacosta/0"
+},
+"a-vindication-of-the-rights-of-men-62757": {
+"num": "01",
+"file": "en-a-vindication-of-the-rights-of-men-62757.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Jacques-Louis David, The Tennis Court Oath (1791)",
+"shot": "tennis-court-oath/0"
+},
+"a-vindication-of-the-rights-of-woman-3420": {
+"num": "02",
+"file": "en-a-vindication-of-the-rights-of-woman-3420.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "John Opie, Mary Wollstonecraft (c. 1797)",
+"shot": "wollstonecraft-opie/0"
+},
+"also-sprach-zarathustra-ein-buch-fur-alle-und-kein-7205": {
+"num": "25",
+"file": "de-also-sprach-zarathustra-ein-buch-fur-alle-und-kein-7205.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1817)",
+"shot": "wanderer/1"
+},
+"an-essay-concerning-humane-understanding-volume-1--10615": {
+"num": "01",
+"file": "en-an-essay-concerning-humane-understanding-volume-1--10615.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Godfrey Kneller, John Locke (1697)",
+"shot": "locke-kneller/0"
+},
+"an-essay-concerning-humane-understanding-volume-2--10616": {
+"num": "02",
+"file": "en-an-essay-concerning-humane-understanding-volume-2--10616.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "John Greenhill, John Locke (c. 1672)",
+"shot": "locke-greenhill/0"
+},
+"aphorismen-zur-lebensweisheit-47406": {
+"num": "14",
+"file": "de-aphorismen-zur-lebensweisheit-47406.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Arthur Schopenhauer, watercolour portrait",
+"shot": "schopenhauer-aquarell/a1"
+},
+"apocolocyntosis-10001": {
+"num": "01",
+"file": "en-apocolocyntosis-10001.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#4F6475",
+"credit": "Lawrence Alma-Tadema, A Roman Emperor, AD 41 (Claudius, detail; 1871)",
+"shot": "claudius-tadema/0"
+},
+"apology": {
+"num": "01",
+"file": "en-apology.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#4F6475",
+"credit": "Jacques-Louis David, The Death of Socrates (1787)",
+"shot": "death-david/0"
+},
+"apology-crito-and-phaedo-of-socrates-13726": {
+"num": "04",
+"file": "en-apology-crito-and-phaedo-of-socrates-13726.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#6E7342",
+"credit": "François-Xavier Fabre, The Death of Socrates (1802)",
+"shot": "death-fabre/0"
+},
+"aristotle-on-the-art-of-poetry-6763": {
+"num": "02",
+"file": "en-aristotle-on-the-art-of-poetry-6763.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Aristotle’s Poetics in Arabic, manuscript (Paris)",
+"shot": "poetics-arabic/0"
+},
+"aristotles-history-of-animals-in-ten-books-59058": {
+"num": "03",
+"file": "en-aristotles-history-of-animals-in-ten-books-59058.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#8A6A3E",
+"credit": "Ibn Bakhtishu, Book on the Usefulness of Animals (c. 1225)",
+"shot": "animals-bakhtishu/0"
+},
+"b-36116": {
+"num": "40",
+"file": "el-b-36116.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EFE8DA",
+"accent": "#6E7342",
+"credit": "Head of Plato, after Silanion (Glyptothek, Munich)",
+"shot": "plato-munich/a2"
+},
+"beantwortung-der-frage-was-ist-aufklarung-30821": {
+"num": "09",
+"file": "de-beantwortung-der-frage-was-ist-aufklarung-30821.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Emil Doerstling, Kant and his Table Companions (1893)",
+"shot": "kant-doerstling/1"
+},
+"beobachtungen-uber-das-gefuhl-des-schonen-und-erha-41197": {
+"num": "10",
+"file": "de-beobachtungen-uber-das-gefuhl-des-schonen-und-erha-41197.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Caspar David Friedrich, Chalk Cliffs on Rügen (1818)",
+"shot": "sublime-chalk/0"
+},
+"between-heathenism-and-christianity-being-a-transl-60831": {
+"num": "02",
+"file": "en-between-heathenism-and-christianity-being-a-transl-60831.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Peter Paul Rubens, The Death of Seneca (1615)",
+"shot": "seneca-rubens/0"
+},
+"beyond-good-and-evil": {
+"num": "01",
+"file": "en-beyond-good-and-evil.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Friedrich Nietzsche, photograph by Gustav Schultze (1882)",
+"shot": "nietzsche-1882/0"
+},
+"charmides-1580": {
+"num": "05",
+"file": "en-charmides-1580.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#7A3434",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/1"
+},
+"conversations-of-the-emperor-napoleon-volume-1-53967": {
+"num": "01",
+"file": "en-conversations-of-the-emperor-napoleon-volume-1-53967.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Jacques-Louis David, The Coronation of Napoleon (1805–07)",
+"shot": "napoleon-coronation/0"
+},
+"conversations-of-the-emperor-napoleon-volume-2-53968": {
+"num": "02",
+"file": "en-conversations-of-the-emperor-napoleon-volume-2-53968.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Jacques-Louis David, Napoleon Crossing the Alps (1801)",
+"shot": "napoleon-alps/0"
+},
+"conversations-of-the-emperor-napoleon-volume-3-53969": {
+"num": "03",
+"file": "en-conversations-of-the-emperor-napoleon-volume-3-53969.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#A8884F",
+"credit": "Antoine-Jean Gros, Bonaparte at the Pont d’Arcole (1796)",
+"shot": "napoleon-arcole/0"
+},
+"conversations-of-the-emperor-napoleon-volume-4-53970": {
+"num": "04",
+"file": "en-conversations-of-the-emperor-napoleon-volume-4-53970.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#AD5A3B",
+"credit": "Jean-Léon Gérôme, Bonaparte before the Sphinx (1886)",
+"shot": "napoleon-sphinx/0"
+},
+"cratylus-1616": {
+"num": "06",
+"file": "en-cratylus-1616.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Hendrick ter Brugghen, Heraclitus (1628)",
+"shot": "heraclitus-brugghen/0"
+},
+"critias-1571": {
+"num": "07",
+"file": "en-critias-1571.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Léon Bakst, Terror Antiquus (1908)",
+"shot": "atlantis-bakst/0"
+},
+"crito-1657": {
+"num": "08",
+"file": "en-crito-1657.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#8A6A3E",
+"credit": "Giambettino Cignaroli, The Death of Socrates (18th century)",
+"shot": "death-cignaroli/0"
+},
+"der-wille-zur-macht-eine-auslegung-alles-geschehen-60360": {
+"num": "26",
+"file": "de-der-wille-zur-macht-eine-auslegung-alles-geschehen-60360.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Hans Olde, Nietzsche on his sickbed (1899)",
+"shot": "nietzsche-sick/a1"
+},
+"dhammapada": {
+"num": "01",
+"file": "en-dhammapada.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#6E7342",
+"credit": "Standing Buddha, Gandhara (Tokyo National Museum)",
+"shot": "buddha/a1"
+},
+"die-geburt-der-tragodie-versuch-einer-selbstkritik-7206": {
+"num": "27",
+"file": "de-die-geburt-der-tragodie-versuch-einer-selbstkritik-7206.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#AD5A3B",
+"credit": "Bonaventura Genelli, Bacchus among the Muses (1868)",
+"shot": "bacchus-genelli/0"
+},
+"die-religion-innerhalb-der-grenzen-der-bloen-vernu-56182": {
+"num": "11",
+"file": "de-die-religion-innerhalb-der-grenzen-der-bloen-vernu-56182.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "Immanuel Kant, engraving",
+"shot": "kant-engraving/a1"
+},
+"discours-de-la-methode-13846": {
+"num": "05",
+"file": "fr-discours-de-la-methode-13846.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#8A6A3E",
+"credit": "After Frans Hals, Portrait of René Descartes",
+"shot": "descartes-hals/a2"
+},
+"discourse-on-the-method-of-rightly-conducting-ones-59": {
+"num": "02",
+"file": "en-discourse-on-the-method-of-rightly-conducting-ones-59.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#7A3434",
+"credit": "After Frans Hals, Portrait of René Descartes",
+"shot": "descartes-hals/a1"
+},
+"discourses-on-the-first-decade-of-titus-livius-10827": {
+"num": "03",
+"file": "en-discourses-on-the-first-decade-of-titus-livius-10827.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "John Collier, A Glass of Wine with Caesar Borgia (1893)",
+"shot": "cesare-collier/0"
+},
+"early-greek-philosophy-other-essays-collected-work-51548": {
+"num": "02",
+"file": "en-early-greek-philosophy-other-essays-collected-work-51548.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#AD5A3B",
+"credit": "Jean-Auguste-Dominique Ingres, The Apotheosis of Homer (1827)",
+"shot": "homer-apotheosis/1"
+},
+"ecce-homo-complete-works-volume-seventeen-52190": {
+"num": "04",
+"file": "en-ecce-homo-complete-works-volume-seventeen-52190.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#4F6475",
+"credit": "Edvard Munch, Friedrich Nietzsche (1906)",
+"shot": "nietzsche-munch/0"
+},
+"ecce-homo-wie-man-wird-was-man-ist-7202": {
+"num": "28",
+"file": "de-ecce-homo-wie-man-wird-was-man-ist-7202.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#4F6475",
+"credit": "Edvard Munch, Friedrich Nietzsche (1906)",
+"shot": "nietzsche-munch/1"
+},
+"enchiridion": {
+"num": "01",
+"file": "en-enchiridion.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#AD5A3B",
+"credit": "Epictetus, frontispiece to the Enchiridion (Oxford, 1715)",
+"shot": "epictetus-1715/0"
+},
+"english-traits-39862": {
+"num": "01",
+"file": "en-english-traits-39862.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#8A6A3E",
+"credit": "Eastman Johnson, Ralph Waldo Emerson (1846)",
+"shot": "emerson-johnson/0"
+},
+"essays-first-series-2944": {
+"num": "02",
+"file": "en-essays-first-series-2944.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Ralph Waldo Emerson, photograph by Josiah Johnson Hawes (1857)",
+"shot": "emerson-hawes/0"
+},
+"essays-of-schopenhauer-11945": {
+"num": "01",
+"file": "en-essays-of-schopenhauer-11945.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Arthur Schopenhauer, photograph by Johann Schäfer (1859)",
+"shot": "schopenhauer-photo/0"
+},
+"essays-second-series-2945": {
+"num": "03",
+"file": "en-essays-second-series-2945.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Ralph Waldo Emerson, photograph (1859)",
+"shot": "emerson-1859/0"
+},
+"ethics-3800": {
+"num": "01",
+"file": "en-ethics-3800.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#AD5A3B",
+"credit": "Portrait of Baruch Spinoza (c. 1665)",
+"shot": "spinoza/0"
+},
+"euthydemus-1598": {
+"num": "09",
+"file": "en-euthydemus-1598.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#A8884F",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/4"
+},
+"euthyphro-1642": {
+"num": "10",
+"file": "en-euthyphro-1642.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Antonio Canova, The Apology of Socrates before his Judges (1790–92)",
+"shot": "apology-canova/0"
+},
+"fundamental-principles-of-the-metaphysic-of-morals-5682": {
+"num": "01",
+"file": "en-fundamental-principles-of-the-metaphysic-of-morals-5682.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Emil Doerstling, Kant and his Table Companions (1893)",
+"shot": "kant-doerstling/0"
+},
+"gorgias-1672": {
+"num": "11",
+"file": "en-gorgias-1672.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/5"
+},
+"gotzen-dammerung-7203": {
+"num": "29",
+"file": "de-gotzen-dammerung-7203.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Hans Olde, Friedrich Nietzsche (etching, 1899)",
+"shot": "nietzsche-olde-etching/a1"
+},
+"history-of-florence-and-of-the-affairs-of-italy-fr-2464": {
+"num": "04",
+"file": "en-history-of-florence-and-of-the-affairs-of-italy-fr-2464.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#4F6475",
+"credit": "Lorenzo Bartolini, statue of Machiavelli (Uffizi, Florence)",
+"shot": "machiavelli-uffizi/0"
+},
+"homer-and-classical-philology-18188": {
+"num": "05",
+"file": "en-homer-and-classical-philology-18188.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Jean-Auguste-Dominique Ingres, The Apotheosis of Homer (1827)",
+"shot": "homer-apotheosis/0"
+},
+"human-all-too-human-a-book-for-free-spirits-38145": {
+"num": "06",
+"file": "en-human-all-too-human-a-book-for-free-spirits-38145.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Friedrich Nietzsche, photograph (1870s)",
+"shot": "nietzsche-1870s/0"
+},
+"human-all-too-human-a-book-for-free-spirits-part-1-51935": {
+"num": "01",
+"file": "en-human-all-too-human-a-book-for-free-spirits-part-1-51935.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#6E7342",
+"credit": "Erwin Rohde, Carl von Gersdorff and Friedrich Nietzsche (1871)",
+"shot": "nietzsche-friends/0"
+},
+"human-all-too-human-a-book-for-free-spirits-part-2-37841": {
+"num": "02",
+"file": "en-human-all-too-human-a-book-for-free-spirits-part-2-37841.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#7A3434",
+"credit": "Friedrich Nietzsche, photograph (1870s)",
+"shot": "nietzsche-1870s/a1"
+},
+"ion-1635": {
+"num": "12",
+"file": "en-ion-1635.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#AD5A3B",
+"credit": "Raphael, The Parnassus (1509–11)",
+"shot": "parnassus/0"
+},
+"jenseits-von-gut-und-bose-7204": {
+"num": "30",
+"file": "de-jenseits-von-gut-und-bose-7204.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Friedrich Nietzsche, photograph by Gustav Schultze (1882)",
+"shot": "nietzsche-1882/a2"
+},
+"kants-critique-of-judgement-48433": {
+"num": "02",
+"file": "en-kants-critique-of-judgement-48433.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Friedrich Heinrich Bils, Kant’s house in Königsberg (1842)",
+"shot": "kant-house/0"
+},
+"kants-gesammelte-schriften-band-v-kritik-der-prakt-49543": {
+"num": "05",
+"file": "de-kants-gesammelte-schriften-band-v-kritik-der-prakt-49543.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Immanuel Kant, portrait (c. 1790)",
+"shot": "kant-1790/a1"
+},
+"kants-gesammelte-schriften-band-v-kritik-der-urthe-55925": {
+"num": "05",
+"file": "de-kants-gesammelte-schriften-band-v-kritik-der-urthe-55925.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Friedrich Heinrich Bils, Kant’s house in Königsberg (1842)",
+"shot": "kant-house/a1"
+},
+"kants-prolegomena-to-any-future-metaphysics-52821": {
+"num": "03",
+"file": "en-kants-prolegomena-to-any-future-metaphysics-52821.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#AD5A3B",
+"credit": "The Green Gate, Königsberg (engraving, c. 1810)",
+"shot": "koenigsberg-gate/0"
+},
+"kritik-der-reinen-vernunft-erste-fassung-1781-6342": {
+"num": "14",
+"file": "de-kritik-der-reinen-vernunft-erste-fassung-1781-6342.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Johann Gottlieb Becker, Immanuel Kant (1768)",
+"shot": "kant-becker/a1"
+},
+"kritik-der-reinen-vernunft-zweite-hin-und-wieder-v-6343": {
+"num": "15",
+"file": "de-kritik-der-reinen-vernunft-zweite-hin-und-wieder-v-6343.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#AD5A3B",
+"credit": "Johann Christoph Frisch, Immanuel Kant",
+"shot": "kant-frisch/a1"
+},
+"l-annaeus-seneca-on-benefits-3794": {
+"num": "03",
+"file": "en-l-annaeus-seneca-on-benefits-3794.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Plato, Seneca and Aristotle, medieval manuscript",
+"shot": "seneca-medieval/0"
+},
+"la-mandragola---la-clizia---belfagor-56498": {
+"num": "06",
+"file": "it-la-mandragola---la-clizia---belfagor-56498.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "John Collier, A Glass of Wine with Caesar Borgia (1893)",
+"shot": "cesare-collier/a1"
+},
+"laches-1584": {
+"num": "13",
+"file": "en-laches-1584.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#4F6475",
+"credit": "Socrates Saving Alcibiades at Potidaea (engraving, 1788)",
+"shot": "potidaea/0"
+},
+"laws-1750": {
+"num": "14",
+"file": "en-laws-1750.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Head of Plato, after Silanion (Glyptothek, Munich)",
+"shot": "plato-munich/0"
+},
+"letters-and-social-aims-71393": {
+"num": "04",
+"file": "en-letters-and-social-aims-71393.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#A8884F",
+"credit": "Ralph Waldo Emerson, photograph by Josiah Johnson Hawes (1857)",
+"shot": "emerson-hawes/a1"
+},
+"letters-written-in-sweden-norway-and-denmark-3529": {
+"num": "03",
+"file": "en-letters-written-in-sweden-norway-and-denmark-3529.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#4F6475",
+"credit": "John Opie, Mary Wollstonecraft (c. 1797, National Portrait Gallery)",
+"shot": "wollstonecraft-opie-b/0"
+},
+"lysis-1579": {
+"num": "15",
+"file": "en-lysis-1579.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Mosaic of Plato’s Academy, Pompeii (1st century)",
+"shot": "academy-mosaic/0"
+},
+"machiavelli-volume-i-15772": {
+"num": "01",
+"file": "en-machiavelli-volume-i-15772.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#6E7342",
+"credit": "Cristofano dell’Altissimo, Niccolò Machiavelli",
+"shot": "machiavelli-altissimo/0"
+},
+"maria-or-the-wrongs-of-woman-134": {
+"num": "04",
+"file": "en-maria-or-the-wrongs-of-woman-134.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#6E7342",
+"credit": "William Hogarth, A Rake’s Progress: In Bedlam (1735)",
+"shot": "bedlam-hogarth/0"
+},
+"mary-a-fiction-16357": {
+"num": "05",
+"file": "en-mary-a-fiction-16357.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Mary Wollstonecraft, portrait",
+"shot": "wollstonecraft-hist/0"
+},
+"meditations": {
+"num": "02",
+"file": "en-meditations.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Equestrian statue of Marcus Aurelius (Capitoline Museums)",
+"shot": "marcus-equestrian/0"
+},
+"meditations-2680": {
+"num": "01",
+"file": "en-meditations-2680.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Eugène Delacroix, The Last Words of Marcus Aurelius (1844)",
+"shot": "marcus-delacroix/0"
+},
+"meditations-collier": {
+"num": "03",
+"file": "en-meditations-collier.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EFE8DA",
+"accent": "#4F6475",
+"credit": "Bust of Marcus Aurelius (Louvre)",
+"shot": "marcus-louvre/0"
+},
+"menexenus-1682": {
+"num": "16",
+"file": "en-menexenus-1682.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#6E7342",
+"credit": "Nicolas-André Monsiau, Aspasia Conversing with Socrates and Alcibiades (1801)",
+"shot": "aspasia-monsiau/0"
+},
+"meno-1643": {
+"num": "17",
+"file": "en-meno-1643.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#7A3434",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/2"
+},
+"menschliches-allzumenschliches-ein-buch-fuer-freie-7207": {
+"num": "31",
+"file": "de-menschliches-allzumenschliches-ein-buch-fuer-freie-7207.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#6E7342",
+"credit": "Erwin Rohde, Carl von Gersdorff and Friedrich Nietzsche (1871)",
+"shot": "nietzsche-friends/a1"
+},
+"minor-dialogues-together-with-the-dialogue-on-clem-64576": {
+"num": "04",
+"file": "en-minor-dialogues-together-with-the-dialogue-on-clem-64576.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#6E7342",
+"credit": "Manuel Domínguez Sánchez, The Suicide of Seneca (1871)",
+"shot": "seneca-dominguez/0"
+},
+"napoleons-appeal-to-the-british-nation-50118": {
+"num": "05",
+"file": "en-napoleons-appeal-to-the-british-nation-50118.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Jean-Léon Gérôme, Bonaparte before the Sphinx (1886)",
+"shot": "napoleon-sphinx/a1"
+},
+"napoleons-letters-to-josephine-37499": {
+"num": "06",
+"file": "en-napoleons-letters-to-josephine-37499.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Antoine-Jean Gros, Bonaparte at the Pont d’Arcole (1796)",
+"shot": "napoleon-arcole/a1"
+},
+"napoleons-maxims-of-war-50750": {
+"num": "07",
+"file": "en-napoleons-maxims-of-war-50750.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#4F6475",
+"credit": "Jacques-Louis David, Napoleon Crossing the Alps (1801)",
+"shot": "napoleon-alps/a1"
+},
+"nature-29433": {
+"num": "05",
+"file": "en-nature-29433.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#AD5A3B",
+"credit": "Christopher Pearse Cranch, the “transparent eyeball” from Nature (c. 1836)",
+"shot": "emerson-eyeball/0"
+},
+"new-atlantis-2434": {
+"num": "01",
+"file": "en-new-atlantis-2434.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Paul van Somer, Francis Bacon (1617)",
+"shot": "bacon/0"
+},
+"novum-organum-45988": {
+"num": "02",
+"file": "en-novum-organum-45988.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Engraved title page of the Novum Organum (1645)",
+"shot": "novum-organum/0"
+},
+"of-the-injustice-of-counterfeiting-books-from-essa-46060": {
+"num": "04",
+"file": "en-of-the-injustice-of-counterfeiting-books-from-essa-46060.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#4F6475",
+"credit": "Immanuel Kant, engraving",
+"shot": "kant-engraving/0"
+},
+"on-the-fourfold-root-of-the-principle-of-sufficien-50966": {
+"num": "02",
+"file": "en-on-the-fourfold-root-of-the-principle-of-sufficien-50966.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Ludwig Sigismund Ruhl, Arthur Schopenhauer (1815)",
+"shot": "schopenhauer-young/0"
+},
+"on-the-future-of-our-educational-institutions-28146": {
+"num": "09",
+"file": "en-on-the-future-of-our-educational-institutions-28146.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Friedrich Nietzsche, photograph (c. 1872)",
+"shot": "nietzsche-1872/0"
+},
+"on-the-future-of-our-educational-institutions-home-51580": {
+"num": "10",
+"file": "en-on-the-future-of-our-educational-institutions-home-51580.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Jean-Auguste-Dominique Ingres, The Apotheosis of Homer (1827)",
+"shot": "homer-apotheosis/a1"
+},
+"on-the-improvement-of-the-understanding-1016": {
+"num": "04",
+"file": "en-on-the-improvement-of-the-understanding-1016.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Barend Graat (attr.), Portrait thought to be Spinoza (1666)",
+"shot": "spinoza-graat/0"
+},
+"parmenides-1687": {
+"num": "18",
+"file": "en-parmenides-1687.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Raphael, Parmenides (School of Athens, detail)",
+"shot": "parmenides-raphael/0"
+},
+"perpetual-peace-a-philosophical-essay-50922": {
+"num": "05",
+"file": "en-perpetual-peace-a-philosophical-essay-50922.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Emanuel Bardou, bust of Immanuel Kant (1798)",
+"shot": "kant-bardou/0"
+},
+"phaedo-1658": {
+"num": "19",
+"file": "en-phaedo-1658.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Jean-François-Pierre Peyron, The Death of Socrates (1787)",
+"shot": "death-peyron/0"
+},
+"phaedrus-1636": {
+"num": "20",
+"file": "en-phaedrus-1636.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EFE8DA",
+"accent": "#8A6A3E",
+"credit": "Franz Caucig, Socrates and Alcibiades with Diotima (c. 1810)",
+"shot": "diotima-caucig/0"
+},
+"philebus-1744": {
+"num": "21",
+"file": "en-philebus-1744.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#A8884F",
+"credit": "Jean-Baptiste Regnault, Socrates Tears Alcibiades from the Embrace of Sensual Pleasure (1791)",
+"shot": "socrates-regnault/0"
+},
+"physical-science-in-the-time-of-nero-76392": {
+"num": "05",
+"file": "en-physical-science-in-the-time-of-nero-76392.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#7A3434",
+"credit": "Manuel Domínguez Sánchez, The Suicide of Seneca (1871)",
+"shot": "seneca-dominguez/1"
+},
+"plutarch-life-of-alexander": {
+"num": "01",
+"file": "en-plutarch-life-of-alexander.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "The Alexander Mosaic, Pompeii (c. 100 BC)",
+"shot": "alexander-mosaic/0"
+},
+"poems-12843": {
+"num": "06",
+"file": "en-poems-12843.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Thomas Cole, The Oxbow (1836)",
+"shot": "oxbow/0"
+},
+"politics-a-treatise-on-government-6762": {
+"num": "04",
+"file": "en-politics-a-treatise-on-government-6762.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#A8884F",
+"credit": "Francesco Hayez, Aristotle (1811)",
+"shot": "aristotle-hayez/0"
+},
+"protagoras-1591": {
+"num": "22",
+"file": "en-protagoras-1591.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Salvator Rosa, Democritus and Protagoras (1663–64)",
+"shot": "protagoras-rosa/0"
+},
+"representative-men-6312": {
+"num": "07",
+"file": "en-representative-men-6312.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Stephen Alonzo Schoff, Ralph Waldo Emerson (engraving)",
+"shot": "emerson-schoff/0"
+},
+"second-treatise-of-government-7370": {
+"num": "03",
+"file": "en-second-treatise-of-government-7370.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Godfrey Kneller, John Locke (1697)",
+"shot": "locke-portrait/0"
+},
+"selections-from-the-principles-of-philosophy-4391": {
+"num": "03",
+"file": "en-selections-from-the-principles-of-philosophy-4391.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Pierre-Louis Dumesnil, Queen Christina and Descartes (18th century)",
+"shot": "descartes-christina/0"
+},
+"selections-from-the-writings-of-kierkegaard-60333": {
+"num": "01",
+"file": "en-selections-from-the-writings-of-kierkegaard-60333.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#6E7342",
+"credit": "Niels Christian Kierkegaard, Søren Kierkegaard (c. 1840)",
+"shot": "kierkegaard/0"
+},
+"senecas-morals-of-a-happy-life-benefits-anger-and--56075": {
+"num": "06",
+"file": "en-senecas-morals-of-a-happy-life-benefits-anger-and--56075.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Peter Paul Rubens, The Dying Seneca (c. 1612)",
+"shot": "seneca-rubens-dying/0"
+},
+"six-metaphysical-meditations-70091": {
+"num": "04",
+"file": "en-six-metaphysical-meditations-70091.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Jan Baptist Weenix, Portrait of René Descartes (c. 1648)",
+"shot": "descartes-weenix/0"
+},
+"society-and-solitude-69258": {
+"num": "08",
+"file": "en-society-and-solitude-69258.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#4F6475",
+"credit": "Asher Durand, Kindred Spirits (1849)",
+"shot": "kindred/0"
+},
+"some-religious-and-moral-teachings-of-al-ghazzali-73140": {
+"num": "01",
+"file": "en-some-religious-and-moral-teachings-of-al-ghazzali-73140.webp",
+"family": "motif",
+"variant": 0,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": ""
+},
+"sophist-1735": {
+"num": "23",
+"file": "en-sophist-1735.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/6"
+},
+"statesman-1738": {
+"num": "24",
+"file": "en-statesman-1738.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#AD5A3B",
+"credit": "Philipp Foltz, Pericles’ Funeral Oration (1852)",
+"shot": "pericles/a1"
+},
+"symposium-1600": {
+"num": "02",
+"file": "en-symposium-1600.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Anselm Feuerbach, Plato’s Symposium (1871–74)",
+"shot": "symposium-feuerbach/0"
+},
+"tao-te-ching": {
+"num": "01",
+"file": "en-tao-te-ching.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#4F6475",
+"credit": "Zhang Lu, Laozi Riding an Ox (16th century)",
+"shot": "laozi/0"
+},
+"the-advancement-of-learning-5500": {
+"num": "03",
+"file": "en-the-advancement-of-learning-5500.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#6E7342",
+"credit": "Paul van Somer, Francis Bacon (1617)",
+"shot": "bacon/a1"
+},
+"the-anabasis-of-alexander-46976": {
+"num": "02",
+"file": "en-the-anabasis-of-alexander-46976.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "Albrecht Altdorfer, The Battle of Alexander at Issus (1529)",
+"shot": "issus/0"
+},
+"the-analects-of-confucius-from-the-chinese-classic-3330": {
+"num": "01",
+"file": "en-the-analects-of-confucius-from-the-chinese-classic-3330.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Portrait of Confucius (1770)",
+"shot": "confucius/0"
+},
+"the-antichrist-19322": {
+"num": "11",
+"file": "en-the-antichrist-19322.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "Max Klinger, bust of Friedrich Nietzsche (1904)",
+"shot": "nietzsche-klinger/0"
+},
+"the-apology-1171": {
+"num": "05",
+"file": "en-the-apology-1171.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#AD5A3B",
+"credit": "Jacques-Philippe-Joseph de Saint-Quentin, The Death of Socrates (1762)",
+"shot": "death-saint-quentin/0"
+},
+"the-athenian-constitution-26095": {
+"num": "05",
+"file": "en-the-athenian-constitution-26095.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Philipp Foltz, Pericles’ Funeral Oration (1852)",
+"shot": "pericles/0"
+},
+"the-basis-of-morality-44929": {
+"num": "03",
+"file": "en-the-basis-of-morality-44929.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Arthur Schopenhauer, photograph by Jacob Seib (1852)",
+"shot": "schopenhauer-1852/a1"
+},
+"the-birth-of-tragedy-or-hellenism-and-pessimism-51356": {
+"num": "12",
+"file": "en-the-birth-of-tragedy-or-hellenism-and-pessimism-51356.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Diego Velázquez, The Triumph of Bacchus (1629)",
+"shot": "bacchus-velazquez/0"
+},
+"the-book-of-filial-duty-75878": {
+"num": "02",
+"file": "en-the-book-of-filial-duty-75878.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Confucius, after Wu Daozi (stone rubbing)",
+"shot": "confucius-tang/0"
+},
+"the-book-of-five-rings": {
+"num": "01",
+"file": "en-the-book-of-five-rings.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Portrait of Miyamoto Musashi (Edo period)",
+"shot": "musashi/0"
+},
+"the-buddhas-path-of-virtue-a-translation-of-the-dh-35185": {
+"num": "02",
+"file": "en-the-buddhas-path-of-virtue-a-translation-of-the-dh-35185.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Standing Buddha, Gandhara (Tokyo National Museum)",
+"shot": "buddha/0"
+},
+"the-case-of-wagner-complete-works-volume-8-52166": {
+"num": "13",
+"file": "en-the-case-of-wagner-complete-works-volume-8-52166.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Richard Wagner, photograph by Franz Hanfstaengl (1871)",
+"shot": "wagner-hanfstaengl/0"
+},
+"the-case-of-wagner-nietzsche-contra-wagner-and-sel-25012": {
+"num": "14",
+"file": "en-the-case-of-wagner-nietzsche-contra-wagner-and-sel-25012.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "André Gill, Richard Wagner (caricature, 1869)",
+"shot": "wagner-gill/0"
+},
+"the-categories-2412": {
+"num": "06",
+"file": "en-the-categories-2412.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Justus van Gent, Aristotle (c. 1476)",
+"shot": "aristotle-justus/0"
+},
+"the-conduct-of-life-39827": {
+"num": "09",
+"file": "en-the-conduct-of-life-39827.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#6E7342",
+"credit": "Ralph Waldo Emerson, photograph (1859)",
+"shot": "emerson-1859/a1"
+},
+"the-confessions-of-al-ghazzali-58977": {
+"num": "02",
+"file": "en-the-confessions-of-al-ghazzali-58977.webp",
+"family": "motif",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#C8A458",
+"credit": ""
+},
+"the-critique-of-practical-reason-5683": {
+"num": "06",
+"file": "en-the-critique-of-practical-reason-5683.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Immanuel Kant, portrait (c. 1790)",
+"shot": "kant-1790/0"
+},
+"the-critique-of-pure-reason-4280": {
+"num": "07",
+"file": "en-the-critique-of-pure-reason-4280.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#6E7342",
+"credit": "Johann Gottlieb Becker, Immanuel Kant (1768)",
+"shot": "kant-becker/0"
+},
+"the-dawn-of-day-39955": {
+"num": "15",
+"file": "en-the-dawn-of-day-39955.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#AD5A3B",
+"credit": "Friedrich Nietzsche, photograph by Gustav Schultze (1882)",
+"shot": "nietzsche-1882/a1"
+},
+"the-dialogues-of-plato-in-five-volumes-vol-2-of-5-76464": {
+"num": "02",
+"file": "en-the-dialogues-of-plato-in-five-volumes-vol-2-of-5-76464.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#4F6475",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/0"
+},
+"the-economist-1173": {
+"num": "01",
+"file": "en-the-economist-1173.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "Jean-Léon Gérôme, Socrates Seeking Alcibiades in the House of Aspasia (1861)",
+"shot": "aspasia-gerome/0"
+},
+"the-essays-of-arthur-schopenhauer-counsels-and-max-10715": {
+"num": "05",
+"file": "en-the-essays-of-arthur-schopenhauer-counsels-and-max-10715.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Arthur Schopenhauer, portrait (1845)",
+"shot": "schopenhauer-1845/0"
+},
+"the-essays-of-arthur-schopenhauer-on-human-nature-10739": {
+"num": "06",
+"file": "en-the-essays-of-arthur-schopenhauer-on-human-nature-10739.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Jules Lunteschütz, Arthur Schopenhauer (1855)",
+"shot": "schopenhauer-lunteschuetz/0"
+},
+"the-essays-of-arthur-schopenhauer-religion-a-dialo-10833": {
+"num": "07",
+"file": "en-the-essays-of-arthur-schopenhauer-religion-a-dialo-10833.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#4F6475",
+"credit": "Arthur Schopenhauer, watercolour portrait",
+"shot": "schopenhauer-aquarell/0"
+},
+"the-essays-of-arthur-schopenhauer-studies-in-pessi-10732": {
+"num": "08",
+"file": "en-the-essays-of-arthur-schopenhauer-studies-in-pessi-10732.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#6E7342",
+"credit": "Elisabet Ney, bust of Arthur Schopenhauer (1859)",
+"shot": "schopenhauer-ney/0"
+},
+"the-essays-of-arthur-schopenhauer-the-art-of-contr-10731": {
+"num": "09",
+"file": "en-the-essays-of-arthur-schopenhauer-the-art-of-contr-10731.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Paolo Veronese, Dialectic (Doge’s Palace, Venice)",
+"shot": "dialectic-veronese/0"
+},
+"the-essays-of-arthur-schopenhauer-the-art-of-liter-10714": {
+"num": "10",
+"file": "en-the-essays-of-arthur-schopenhauer-the-art-of-liter-10714.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Ludwig Sigismund Ruhl, Arthur Schopenhauer (1815)",
+"shot": "schopenhauer-ruhl/0"
+},
+"the-essays-of-arthur-schopenhauer-the-wisdom-of-li-10741": {
+"num": "04",
+"file": "en-the-essays-of-arthur-schopenhauer-the-wisdom-of-li-10741.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#AD5A3B",
+"credit": "Arthur Schopenhauer, photograph by Jacob Seib (1852)",
+"shot": "schopenhauer-1852/0"
+},
+"the-essays-or-counsels-civil-and-moral-575": {
+"num": "04",
+"file": "en-the-essays-or-counsels-civil-and-moral-575.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#7A3434",
+"credit": "Engraved title page of the Novum Organum (1645)",
+"shot": "novum-organum/1"
+},
+"the-genealogy-of-morals-the-complete-works-volume--52319": {
+"num": "16",
+"file": "en-the-genealogy-of-morals-the-complete-works-volume--52319.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#4F6475",
+"credit": "Hans Olde, Friedrich Nietzsche (1899)",
+"shot": "nietzsche-olde/0"
+},
+"the-golden-sayings-of-epictetus-with-the-hymn-of-c-871": {
+"num": "03",
+"file": "en-the-golden-sayings-of-epictetus-with-the-hymn-of-c-871.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Cleanthes, from Seneca’s Opera (1605)",
+"shot": "cleanthes/0"
+},
+"the-joyful-wisdom-la-gaya-scienza-52881": {
+"num": "17",
+"file": "en-the-joyful-wisdom-la-gaya-scienza-52881.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Lou Salomé, Paul Rée and Friedrich Nietzsche (1882)",
+"shot": "nietzsche-ree-salome/0"
+},
+"the-lives-and-opinions-of-eminent-philosophers-57342": {
+"num": "01",
+"file": "en-the-lives-and-opinions-of-eminent-philosophers-57342.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Jean-Léon Gérôme, Diogenes (1860)",
+"shot": "diogenes/0"
+},
+"the-love-letters-of-mary-wollstonecraft-to-gilbert-34413": {
+"num": "06",
+"file": "en-the-love-letters-of-mary-wollstonecraft-to-gilbert-34413.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "John Opie, Mary Wollstonecraft (c. 1790)",
+"shot": "wollstonecraft-1790/0"
+},
+"the-meditations-of-the-emperor-marcus-aurelius-ant-55317": {
+"num": "04",
+"file": "en-the-meditations-of-the-emperor-marcus-aurelius-ant-55317.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#6E7342",
+"credit": "The Triumph of Marcus Aurelius, relief (176–180)",
+"shot": "marcus-triumph/0"
+},
+"the-memorabilia-1177": {
+"num": "02",
+"file": "en-the-memorabilia-1177.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "François-André Vincent, Alcibiades Being Taught by Socrates (1776)",
+"shot": "alcibiades-vincent/0"
+},
+"the-memorable-thoughts-of-socrates-17490": {
+"num": "03",
+"file": "en-the-memorable-thoughts-of-socrates-17490.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "C. W. Eckersberg, Socrates and Alcibiades (c. 1815)",
+"shot": "alcibiades-eckersberg/0"
+},
+"the-metaphysical-elements-of-ethics-5684": {
+"num": "08",
+"file": "en-the-metaphysical-elements-of-ethics-5684.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#7A3434",
+"credit": "Johann Christoph Frisch, Immanuel Kant",
+"shot": "kant-frisch/0"
+},
+"the-nicomachean-ethics-of-aristotle-8438": {
+"num": "01",
+"file": "en-the-nicomachean-ethics-of-aristotle-8438.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Rembrandt, Aristotle with a Bust of Homer (1653)",
+"shot": "aristotle-rembrandt/0"
+},
+"the-philosophy-and-theology-of-averroes-65708": {
+"num": "01",
+"file": "en-the-philosophy-and-theology-of-averroes-65708.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Andrea di Bonaiuto, Averroes (detail); photo Sailko, CC BY 3.0",
+"shot": "averroes/0"
+},
+"the-philosophy-of-spinoza-31205": {
+"num": "05",
+"file": "en-the-philosophy-of-spinoza-31205.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EFE8DA",
+"accent": "#6E7342",
+"credit": "Portrait of Baruch Spinoza (c. 1665)",
+"shot": "spinoza-portrait/0"
+},
+"the-poetics-of-aristotle-1974": {
+"num": "07",
+"file": "en-the-poetics-of-aristotle-1974.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#AD5A3B",
+"credit": "Rembrandt, Aristotle with a Bust of Homer (1653)",
+"shot": "aristotle-rembrandt/1"
+},
+"the-prince-1232": {
+"num": "02",
+"file": "en-the-prince-1232.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Santi di Tito, Portrait of Niccolò Machiavelli",
+"shot": "machiavelli/0"
+},
+"the-prince-57037": {
+"num": "01",
+"file": "en-the-prince-57037.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#AD5A3B",
+"credit": "After Altobello Melone, Cesare Borgia, Duke of Valentinois",
+"shot": "cesare-borgia/0"
+},
+"the-republic-1497": {
+"num": "03",
+"file": "en-the-republic-1497.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Raphael, Plato and Aristotle (School of Athens, detail)",
+"shot": "plato-aristotle-raphael/0"
+},
+"the-sayings-of-confucius-24055": {
+"num": "03",
+"file": "en-the-sayings-of-confucius-24055.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#8A6A3E",
+"credit": "Portrait of Confucius (1770)",
+"shot": "confucius/a1"
+},
+"the-sayings-of-confucius-a-new-translation-of-the--46389": {
+"num": "04",
+"file": "en-the-sayings-of-confucius-a-new-translation-of-the--46389.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Confucius, after Wu Daozi (stone rubbing)",
+"shot": "confucius-tang/a1"
+},
+"the-symposium-1181": {
+"num": "04",
+"file": "en-the-symposium-1181.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#A8884F",
+"credit": "Symposium scene, Tomb of the Diver, Paestum (c. 470 BC)",
+"shot": "symposium-diver/0"
+},
+"the-teaching-of-epictetus-being-the-encheiridion-o-39855": {
+"num": "04",
+"file": "en-the-teaching-of-epictetus-being-the-encheiridion-o-39855.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EEEBE3",
+"accent": "#4F6475",
+"credit": "Epictetus, engraving after Claude Reydellet",
+"shot": "epictetus-reydellet/0"
+},
+"the-tragedies-of-seneca-translated-into-english-ve-57999": {
+"num": "07",
+"file": "en-the-tragedies-of-seneca-translated-into-english-ve-57999.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Eugène Delacroix, Medea about to Kill her Children (1838)",
+"shot": "medea-delacroix/0"
+},
+"the-twilight-of-the-idols-or-how-to-philosophize-w-52263": {
+"num": "18",
+"file": "en-the-twilight-of-the-idols-or-how-to-philosophize-w-52263.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Hans Olde, Friedrich Nietzsche (etching, 1899)",
+"shot": "nietzsche-olde-etching/0"
+},
+"the-will-to-power-an-attempted-transvaluation-of-a-52914": {
+"num": "01",
+"file": "en-the-will-to-power-an-attempted-transvaluation-of-a-52914.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EFE8DA",
+"accent": "#6E7342",
+"credit": "Hans Olde, Nietzsche on his sickbed (1899)",
+"shot": "nietzsche-sick/0"
+},
+"the-will-to-power-an-attempted-transvaluation-of-a-52915": {
+"num": "03",
+"file": "en-the-will-to-power-an-attempted-transvaluation-of-a-52915.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Edvard Munch, Friedrich Nietzsche (lithograph, 1906)",
+"shot": "nietzsche-munch-print/0"
+},
+"the-wisdom-of-confucius-with-critical-and-biograph-33815": {
+"num": "05",
+"file": "en-the-wisdom-of-confucius-with-critical-and-biograph-33815.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#1E2A3A",
+"accent": "#D6AA5A",
+"credit": "Portrait of Confucius (1770)",
+"shot": "confucius/a2"
+},
+"the-works-of-plato-vol-1-of-6-78618": {
+"num": "01",
+"file": "en-the-works-of-plato-vol-1-of-6-78618.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "Bust of Plato, after Silanion (Capitoline Museums)",
+"shot": "plato-capitoline/0"
+},
+"the-works-of-plato-vol-2-of-6-79398": {
+"num": "02",
+"file": "en-the-works-of-plato-vol-2-of-6-79398.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "Mosaic of Plato’s Academy, Pompeii (1st century)",
+"shot": "academy-mosaic/1"
+},
+"the-world-as-will-and-idea-vol-1-of-3-38427": {
+"num": "01",
+"file": "en-the-world-as-will-and-idea-vol-1-of-3-38427.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Arthur Schopenhauer, photograph by Johann Schäfer (1859)",
+"shot": "schopenhauer-1859/0"
+},
+"the-world-as-will-and-idea-vol-2-of-3-40097": {
+"num": "02",
+"file": "en-the-world-as-will-and-idea-vol-2-of-3-40097.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F2EADF",
+"accent": "#8A6A3E",
+"credit": "Arthur Schopenhauer, photograph by Johann Schäfer (1859)",
+"shot": "schopenhauer-1859/a1"
+},
+"the-world-as-will-and-idea-vol-3-of-3-40868": {
+"num": "03",
+"file": "en-the-world-as-will-and-idea-vol-3-of-3-40868.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Ludwig Sigismund Ruhl, Arthur Schopenhauer (1815)",
+"shot": "schopenhauer-ruhl/a1"
+},
+"theaetetus-1726": {
+"num": "28",
+"file": "en-theaetetus-1726.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#6E7342",
+"credit": "Raphael, The School of Athens (1509–11)",
+"shot": "athens/3"
+},
+"theologico-political-treatise-part-1-989": {
+"num": "01",
+"file": "en-theologico-political-treatise-part-1-989.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Samuel Hirszenberg, Excommunicated Spinoza (1907)",
+"shot": "spinoza-excommunicated/1"
+},
+"theologico-political-treatise-part-2-990": {
+"num": "02",
+"file": "en-theologico-political-treatise-part-2-990.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Samuel Hirszenberg, Uriel da Costa and the young Spinoza (1888)",
+"shot": "spinoza-dacosta/a1"
+},
+"thoughts-on-the-education-of-daughters-67466": {
+"num": "07",
+"file": "en-thoughts-on-the-education-of-daughters-67466.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F3EFE7",
+"accent": "#7A3434",
+"credit": "John Opie, Mary Wollstonecraft (c. 1797)",
+"shot": "wollstonecraft-opie/a1"
+},
+"thoughts-out-of-season-part-i-5652": {
+"num": "01",
+"file": "en-thoughts-out-of-season-part-i-5652.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#14161A",
+"accent": "#E0B870",
+"credit": "Richard Wagner, photograph (Paris, 1861)",
+"shot": "wagner-paris/0"
+},
+"thoughts-out-of-season-part-i-david-strauss-the-co-51710": {
+"num": "01",
+"file": "en-thoughts-out-of-season-part-i-david-strauss-the-co-51710.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3B2A18",
+"accent": "#C8A458",
+"credit": "Richard Wagner, photograph (Paris, 1861)",
+"shot": "wagner-paris/a1"
+},
+"thoughts-out-of-season-part-ii-38226": {
+"num": "02",
+"file": "en-thoughts-out-of-season-part-ii-38226.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#F2EADF",
+"accent": "#8A6A3E",
+"credit": "Friedrich Nietzsche, photograph (c. 1872)",
+"shot": "nietzsche-1872/a1"
+},
+"thus-spake-zarathustra-a-book-for-all-and-none-1998": {
+"num": "02",
+"file": "en-thus-spake-zarathustra-a-book-for-all-and-none-1998.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#3A1E22",
+"accent": "#C9A15E",
+"credit": "Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1817)",
+"shot": "wanderer/0"
+},
+"timaeus-1572": {
+"num": "29",
+"file": "en-timaeus-1572.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EFE8DA",
+"accent": "#7A3434",
+"credit": "Raphael, Plato holding the Timaeus (School of Athens, detail)",
+"shot": "plato-timaeus/0"
+},
+"traume-eines-geistersehers-erlautert-durch-traume--36076": {
+"num": "16",
+"file": "de-traume-eines-geistersehers-erlautert-durch-traume--36076.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#F3EFE7",
+"accent": "#4F6475",
+"credit": "Per Krafft the Elder, Emanuel Swedenborg (c. 1766)",
+"shot": "swedenborg/0"
+},
+"two-tragedies-of-seneca-medea-and-the-daughters-of-46058": {
+"num": "08",
+"file": "en-two-tragedies-of-seneca-medea-and-the-daughters-of-46058.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#ECE9E1",
+"accent": "#8A6A3E",
+"credit": "Eugène Delacroix, Medea about to Kill her Children (1838)",
+"shot": "medea-delacroix/1"
+},
+"uber-die-vulkane-im-monde-38755": {
+"num": "20",
+"file": "de-uber-die-vulkane-im-monde-38755.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#ECE9E1",
+"accent": "#7A3434",
+"credit": "Caspar David Friedrich, Two Men Contemplating the Moon (1819–20)",
+"shot": "moon-friedrich/0"
+},
+"von-der-macht-des-gemuts-durch-den-bloen-vorsatz-s-38295": {
+"num": "17",
+"file": "de-von-der-macht-des-gemuts-durch-den-bloen-vorsatz-s-38295.webp",
+"family": "classic",
+"variant": 0,
+"paper": "#1F3328",
+"accent": "#D9B26A",
+"credit": "The Green Gate, Königsberg (engraving, c. 1810)",
+"shot": "koenigsberg-gate/a1"
+},
+"was-heit-sich-im-denken-orientieren-38754": {
+"num": "18",
+"file": "de-was-heit-sich-im-denken-orientieren-38754.webp",
+"family": "classic",
+"variant": 1,
+"paper": "#2B2420",
+"accent": "#CFAE73",
+"credit": "View of Königsberg, Theatrum Urbium (16th century)",
+"shot": "koenigsberg-theatrum/0"
+},
+"we-philologists-complete-works-of-friedrich-nietzs-18267": {
+"num": "08",
+"file": "en-we-philologists-complete-works-of-friedrich-nietzs-18267.webp",
+"family": "editorial",
+"variant": 0,
+"paper": "#EEEBE3",
+"accent": "#A8884F",
+"credit": "Jean-Auguste-Dominique Ingres, The Apotheosis of Homer (1827)",
+"shot": "homer-apotheosis/a2"
+},
+"zum-ewigen-frieden-ein-philosophischer-entwurf-46873": {
+"num": "19",
+"file": "de-zum-ewigen-frieden-ein-philosophischer-entwurf-46873.webp",
+"family": "editorial",
+"variant": 1,
+"paper": "#EFE8DA",
+"accent": "#6E7342",
+"credit": "Königsberg Castle (historic view)",
+"shot": "koenigsberg-castle/0"
+}
+}
