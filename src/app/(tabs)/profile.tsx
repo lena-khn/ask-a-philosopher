@@ -1,4 +1,5 @@
 // Profile — matches Figma "Launch v1 — Profile" (142:174428), the owner's original profile design.
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -10,6 +11,7 @@ import { DotGrid, Portrait } from '@/components/ui';
 import { BOOKS } from '@/data/books';
 import { byId } from '@/data/philosophers';
 import { useScreenInsets } from '@/lib/layout';
+import { ALL_COUNT, TRIAL_DAYS, usePremium } from '@/lib/premium';
 import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { Avatar } from '@/components/avatar';
@@ -37,6 +39,7 @@ function TabIcon({ kind, color }: { kind: Tab; color: string }) {
 
 export default function Profile() {
   const insets = useScreenInsets();
+  const plan = usePremium();
   const { session } = useAuth();
   const [menu, setMenu] = useState(false);
   const profile = useProfile();
@@ -75,6 +78,17 @@ export default function Profile() {
         </Pressable>
         <Text style={s.name} numberOfLines={1}>{name || ' '}</Text>
         <Text style={s.email} numberOfLines={1}>{session?.user.email}</Text>
+        {plan.premium ? (
+          <View style={s.premiumBadge}>
+            <Text style={s.premiumBadgeText}>Premium</Text>
+          </View>
+        ) : (
+          <Pressable accessibilityRole="button" accessibilityLabel={`Try Premium: all ${ALL_COUNT} philosophers, no daily limits. ${TRIAL_DAYS} days free`} onPress={() => router.push('/premium' as never)} style={({ pressed }) => [s.premiumPill, pressed && { opacity: 0.85 }]}>
+            <LinearGradient colors={colors.primaryGradient} locations={[0, 0.55, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.premiumPillInner}>
+              <Text style={s.premiumPillText}>Try Premium · {TRIAL_DAYS} days free</Text>
+            </LinearGradient>
+          </Pressable>
+        )}
         {!!profile.bio && <Text style={s.bio}>{profile.bio}</Text>}
         {profile.favourites.length > 0 && (
           <View style={s.favRow}>
@@ -232,4 +246,9 @@ const s = StyleSheet.create({
   hl: { borderLeftWidth: 2, paddingLeft: 12, paddingVertical: 4 },
   hlQuote: { fontFamily: fonts.serif, fontSize: 15.5, lineHeight: 22, color: '#EDEDED' },
   seeAll: { fontFamily: fonts.semibold, fontSize: 13.5, color: '#fff', marginTop: 16, marginLeft: 20 },
+  premiumPill: { alignSelf: 'center', marginTop: 12 },
+  premiumPillInner: { borderRadius: 16, paddingHorizontal: 14, paddingVertical: 6 },
+  premiumPillText: { fontFamily: fonts.semibold, fontSize: 12.5, color: colors.background },
+  premiumBadge: { alignSelf: 'center', marginTop: 8, backgroundColor: colors.gold, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
+  premiumBadgeText: { fontFamily: fonts.medium, fontSize: 11, color: '#1A1408' },
 });
