@@ -43,17 +43,22 @@ const list = (env: string, fallback: string[]) =>
     : fallback;
 
 export function engines(): Engine[] {
-  const out: Engine[] = [];
+  const groq: Engine[] = [];
+  const cloudflare: Engine[] = [];
+  const openrouter: Engine[] = [];
   if (Deno.env.get('GROQ_API_KEY')) {
-    for (const model of list('GROQ_MODELS', DEFAULT_GROQ)) out.push({ provider: 'groq', model, format: FORMAT[model] ?? 'json', reasoning: model.startsWith('openai/gpt-oss') });
+    for (const model of list('GROQ_MODELS', DEFAULT_GROQ)) groq.push({ provider: 'groq', model, format: FORMAT[model] ?? 'json', reasoning: model.startsWith('openai/gpt-oss') });
   }
   if (Deno.env.get('CLOUDFLARE_API_TOKEN') && Deno.env.get('CLOUDFLARE_ACCOUNT_ID')) {
-    for (const model of list('CLOUDFLARE_MODELS', DEFAULT_CLOUDFLARE)) out.push({ provider: 'cloudflare', model, format: FORMAT[model] ?? 'none', reasoning: model.includes('gpt-oss') });
+    for (const model of list('CLOUDFLARE_MODELS', DEFAULT_CLOUDFLARE)) cloudflare.push({ provider: 'cloudflare', model, format: FORMAT[model] ?? 'none', reasoning: model.includes('gpt-oss') });
   }
   if (Deno.env.get('OPENROUTER_API_KEY')) {
-    for (const model of list('OPENROUTER_MODELS', DEFAULT_OPENROUTER)) out.push({ provider: 'openrouter', model, format: FORMAT[model] ?? 'none' });
+    for (const model of list('OPENROUTER_MODELS', DEFAULT_OPENROUTER)) openrouter.push({ provider: 'openrouter', model, format: FORMAT[model] ?? 'none' });
   }
-  return out;
+  // The same strong model on Cloudflare comes before Groq's smaller models: when Groq's gpt-oss-120b is
+  // busy, the voice should stay the same rather than drop to a weaker model (7 Dec 2026 samples: the
+  // three blandest replies all came from gpt-oss-20b).
+  return [...groq.slice(0, 1), ...cloudflare, ...groq.slice(1), ...openrouter];
 }
 
 const ENDPOINT: Record<Engine['provider'], () => string> = {
@@ -83,8 +88,17 @@ export class AllBusyError extends Error {}
  * Ask the first available free engine. Returns the raw text and which model answered.
  * Tries the next engine on rate limits, timeouts and server errors.
  */
-export async function complete(messages: ChatTurn[], schema: Record<string, unknown>, maxTokens = 900): Promise<{ text: string; model: string }> {
-  const all = engines();
+export type CompleteOptions = {
+  /** Bookkeeping steps (test grading): start with the small, fast model so the
+   *  strong model's free quota is kept for the replies people read. */
+  small?: boolean;
+  /** Lower for extraction and grading, where consistency matters more than voice. */
+  temperature?: number;
+};
+
+export async function complete(messages: ChatTurn[], schema: Record<string, unknown>, maxTokens = 900, opts: CompleteOptions = {}): Promise<{ text: string; model: string }> {
+  const ordered = engines();
+  const all = opts.small ? [...ordered.filter((e) => e.model.endsWith('gpt-oss-20b')), ...ordered.filter((e) => !e.model.endsWith('gpt-oss-20b'))] : ordered;
   if (!all.length) throw new Error('No AI key set: add GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, or OPENROUTER_API_KEY as Supabase secrets.');
   let lastError = 'no engine answered';
 
@@ -92,10 +106,13 @@ export async function complete(messages: ChatTurn[], schema: Record<string, unkn
     const id = `${e.provider}:${e.model}`;
     if ((coolingUntil.get(id) ?? 0) > Date.now()) continue;
 
-    const body: Record<string, unknown> = { model: e.model, messages, max_tokens: maxTokens, temperature: 0.8 };
+    // Reasoning models think before they write; that thinking counts against max_tokens, so give it room.
+    const body: Record<string, unknown> = { model: e.model, messages, max_tokens: maxTokens + (e.reasoning ? 800 : 0), temperature: opts.temperature ?? 0.8 };
     if (e.format === 'schema') body.response_format = { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema } };
     if (e.format === 'json') body.response_format = { type: 'json_object' };
-    if (e.reasoning) body.reasoning_effort = 'low'; // keep "thinking" short: faster, and fewer tokens against the free quota
+    // 'medium', not 'low': the model needs a moment to work out how THIS thinker would reason before it
+    // writes, or it answers generically and only borrows the thinker's vocabulary. Costs ~300–600 tokens.
+    if (e.reasoning) body.reasoning_effort = 'low'; // as on 30 Nov: faster, and the owner liked those replies
 
     const url = ENDPOINT[e.provider]();
     const headers: Record<string, string> = {
@@ -106,7 +123,7 @@ export async function complete(messages: ChatTurn[], schema: Record<string, unkn
 
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(25_000) });
+        const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(12_000) }); // a hung free model must not hold the reply: move on after 12 s
         if (res.status === 429) {
           coolingUntil.set(id, Date.now() + retryAfterMs(res));
           lastError = `${id} rate limited`;
@@ -172,6 +189,9 @@ export function cleanSpeech(t: string): string {
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/^\s*[-*•]\s+/gm, '')
     .replace(/^\s*\d+\.\s+/gm, '')
+    // The model sometimes points at its prompt ("(source 1)", "[0]"): the app shows sources itself.
+    .replace(/\s*\((?:see\s+)?(?:source|passage)s?\s*\d+(?:\s*(?:,|and|&)\s*\d+)*\)/gi, '')
+    .replace(/\s*\[\d+\]/g, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }

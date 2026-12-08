@@ -8,6 +8,7 @@ import { Avatar } from '@/components/avatar';
 import { Row, Section, SettingsScreen } from '@/components/settings';
 import { useAuth } from '@/state/auth';
 import { exportMyData } from '@/lib/account';
+import { usePremium } from '@/lib/premium';
 import { shownName, useProfile } from '@/lib/profile';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts } from '@/theme/tokens';
@@ -15,6 +16,7 @@ import { colors, fonts } from '@/theme/tokens';
 export default function Settings() {
   const { session } = useAuth();
   const p = useProfile();
+  const { premium } = usePremium();
   const name = shownName(p.name || session?.user.email?.split('@')[0]);
 
   return (
@@ -29,7 +31,7 @@ export default function Settings() {
       </Pressable>
 
       <Section title="Account">
-        <Row icon="star" label="Premium" value="Free plan" href="/settings/premium" />
+        <Row icon="star" label="Premium" value={premium ? 'Premium' : 'Free plan'} href="/settings/premium" />
         <Row icon="user" label="Public profile" value={p.showProfile ? 'Visible' : 'Hidden'} href="/settings/privacy" />
         <Row icon="mail" label="Email & password" href="/settings/account" last />
       </Section>

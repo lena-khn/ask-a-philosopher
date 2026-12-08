@@ -91,6 +91,7 @@ export async function groupReply(group: Group, speaker: string, history: GroupMs
   if (error) {
     const status = (error as { context?: { status?: number } }).context?.status;
     if (status === 429) throw new LimitReachedError('limit');
+    if (status === 402) throw new LimitReachedError('premium');
     if (status === 503) throw new BusyError('busy');
     throw new NotConnectedError(error.message);
   }

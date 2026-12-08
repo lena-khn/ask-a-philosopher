@@ -15,6 +15,7 @@ import { View } from 'react-native';
 
 import '@/global.css';
 import { MAX_CONTENT } from '@/lib/layout';
+import { refreshPremium, resetPremium } from '@/lib/premium';
 import { AuthProvider, useAuth } from '@/state/auth';
 import { colors } from '@/theme/tokens';
 
@@ -63,6 +64,13 @@ function RootNavigator() {
     if (!loading) SplashScreen.hideAsync();
   }, [loading]);
 
+  // Premium: ask the server for this account's plan after sign-in; forget it on sign-out.
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (userId) refreshPremium().catch(() => {});
+    else resetPremium();
+  }, [userId]);
+
   if (loading) return null;
 
   return (
@@ -82,6 +90,7 @@ function RootNavigator() {
         <Stack.Screen name="settings/edit-profile" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="settings/privacy" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="settings/[page]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="premium" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="mentor/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="mentor/reflection/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="debate/[id]" options={{ animation: 'slide_from_right' }} />

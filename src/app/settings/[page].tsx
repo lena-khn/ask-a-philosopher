@@ -6,9 +6,9 @@ import { useEffect, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Note, Row, Section, SettingsScreen } from '@/components/settings';
+import { SubscriptionPage } from '@/components/subscription';
 import { Toggle } from '@/components/toggle';
 import { deleteMyData } from '@/lib/account';
-import { LIMITS_ON } from '@/lib/groups';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
 import { colors, fonts } from '@/theme/tokens';
@@ -41,14 +41,7 @@ export default function SettingsPage() {
 
   switch (page) {
     case 'premium':
-      return (
-        <SettingsScreen title="Premium">
-          <Section title="Your plan">
-            <Row label="Free plan" sub={`All books and every philosopher for now${LIMITS_ON ? ' · 10 chats, 1 Mentor session, 1 debate and 1 symposium a day' : ', with no daily limits yet'}`} last />
-          </Section>
-          <Note>Premium ($4.99 a month or $29.99 a year, with a 7-day free trial) arrives with the Google Play release. Right now every philosopher is open to everyone.</Note>
-        </SettingsScreen>
-      );
+      return <SubscriptionPage />;
     case 'account':
       return (
         <SettingsScreen title="Email & password">

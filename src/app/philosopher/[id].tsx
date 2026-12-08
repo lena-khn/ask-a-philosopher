@@ -15,6 +15,7 @@ import { loadConversation, type ChatMsg } from '@/lib/chat';
 import { useScreenInsets } from '@/lib/layout';
 import { archiveChat } from '@/lib/notebook';
 import { toggleFavourite, useProfile } from '@/lib/profile';
+import { PLANS, TRIAL_DAYS, isLocked, usePremium } from '@/lib/premium';
 import { newDebate, newMentor } from '@/lib/sessions';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -79,6 +80,7 @@ export default function PhilosopherStart() {
   const { id, start } = useLocalSearchParams<{ id: string; start?: string }>();
   const p = byId(id);
   const profile = useProfile();
+  const plan = usePremium();
   const insets = useScreenInsets();
   const [past, setPast] = useState<{ count: number; last?: ChatMsg }>({ count: 0 });
   // Reload whenever this page comes back into view (the React Compiler memoizes this callback on `id`).
@@ -119,6 +121,8 @@ export default function PhilosopherStart() {
   const facts = FACTS.filter((f) => f.authorId === p.id);
   const pron = p.id === 'wollstonecraft' ? 'her' : 'him';
   const he = p.id === 'wollstonecraft' ? 'She' : 'He';
+  // Free plan: Premium philosophers show what Premium opens instead of the chat buttons.
+  const locked = isLocked(p.id, plan);
 
   const modes: { mode: Mode; title: string; sub: string }[] = [
     { mode: 'chat', title: 'Chat', sub: `Ask ${pron} anything, one-on-one` },
@@ -146,14 +150,46 @@ export default function PhilosopherStart() {
         <View style={{ alignItems: 'center', marginTop: 12 }}>
           <Portrait source={p.portrait} size={132} />
           <Text style={s.name}>{p.name}</Text>
-          <View style={s.private}>
-            <Svg width={9} height={10} viewBox="0 0 9 10"><Rect x={1} y={4.3} width={7} height={5} rx={1.2} fill="#E5E5E5" /><Path d="M2.6 4.3V3a1.9 1.9 0 013.8 0v1.3" stroke="#E5E5E5" strokeWidth={1} fill="none" /></Svg>
-            <Text style={s.privateText}>Private · only you</Text>
-          </View>
-          <Text style={s.lead}>Just you and {pron}. Nothing here is shared with the community.</Text>
+{locked ? (
+            <View style={s.premiumTag}>
+              <Svg width={9} height={10} viewBox="0 0 9 10"><Rect x={1} y={4.3} width={7} height={5} rx={1.2} fill="#1A1408" /><Path d="M2.6 4.3V3a1.9 1.9 0 013.8 0v1.3" stroke="#1A1408" strokeWidth={1} fill="none" /></Svg>
+              <Text style={s.premiumTagText}>Premium</Text>
+            </View>
+          ) : (
+                      <View style={s.private}>
+              <Svg width={9} height={10} viewBox="0 0 9 10"><Rect x={1} y={4.3} width={7} height={5} rx={1.2} fill="#E5E5E5" /><Path d="M2.6 4.3V3a1.9 1.9 0 013.8 0v1.3" stroke="#E5E5E5" strokeWidth={1} fill="none" /></Svg>
+              <Text style={s.privateText}>Private · only you</Text>
+            </View>
+          )}
+          <Text style={s.lead}>{locked ? `${p.dates} · ${p.tagline}.` : `Just you and ${pron}. Nothing here is shared with the community.`}</Text>
         </View>
 
-        <View style={{ gap: 10, marginTop: 28 }}>
+        {locked && (
+          <View style={{ marginTop: 26 }}>
+            <View style={s.withPremium}>
+              <Text style={s.withEyebrow}>WITH PREMIUM</Text>
+              {[`Chat with ${p.short}, with sources from ${pron === 'her' ? 'her' : 'his'} works`, `Mentor sessions and debates with ${pron}`, 'Every philosopher, with no daily limits'].map((t) => (
+                <View key={t} style={s.withRow}>
+                  <Text style={s.withCheck}>✓</Text>
+                  <Text style={s.withText}>{t}</Text>
+                </View>
+              ))}
+            </View>
+            {books.length > 0 && (
+              <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/book/[id]', params: { id: books[0].id } })} style={s.freeNow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={s.freeNowTitle}>Free for you now</Text>
+                  <Text style={s.freeNowSub} numberOfLines={1}>Read {books[0].title} in the Library.</Text>
+                </View>
+                <Text style={s.freeNowOpen}>Open ›</Text>
+              </Pressable>
+            )}
+            <GradientButton label={`Try Premium free for ${TRIAL_DAYS} days`} onPress={() => router.push('/premium' as never)} style={{ marginTop: 22 }} />
+            <Text style={s.fine}>Then {PLANS.yearly.price}/year or {PLANS.monthly.price}/month. Cancel anytime.</Text>
+          </View>
+        )}
+
+        <View style={{ gap: 10, marginTop: 28, display: locked ? 'none' : 'flex' }}>
           {modes.map((m, i) => {
             const primary = i === 0;
             return (
@@ -382,4 +418,16 @@ const s = StyleSheet.create({
   newChatBtn: { height: 52, borderRadius: 26, borderWidth: 1, borderColor: '#3C3C3C', backgroundColor: '#131313', alignItems: 'center', justifyContent: 'center', marginTop: 12 },
   newChatText: { fontFamily: fonts.semibold, fontSize: 15, color: '#E5E5E5' },
   note: { fontFamily: fonts.regular, fontSize: 12, color: '#8A8A8A', marginTop: 12 },
+  premiumTag: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.gold, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, marginTop: 10 },
+  premiumTagText: { fontFamily: fonts.medium, fontSize: 11, color: '#1A1408' },
+  withPremium: { backgroundColor: '#1A1A1A', borderRadius: 14, padding: 14, gap: 10 },
+  withEyebrow: { fontFamily: fonts.medium, fontSize: 10, letterSpacing: 1.4, color: colors.textMuted },
+  withRow: { flexDirection: 'row', gap: 10 },
+  withCheck: { fontFamily: fonts.medium, fontSize: 12, color: colors.gold },
+  withText: { flex: 1, fontFamily: fonts.regular, fontSize: 13, lineHeight: 19, color: '#E5E5E5' },
+  freeNow: { flexDirection: 'row', alignItems: 'center', marginTop: 10, borderWidth: 1, borderColor: '#2A2A2A', borderRadius: 14, padding: 14 },
+  freeNowTitle: { fontFamily: fonts.medium, fontSize: 13.5, color: '#fff' },
+  freeNowSub: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  freeNowOpen: { fontFamily: fonts.medium, fontSize: 12.5, color: '#fff' },
+  fine: { fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted, textAlign: 'center', marginTop: 10 },
 });

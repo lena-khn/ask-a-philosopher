@@ -29,6 +29,7 @@ import {
   type Source,
 } from '@/lib/chat';
 
+import { LimitCard } from '@/components/limit-card';
 import { useScreenInsets } from '@/lib/layout';
 import { archiveChat, saveToNotebook } from '@/lib/notebook';
 import { colors, fonts } from '@/theme/tokens';
@@ -122,6 +123,8 @@ export default function Chat() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // Free plan: today's messages are used up, or this philosopher is part of Premium.
+  const [limit, setLimit] = useState<'limit' | 'premium' | null>(null);
   // This screen is the open chat; Mentor and Debate have screens of their own.
   const mode: ChatMode = 'chat';
   const [showAbout, setShowAbout] = useState(true);
@@ -160,6 +163,7 @@ export default function Chat() {
     if (busy || !p) return;
     setFailed(false);
     setNotice(null);
+    setLimit(null);
     setBusy(true);
     try {
       const r = await askPhilosopher({ philosopherId: p.id, mode, history: messages, about });
@@ -167,7 +171,7 @@ export default function Chat() {
       setMessages(all);
       saveConversation(thread, all);
     } catch (e) {
-      if (e instanceof LimitReachedError) setNotice(`That’s today’s messages. ${p.short} will be here again tomorrow.`);
+      if (e instanceof LimitReachedError) setLimit(e.message === 'premium' ? 'premium' : 'limit');
       else setFailed(true);
     } finally {
       setBusy(false);
@@ -179,6 +183,7 @@ export default function Chat() {
     if (!q || busy || !p) return;
     setText('');
     setNotice(null);
+    setLimit(null);
     setFailed(false);
     setShowAbout(false);
     const turn = convo.current;
@@ -197,7 +202,7 @@ export default function Chat() {
       setMessages(all);
       saveConversation(thread, all);
     } catch (e) {
-      if (e instanceof LimitReachedError) setNotice(`That’s today’s messages. Your conversation is saved — ${p.short} will be here again tomorrow.`);
+      if (e instanceof LimitReachedError) setLimit(e.message === 'premium' ? 'premium' : 'limit');
       else setFailed(true);
     } finally {
       setBusy(false);
@@ -224,7 +229,7 @@ export default function Chat() {
     } catch (e) {
       // Keep the answer they had rather than losing it.
       setMessages(before);
-      if (e instanceof LimitReachedError) setNotice(`That’s today’s messages. ${p.short} will be here again tomorrow.`);
+      if (e instanceof LimitReachedError) setLimit(e.message === 'premium' ? 'premium' : 'limit');
       else flash('No new answer came back, so your old one is kept.');
     } finally {
       setBusy(false);
@@ -239,6 +244,7 @@ export default function Chat() {
     setMessages([]);
     setFailed(false);
     setNotice(null);
+    setLimit(null);
     setEditing(null);
     setSheet(null);
     flash('New chat started — the old one is in your Notebook');
@@ -400,6 +406,7 @@ export default function Chat() {
             <Text style={s.noticeText}>{notice}</Text>
           </View>
         )}
+        {limit && <LimitCard portrait={p.portrait} name={p.short} kind={limit} />}
       </ScrollView>
 
       {/* Mode switch + disclaimer + composer */}

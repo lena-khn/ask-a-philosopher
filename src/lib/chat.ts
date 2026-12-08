@@ -114,6 +114,7 @@ export async function askPhilosopher(opts: {
   if (error) {
     const status = (error as { context?: { status?: number } }).context?.status;
     if (status === 429) throw new LimitReachedError('limit');
+    if (status === 402) throw new LimitReachedError('premium');
     if (status === 503) throw new BusyError('busy');
     // Function not deployed yet, or no network.
     throw new NotConnectedError(error.message);

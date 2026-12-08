@@ -17,15 +17,16 @@ const bad = (msg: string): Result => ({ status: 400, body: { error: msg } });
 const SOURCE_ITEM = {
   type: 'object',
   additionalProperties: false,
-  required: ['label', 'kind', 'quote', 'passage_index'],
+  required: ['label', 'kind', 'quote', 'support', 'passage_index'],
   properties: {
     label: { type: 'string' },
     kind: { type: 'string', enum: ['quotation', 'teaching', 'interpretation', 'uncertain'] },
     quote: { type: 'string' },
+    support: { type: 'string' },
     passage_index: { type: 'integer' },
   },
 };
-const SOURCE_HELP = `"sources": 0-2 items {"label": "<book and section>", "kind": "quotation|teaching|interpretation|uncertain", "quote": "<exact words copied from a SOURCE PASSAGE when kind is quotation, else empty>", "passage_index": <number of the passage, or -1>}`;
+const SOURCE_HELP = `"sources": 0-2 items {"label": "<book and section>", "kind": "quotation|teaching|interpretation|uncertain", "quote": "<exact words copied from a SOURCE PASSAGE when kind is quotation, else empty>", "support": "<for teaching: the sentence of that passage it rests on, copied exactly; else empty>", "passage_index": <number of the passage, or -1>}`;
 
 const userTurns = (v: unknown, n = 12): ChatTurn[] =>
   (Array.isArray(v) ? v : []).slice(-n).map((m: { role?: string; content?: string }) => ({
@@ -61,9 +62,9 @@ async function mentorTurn(b: Body, c: Ctx): Promise<Result> {
   const asked = Number(b.asked ?? 0);
   const rules = `MENTOR SESSION. ${c.userName ? `You are examining ${c.userName}'s` : "You are examining the user's"} starting belief: "${belief}".
 You have asked ${asked} question(s) so far; aim for about 5 in total.
-Your job now: ask exactly ONE short, probing question (max 30 words) in your own voice that tests an assumption hidden in what they said — use their own words, a homely example or a thought experiment. Never lecture, never give your answer.
+Your job now: ${p.name === 'Socrates' ? 'ask exactly ONE short, probing question (max 30 words) that tests an assumption hidden in what they said — use their own words, a homely example or a thought experiment. Never lecture, never give your answer.' : 'mentor them the way YOU actually taught — not as an average person and not as a coach. In 2–4 sentences (at most about 80 words), in your own voice, give them one step of your philosophy that bears on what they just said: a distinction, a teaching, an example from your own life or times, the way you would put it to a pupil or a friend. Then end with ONE question that makes them apply that step to their own case. Lead them toward the answer; do not hand over the final conclusion.'}
 Also return:
-- "hints": two one-sentence hints that help them think without giving the answer (the second a little more direct).
+- "hints": two one-sentence hints in your own voice and philosophy that help them think it through (the second a little more direct).
 - "assumptions": the 1-3 hidden assumptions found in their belief and answers so far, each 2-6 words, in plain words (e.g. "Success is a comparison").
 - "done": true only if they have clearly reached a revised view of their own, or ${asked >= 5 ? 'now (enough questions have been asked)' : 'never before question 4'}.
 Reply as ONE JSON object: {"question": "...", "hints": ["...", "..."], "assumptions": ["..."], "done": false}. No markdown.`;
@@ -164,7 +165,7 @@ Reply as ONE JSON object: {"reply": "...", "stance": "...", "hint": "...", ${SOU
   const o = await ask(turns, DEBATE_SCHEMA, 700);
   const reply = cleanSpeech(str(o.reply, 1500));
   if (!reply) throw new AllBusyError('empty reply');
-  return ok({ reply, stance: str(o.stance, 40), hint: str(o.hint, 240), sources: checkSources(o.sources, passages, p.name, 2) });
+  return ok({ reply, stance: str(o.stance, 40), hint: str(o.hint, 240), sources: checkSources(o.sources, passages, p.name, 2).filter((s) => !s.unsupported).map(({ unsupported: _u, ...s }) => s) });
 }
 
 // ───────────────────────────── The Symposium ─────────────────────────────
@@ -207,7 +208,7 @@ Reply as ONE JSON object: {"text": "...", ${SOURCE_HELP}}. No markdown.`;
   const o = await ask([{ role: 'system', content: personaBlock(p) }, { role: 'user', content: rules }], SPEECH_SCHEMA, 600);
   const text = cleanSpeech(str(o.text, 1400));
   if (!text) throw new AllBusyError('empty speech');
-  return ok({ text, sources: checkSources(o.sources, passages, p.name, 1) });
+  return ok({ text, sources: checkSources(o.sources, passages, p.name, 1).filter((s) => !s.unsupported).map(({ unsupported: _u, ...s }) => s) });
 }
 
 // ───────────────────────────── Neutral summary (Symposium + Debate me) ─────────────────────────────

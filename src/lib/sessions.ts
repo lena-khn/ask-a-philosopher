@@ -175,6 +175,7 @@ async function task<T>(name: string, body: Record<string, unknown>): Promise<T> 
     if (!error) return data as T;
     const status = (error as { context?: { status?: number } }).context?.status;
     if (status === 429) throw new LimitReachedError('limit');
+    if (status === 402) throw new LimitReachedError('premium');
     if (status !== 503) throw new NotConnectedError(error.message);
     // The free AI is busy for some seconds: wait and try again before telling anyone.
     if (attempt === 2) throw new BusyError('busy');
@@ -183,7 +184,10 @@ async function task<T>(name: string, body: Record<string, unknown>): Promise<T> 
 }
 
 export function errorText(e: unknown, what = 'reply'): string {
-  if (e instanceof LimitReachedError) return 'That’s today’s session. Come back tomorrow.';
+  if (e instanceof LimitReachedError)
+    return e.message === 'premium'
+      ? 'This philosopher is part of Premium. Open Settings → Premium to try it free for 7 days.'
+      : 'That’s today’s free session. Come back tomorrow, or try Premium in Settings for unlimited sessions.';
   if (e instanceof BusyError) return `The philosophers are busy for a minute — your ${what} is saved. Try again shortly.`;
   if (e instanceof NotConnectedError) return `No ${what} came back — check your internet connection and try again.`;
   return 'Something went wrong. Please try again.';

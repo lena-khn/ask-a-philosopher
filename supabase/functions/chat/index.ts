@@ -1,3 +1,8 @@
+// Supabase Edge Function "chat" — live since 7 Dec 2026 with the 30 Nov 2026 persona prompts (the
+// owner's pick, rebuilt from the build-session log and tested as "chat-classic"). Changes on top of
+// 30 Nov: the owner's "never mention AI" rule, the five thinkers added on 3 Dec, meaning-based passage
+// search and source checks, clean source labels, and Mentor guiding in each thinker's own way.
+//
 // Supabase Edge Function: a philosopher's reply, grounded in their own texts.
 //
 // Flow: check the user's session → enforce the free daily limit → search the philosopher's
@@ -10,16 +15,18 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import { AllBusyError, cleanSpeech, complete, parseReply, type ChatTurn } from './llm.ts';
-import { checkSources, passageBlock, searchPassages } from './passages.ts';
+import { relevantSources } from './checks.ts';
+import { checkSources, ownVoice, passageBlock, searchPassages, sourceLabel } from './passages.ts';
 import { MODE_RULES, PERSONAS, personaBlock } from './personas.ts';
 import { runTask, taskUsage } from './tasks.ts';
+import { isPremium, needsPremium } from './premium.ts';
 
 // Free plan limits per person per day (developer-handoff.md §8). Premium raises these once billing exists.
 const LIMITS: Record<string, number> = { chat: 10, explain: 5, socratic: 1, debate: 1, group: 10, symposium: 1 };
 // Daily limits are OFF for now (owner's decision, 1 Dec 2026). Set the Supabase secret LIMITS_ON=true to turn them back on.
 // Usage is still counted, so the numbers are there when Premium arrives.
 const LIMITS_ON = Deno.env.get('LIMITS_ON') === 'true';
-const limitFor = (kind: string) => (LIMITS_ON ? LIMITS[kind] : 1_000_000);
+const limitFor = (kind: string, premium: boolean) => (LIMITS_ON && !premium ? LIMITS[kind] : 1_000_000);
 
 // Keep each request small: the free plans count tokens per minute and per day.
 const HISTORY = 10;
@@ -63,6 +70,23 @@ const FORMAT_RULES = `ANSWER FORMAT: reply with ONE JSON object and nothing else
  "followups": ["<short question the user might ask next>", "<another>"]}
 Use 0–3 sources. No markdown anywhere.`;
 
+/**
+ * Backup models sometimes stop mid-sentence or slip a stray character from another script into an
+ * English reply. Remove stray CJK characters from a mostly-Latin reply, and cut an unfinished last
+ * sentence back to the last complete one.
+ */
+function tidyEnding(t: string): string {
+  let s = t;
+  const letters = s.match(/\p{L}/gu) ?? [];
+  const latin = letters.filter((c) => /\p{Script=Latin}/u.test(c)).length;
+  if (letters.length && latin / letters.length > 0.9) s = s.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu, '').replace(/[ ,;:]+$/, '');
+  if (!/[.!?…"”’)]\s*$/.test(s)) {
+    const end = Math.max(s.lastIndexOf('. '), s.lastIndexOf('? '), s.lastIndexOf('! '), s.lastIndexOf('." '), s.lastIndexOf('.” '));
+    if (end > s.length * 0.5) s = s.slice(0, end + 1);
+  }
+  return s.trim();
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
@@ -76,6 +100,10 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
+    // Free plan: only the 10 free philosophers and the daily limits; Premium removes both (premium.ts).
+    const premium = await isPremium(admin, user.id);
+    if (await needsPremium(admin, premium, body)) return json({ error: 'premium' }, 402);
+
     // Only the first name is shared with the AI provider, never the email or account id.
     const { data: prof } = await admin.from('profiles').select('display_name').eq('id', user.id).maybeSingle();
     const userName = String(prof?.display_name ?? '').trim().split(/\s+/)[0].slice(0, 30);
@@ -85,7 +113,7 @@ Deno.serve(async (req) => {
       const usage = taskUsage(body.task, body);
       if (!usage) return json({ error: 'Unknown task.' }, 400);
       if (usage.counts) {
-        const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: usage.kind, p_limit: limitFor(usage.kind) });
+        const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: usage.kind, p_limit: limitFor(usage.kind, premium) });
         if (n === -1) return json({ error: 'limit' }, 429);
       }
       try {
@@ -111,12 +139,22 @@ Deno.serve(async (req) => {
     // Chat, explanations and group replies count per message; Socratic and debate count per session.
     const counts = kind === 'chat' || kind === 'explain' || kind === 'group' || userTurns === 1;
     if (counts) {
-      const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: kind, p_limit: limitFor(kind) });
+      const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: kind, p_limit: limitFor(kind, premium) });
       if (n === -1) return json({ error: 'limit' }, 429);
     }
 
     const last = String(messages[messages.length - 1].content ?? '').slice(0, 2000);
-    const passages = await searchPassages(admin, philosopherId, `${last} ${context?.text ? String(context.text).slice(0, 300) : ''}`);
+    // Reader: `context.text` is exactly what they selected; `context.around` (newer app versions) is the
+    // whole paragraph it comes from, so the selection can be read and explained in its context.
+    const selected = context?.text ? String(context.text).slice(0, 2500) : '';
+    const around = typeof context?.around === 'string' ? context.around.slice(0, 3000) : '';
+    const readerBlock = !selected
+      ? ''
+      : around && around.trim() !== selected.trim()
+        ? `THE TEXT THEY SELECTED:\n${selected}\n\nTHE PARAGRAPH IT COMES FROM:\n${around}`
+        : `THE PASSAGE THEY SELECTED:\n${selected}`;
+    // Explain works from the selection alone: no book search (faster, and no drift to other passages).
+    const passages = mode === 'explain' ? [] : await searchPassages(admin, philosopherId, `${last} ${selected.slice(0, 300)}`);
     const sourceBlock = passageBlock(passages);
 
     // Stable prefix first (persona: same bytes every time, so providers can cache it), then this request's details.
@@ -124,9 +162,10 @@ Deno.serve(async (req) => {
       userName ? `The person talking with you is called ${userName}.` : '',
       MODE_RULES[mode] ?? MODE_RULES.chat,
       group?.members ? `In this group: ${group.members.join(', ')}.${group.brief ? ' Keep it to 1-3 sentences.' : ''}` : '',
-      context?.text ? `PASSAGE THE USER IS READING:\n${String(context.text).slice(0, 2500)}` : '',
-      `SOURCE PASSAGES:\n${sourceBlock}`,
+      readerBlock,
+      mode === 'explain' ? '' : `SOURCE PASSAGES (other parts of your works; use them only if they help):\n${sourceBlock}`,
       FORMAT_RULES,
+      mode === 'ask' ? 'First say plainly what the passage they selected says and means; then answer their question from it.' : '',
       `Stay ${persona.name} — your own voice, temperament and beliefs, never a generic assistant.`,
     ]
       .filter(Boolean)
@@ -154,10 +193,26 @@ Deno.serve(async (req) => {
     const parsed = parseReply(raw.text);
 
     // Rule 4: a quotation must match the passage word for word, or it is downgraded.
-    const sources = checkSources(parsed.sources, passages, persona.name);
+    // Sources: keep a cited passage only if it matches what the reply says; if none was cited but a
+    // found passage clearly backs the reply, show it (chat-next fixes, 7 Dec 2026).
+    let { kept: sources } = await relevantSources(admin, cleanSpeech(parsed.reply), checkSources(parsed.sources, passages, persona.name));
+    if (!sources.length && passages.length && mode !== 'explain') {
+      const candidates = passages.filter((p) => ownVoice(p.book_id)).map((p) => ({ label: sourceLabel(p), kind: 'teaching', bookId: p.book_id, paragraph: p.paragraph, unsupported: true }));
+      const fb = await relevantSources(admin, cleanSpeech(parsed.reply), candidates);
+      const best = fb.kept.map((c) => ({ c, s: fb.scores[candidates.indexOf(c)] })).sort((a, b) => b.s - a.s)[0];
+      if (best) sources = [best.c];
+    }
+    sources = sources.map(({ unsupported: _u, ...rest }) => rest);
+    // Asking about a passage: the passage itself is the first source, so the answer is tied to it.
+    if (mode === 'ask' && selected && typeof context?.bookId === 'string') {
+      const { data: book } = await admin.from('books').select('title').eq('id', context.bookId).maybeSingle();
+      const title = book?.title ? sourceLabel({ title: String(book.title), section: null }) : 'The passage you selected';
+      const quote = selected.length > 400 ? `${selected.slice(0, 397).replace(/\s+\S*$/, '')}…` : selected;
+      sources = [{ label: title, kind: 'quotation', text: quote, bookId: context.bookId, paragraph: Number(context.paragraph) }, ...sources.filter((x) => !(x.bookId === context.bookId && x.paragraph === Number(context.paragraph)))].slice(0, 3);
+    }
 
     const followups = (Array.isArray(parsed.followups) ? parsed.followups : []).map((f) => String(f).slice(0, 120)).filter(Boolean).slice(0, 2);
-    const reply = mode === 'explain' ? parsed.reply.trim() : cleanSpeech(parsed.reply);
+    const reply = tidyEnding(mode === 'explain' ? parsed.reply.trim() : cleanSpeech(parsed.reply));
     if (!reply) return json({ error: 'busy' }, 503);
 
     return json({ reply, sources, followups, engine: raw.model });
