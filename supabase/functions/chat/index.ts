@@ -1,25 +1,27 @@
-// Supabase Edge Function "chat" — live since 7 Dec 2026 with the 30 Nov 2026 persona prompts (the
-// owner's pick, rebuilt from the build-session log and tested as "chat-classic"). Changes on top of
-// 30 Nov: the owner's "never mention AI" rule, the five thinkers added on 3 Dec, meaning-based passage
-// search and source checks, clean source labels, and Mentor guiding in each thinker's own way.
-//
 // Supabase Edge Function: a philosopher's reply, grounded in their own texts.
+// Live engine since 8 Dec 2026: the former test function chat-next (owner's pick), plus the Premium check.
+// The 30 Nov "classic" engine is in git history (commit b416598).
 //
-// Flow: check the user's session → enforce the free daily limit → search the philosopher's
-// passages (Postgres full-text search) → ask a free open model (Groq, then OpenRouter) with the
-// persona + passages → verify every "quotation" word for word against the passages (rule 4)
-// → return reply + labelled sources.
+// Flow: check the user's session → enforce the free daily limit → search the philosopher's passages
+// (by meaning, then keyword) → ONE call to a free open model (Groq, Cloudflare, then OpenRouter) with
+// persona + doctrine + passages (8 Dec: no private "analysis" object any more; it leaked and was slow)
+// → quick code checks (reuse, third person,
+// coaching ending), rewrite once only if one fails → verify quotations word for word and keep only
+// passages that match what was said (rule 4).
+// (7 Dec: a separate ledger call and a grader call per reply were tried and dropped — too slow.
+// The grader still exists for the stress test: judge.ts, tools/reasoning-stress-test.mjs.)
 //
 // Secrets (set in Supabase, never in the app): GROQ_API_KEY and/or OPENROUTER_API_KEY.
 // Provided automatically by Supabase: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { AllBusyError, cleanSpeech, complete, parseReply, type ChatTurn } from './llm.ts';
-import { relevantSources } from './checks.ts';
+import { evaluate, relevantSources, type Verdict } from './checks.ts';
+import { judge } from './judge.ts';
+import { AllBusyError, cleanSpeech, complete, looksBroken, parseReply, type ChatTurn } from './llm.ts';
 import { checkSources, ownVoice, passageBlock, searchPassages, sourceLabel } from './passages.ts';
 import { MODE_RULES, PERSONAS, personaBlock } from './personas.ts';
-import { runTask, taskUsage } from './tasks.ts';
 import { isPremium, needsPremium } from './premium.ts';
+import { runTask, taskUsage } from './tasks.ts';
 
 // Free plan limits per person per day (developer-handoff.md §8). Premium raises these once billing exists.
 const LIMITS: Record<string, number> = { chat: 10, explain: 5, socratic: 1, debate: 1, group: 10, symposium: 1 };
@@ -28,8 +30,9 @@ const LIMITS: Record<string, number> = { chat: 10, explain: 5, socratic: 1, deba
 const LIMITS_ON = Deno.env.get('LIMITS_ON') === 'true';
 const limitFor = (kind: string, premium: boolean) => (LIMITS_ON && !premium ? LIMITS[kind] : 1_000_000);
 
-// Keep each request small: the free plans count tokens per minute and per day.
-const HISTORY = 10;
+// Keep each request small: the free plans count tokens per minute and per day. 16 turns (8 exchanges)
+// keeps an argument's thread: what was claimed, what was challenged, what is still open.
+const HISTORY = 24;
 const TURN_CHARS = 1200;
 
 const cors = {
@@ -42,6 +45,8 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 const SCHEMA = {
   type: 'object',
   additionalProperties: false,
+  // 8 Dec 2026: the private "analysis" object was removed. Free backup models sometimes leaked it into
+  // the message, and it made every reply slower. The model's own built-in reasoning does that work.
   required: ['reply', 'sources', 'followups'],
   properties: {
     reply: { type: 'string' },
@@ -50,11 +55,12 @@ const SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['label', 'kind', 'quote', 'passage_index'],
+        required: ['label', 'kind', 'quote', 'support', 'passage_index'],
         properties: {
           label: { type: 'string' },
           kind: { type: 'string', enum: ['quotation', 'teaching', 'interpretation', 'uncertain'] },
           quote: { type: 'string' },
+          support: { type: 'string' },
           passage_index: { type: 'integer' },
         },
       },
@@ -64,16 +70,16 @@ const SCHEMA = {
 };
 
 // Spelled out in the prompt too, because not every free model can be forced to follow a schema.
-const FORMAT_RULES = `ANSWER FORMAT: reply with ONE JSON object and nothing else:
-{"reply": "<what you say, in character, plain spoken prose>",
- "sources": [{"label": "<book and section, e.g. Meditations IV.17>", "kind": "quotation|teaching|interpretation|uncertain", "quote": "<exact words copied from a SOURCE PASSAGE when kind is quotation, else empty>", "passage_index": <number of the SOURCE PASSAGE used, or -1>}],
+const FORMAT_RULES = `ANSWER FORMAT: reply with ONE JSON object and nothing else — no notes, no thinking, no text before or after it.
+{"reply": "<what you say, in character, plain spoken prose. Answer from your own mind and outlook even when you never addressed the question: no disclaimers ("I never wrote on this", "I left no doctrine"); the app labels interpretation itself. Just never claim you wrote or said something you did not, and never invent events. Never restate the claim they are challenging as if repeating it answered them.>",
+ "sources": [{"label": "<book and section, e.g. Meditations IV.17>", "kind": "quotation|teaching|interpretation|uncertain", "quote": "<exact words copied from a SOURCE PASSAGE when kind is quotation, else empty>", "support": "<for teaching: the sentence of that passage it rests on, copied exactly; else empty>", "passage_index": <number of the SOURCE PASSAGE used, or -1>}],
  "followups": ["<short question the user might ask next>", "<another>"]}
-Use 0–3 sources. No markdown anywhere.`;
+Use 0–3 sources, only ones that really bear on what you said. No markdown anywhere.`;
 
 /**
  * Backup models sometimes stop mid-sentence or slip a stray character from another script into an
- * English reply. Remove stray CJK characters from a mostly-Latin reply, and cut an unfinished last
- * sentence back to the last complete one.
+ * English reply (qwen, 7 Dec 2026: "…activity of the soul,习"). Remove stray CJK characters from a
+ * mostly-Latin reply, and cut an unfinished last sentence back to the last complete one.
  */
 function tidyEnding(t: string): string {
   let s = t;
@@ -128,7 +134,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    const { philosopherId, mode = 'chat', messages = [], context, group } = body;
+    const { philosopherId, mode = 'chat', messages = [], context, group, about } = body;
     const persona = PERSONAS[philosopherId];
     if (!persona) return json({ error: 'This philosopher isn’t available yet.' }, 400);
     if (!Array.isArray(messages) || messages.length === 0) return json({ error: 'No message.' }, 400);
@@ -144,17 +150,18 @@ Deno.serve(async (req) => {
     }
 
     const last = String(messages[messages.length - 1].content ?? '').slice(0, 2000);
-    // Reader: `context.text` is exactly what they selected; `context.around` (newer app versions) is the
-    // whole paragraph it comes from, so the selection can be read and explained in its context.
-    const selected = context?.text ? String(context.text).slice(0, 2500) : '';
-    const around = typeof context?.around === 'string' ? context.around.slice(0, 3000) : '';
-    const readerBlock = !selected
-      ? ''
-      : around && around.trim() !== selected.trim()
-        ? `THE TEXT THEY SELECTED:\n${selected}\n\nTHE PARAGRAPH IT COMES FROM:\n${around}`
-        : `THE PASSAGE THEY SELECTED:\n${selected}`;
-    // Explain works from the selection alone: no book search (faster, and no drift to other passages).
-    const passages = mode === 'explain' ? [] : await searchPassages(admin, philosopherId, `${last} ${selected.slice(0, 300)}`);
+    const history = messages.slice(-HISTORY).map((m: { role: string; content: string }) => ({
+      role: (m.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant',
+      content: String(m.content ?? ''),
+    }));
+    const earlierReplies = history.filter((m) => m.role === 'assistant').map((m) => m.content);
+
+    // Search by what the conversation is about, not only the latest line: a short reply or a challenge
+    // ("but that contradicts what you said") carries little meaning on its own.
+    const userLines = history.filter((m) => m.role === 'user').map((m) => m.content);
+    const earlier = userLines.length > 1 && (last.match(/\S+/g) ?? []).length < 14 ? userLines[userLines.length - 2].slice(0, 400) : '';
+    const query = [earlier, last, context?.text ? String(context.text).slice(0, 300) : ''].filter(Boolean).join(' ');
+    const passages = await searchPassages(admin, philosopherId, query);
     const sourceBlock = passageBlock(passages);
 
     // Stable prefix first (persona: same bytes every time, so providers can cache it), then this request's details.
@@ -162,11 +169,15 @@ Deno.serve(async (req) => {
       userName ? `The person talking with you is called ${userName}.` : '',
       MODE_RULES[mode] ?? MODE_RULES.chat,
       group?.members ? `In this group: ${group.members.join(', ')}.${group.brief ? ' Keep it to 1-3 sentences.' : ''}` : '',
-      readerBlock,
-      mode === 'explain' ? '' : `SOURCE PASSAGES (other parts of your works; use them only if they help):\n${sourceBlock}`,
+      typeof about === 'string' && about.trim() ? `They opened this conversation from your book "${about.trim().slice(0, 120)}".` : '',
+      context?.text ? `PASSAGE THE USER IS READING:\n${String(context.text).slice(0, 2500)}` : '',
+      userTurns > 1
+        ? 'This conversation is under way: remember everything said above, as a person would. Build on it instead of starting over. When it helps, refer back naturally to what they told you earlier or to what you said before ("You said earlier that…", "As I told you a moment ago…"), and connect it to what they say now. If they challenge something you said, answer that challenge itself with a new reason, a distinction, a concession, or an honest "I have not settled this" — never by repeating your earlier words or images.'
+        : '',
+      `SOURCE PASSAGES:\n${sourceBlock}`,
       FORMAT_RULES,
-      mode === 'ask' ? 'First say plainly what the passage they selected says and means; then answer their question from it.' : '',
-      `Stay ${persona.name} — your own voice, temperament and beliefs, never a generic assistant.`,
+      // Last in the prompt on purpose: open models follow what they read last most closely.
+      `Now answer as ${persona.name}: reach YOUR conclusion from YOUR doctrine, even if another thinker — or today's common sense — would conclude the opposite; reject their premise if you would. In your own voice. Not "my friend" unless that is your habit; no image or phrase you already used earlier in this conversation; no catchphrases; no motivational ending, no "So…" or "Thus…" summary; end when the thought ends.`,
     ]
       .filter(Boolean)
       .join('\n\n');
@@ -174,15 +185,51 @@ Deno.serve(async (req) => {
     const turns: ChatTurn[] = [
       { role: 'system', content: personaBlock(persona) },
       { role: 'system', content: situation },
-      ...messages.slice(-HISTORY).map((m: { role: string; content: string }) => ({
-        role: (m.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant',
-        content: String(m.content).slice(0, TURN_CHARS),
-      })),
+      ...history.map((m) => ({ ...m, content: m.content.slice(0, TURN_CHARS) })),
     ];
 
-    let raw: { text: string; model: string };
+    // A reply that comes back unreadable (leaked notes, raw JSON) is never shown: the next engine is asked.
+    const write = async (t: ChatTurn[]) => {
+      const skip: string[] = [];
+      for (let i = 0; ; i++) {
+        const raw = await complete(t, SCHEMA, mode === 'group' ? 450 : 750, { skip });
+        const parsed = parseReply(raw.text);
+        const reply = tidyEnding(mode === 'explain' ? parsed.reply.trim() : cleanSpeech(parsed.reply));
+        if (!looksBroken(reply) || i === 2) return { raw, parsed, reply: looksBroken(reply) ? '' : reply };
+        console.warn('unreadable reply from', raw.model);
+        skip.push(raw.model);
+      }
+    };
+
+    let out: Awaited<ReturnType<typeof write>>;
+    let verdict: Verdict | null = null;
+    let firstAttempt: { reply: string; verdict: Verdict } | null = null;
     try {
-      raw = await complete(turns, SCHEMA, mode === 'group' ? 500 : 900);
+      out = await write(turns);
+      // Quick code checks (no model call); one rewrite only if one fails.
+      if (mode === 'chat' || mode === 'debate' || mode === 'ask') {
+        verdict = evaluate({ reply: out.reply, philosopherId, name: persona.name, mode, earlierReplies });
+        if (!verdict.ok) {
+          firstAttempt = { reply: out.reply, verdict };
+          const retry = [
+            ...turns,
+            { role: 'assistant' as const, content: out.raw.text },
+            {
+              role: 'user' as const,
+              content: `[Not from the user — an examiner's note before your reply is shown.] Rewrite your reply. Problems: ${verdict.problems.join(' ')} Do not defend the challenged premise by repeating it. Choose honestly: give a reason your doctrine has NOT yet offered, draw a distinction that limits your claim, concede what they got right, or say the question is unresolved in your thought. Mark legends and disputed stories as such. You are still ${persona.name} speaking: first person, your own voice — never "${persona.name} holds…" or "he". Answer in the same JSON format.`,
+            },
+          ];
+          try {
+            const second = await write(retry);
+            if (second.reply) {
+              out = second;
+              verdict = evaluate({ reply: out.reply, philosopherId, name: persona.name, mode, earlierReplies });
+            }
+          } catch (e) {
+            if (!(e instanceof AllBusyError)) throw e; // busy on the rewrite: send the first reply
+          }
+        }
+      }
     } catch (e) {
       if (e instanceof AllBusyError) {
         console.warn('all engines busy:', e.message);
@@ -190,32 +237,40 @@ Deno.serve(async (req) => {
       }
       throw e;
     }
-    const parsed = parseReply(raw.text);
-
-    // Rule 4: a quotation must match the passage word for word, or it is downgraded.
-    // Sources: keep a cited passage only if it matches what the reply says; if none was cited but a
-    // found passage clearly backs the reply, show it (chat-next fixes, 7 Dec 2026).
-    let { kept: sources } = await relevantSources(admin, cleanSpeech(parsed.reply), checkSources(parsed.sources, passages, persona.name));
-    if (!sources.length && passages.length && mode !== 'explain') {
-      const candidates = passages.filter((p) => ownVoice(p.book_id)).map((p) => ({ label: sourceLabel(p), kind: 'teaching', bookId: p.book_id, paragraph: p.paragraph, unsupported: true }));
-      const fb = await relevantSources(admin, cleanSpeech(parsed.reply), candidates);
-      const best = fb.kept.map((c) => ({ c, s: fb.scores[candidates.indexOf(c)] })).sort((a, b) => b.s - a.s)[0];
-      if (best) sources = [best.c];
-    }
-    sources = sources.map(({ unsupported: _u, ...rest }) => rest);
-    // Asking about a passage: the passage itself is the first source, so the answer is tied to it.
-    if (mode === 'ask' && selected && typeof context?.bookId === 'string') {
-      const { data: book } = await admin.from('books').select('title').eq('id', context.bookId).maybeSingle();
-      const title = book?.title ? sourceLabel({ title: String(book.title), section: null }) : 'The passage you selected';
-      const quote = selected.length > 400 ? `${selected.slice(0, 397).replace(/\s+\S*$/, '')}…` : selected;
-      sources = [{ label: title, kind: 'quotation', text: quote, bookId: context.bookId, paragraph: Number(context.paragraph) }, ...sources.filter((x) => !(x.bookId === context.bookId && x.paragraph === Number(context.paragraph)))].slice(0, 3);
-    }
-
-    const followups = (Array.isArray(parsed.followups) ? parsed.followups : []).map((f) => String(f).slice(0, 120)).filter(Boolean).slice(0, 2);
-    const reply = tidyEnding(mode === 'explain' ? parsed.reply.trim() : cleanSpeech(parsed.reply));
+    const { raw, parsed, reply } = out;
     if (!reply) return json({ error: 'busy' }, 503);
 
-    return json({ reply, sources, followups, engine: raw.model });
+    // Rule 4: a quotation must match the passage word for word, or it is downgraded; and a cited
+    // passage must be close to what the reply actually says, not merely to the topic.
+    const checked = checkSources(parsed.sources, passages, persona.name);
+    let { kept: sources, scores: sourceScores } = await relevantSources(admin, reply, checked);
+    // The model cited nothing usable, but a passage we found clearly backs what was said: show it, as
+    // documented teaching (the owner wants every real answer backed by the texts where possible).
+    if (!sources.length && passages.length && mode !== 'explain' && userTurns > 0) {
+      const candidates = passages.filter((p) => ownVoice(p.book_id)).map((p) => ({ label: sourceLabel(p), kind: 'teaching', bookId: p.book_id, paragraph: p.paragraph, unsupported: true }));
+      const fallback = await relevantSources(admin, reply, candidates);
+      const best = fallback.kept.map((c) => ({ c, s: fallback.scores[candidates.indexOf(c)] })).sort((a, b) => b.s - a.s)[0];
+      if (best) {
+        sources = [best.c];
+        sourceScores = [best.s];
+      }
+    }
+    // The app does not need the internal flag.
+    sources = sources.map(({ unsupported: _u, ...rest }) => rest);
+
+    const followups = (Array.isArray(parsed.followups) ? parsed.followups : []).map((f) => String(f).slice(0, 120)).filter(Boolean).slice(0, 2);
+
+    // Test copy only: `debug: true` also returns the checks and the passages.
+    const debug = body.debug
+      ? {
+          passages: passages.map((p) => `${p.title}${p.section ? `, ${p.section}` : ''}`),
+          verdict,
+          rewritten: firstAttempt,
+          sourceScores,
+        }
+      : undefined;
+    const judged = body.debug && body.judge ? await judge({ name: persona.name, history, reply }) : undefined;
+    return json({ reply, sources, followups, engine: raw.model, debug, judged });
   } catch (e) {
     console.error(e);
     return json({ error: 'Something went wrong.' }, 500);

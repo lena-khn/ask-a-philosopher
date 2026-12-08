@@ -94,6 +94,8 @@ export type CompleteOptions = {
   small?: boolean;
   /** Lower for extraction and grading, where consistency matters more than voice. */
   temperature?: number;
+  /** Engines to pass over (one just sent back something unreadable). */
+  skip?: string[];
 };
 
 export async function complete(messages: ChatTurn[], schema: Record<string, unknown>, maxTokens = 900, opts: CompleteOptions = {}): Promise<{ text: string; model: string }> {
@@ -104,15 +106,15 @@ export async function complete(messages: ChatTurn[], schema: Record<string, unkn
 
   for (const e of all) {
     const id = `${e.provider}:${e.model}`;
-    if ((coolingUntil.get(id) ?? 0) > Date.now()) continue;
+    if ((coolingUntil.get(id) ?? 0) > Date.now() || opts.skip?.includes(id)) continue;
 
     // Reasoning models think before they write; that thinking counts against max_tokens, so give it room.
-    const body: Record<string, unknown> = { model: e.model, messages, max_tokens: maxTokens + (e.reasoning ? 800 : 0), temperature: opts.temperature ?? 0.8 };
+    const body: Record<string, unknown> = { model: e.model, messages, max_tokens: maxTokens + (e.reasoning ? 500 : 0), temperature: opts.temperature ?? 0.8 };
     if (e.format === 'schema') body.response_format = { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema } };
     if (e.format === 'json') body.response_format = { type: 'json_object' };
-    // 'medium', not 'low': the model needs a moment to work out how THIS thinker would reason before it
-    // writes, or it answers generically and only borrows the thinker's vocabulary. Costs ~300–600 tokens.
-    if (e.reasoning) body.reasoning_effort = 'low'; // as on 30 Nov: faster, and the owner liked those replies
+    // 'low' (8 Dec 2026, owner: "too slow"): the persona's doctrine and lens now carry the thinker's way of
+    // reasoning, so the model needs less private thinking time before it writes.
+    if (e.reasoning) body.reasoning_effort = 'low';
 
     const url = ENDPOINT[e.provider]();
     const headers: Record<string, string> = {
@@ -158,8 +160,25 @@ export async function complete(messages: ChatTurn[], schema: Record<string, unkn
   throw new AllBusyError(lastError);
 }
 
-/** Read the model's JSON even if it wrapped it in prose or ```fences```; fall back to plain text. */
+/** Model-internal markers that must never reach a person: <|channel|>, <|message|>, <think>…</think>. */
+const stripInternals = (t: string) =>
+  t
+    .replace(/<think>[\s\S]*?<\/think>/g, '')
+    .replace(/<\|[a-z_]+\|>(?:analysis|commentary|final)?/gi, ' ')
+    .trim();
+
+/** A reply that is plainly not speech: leaked analysis fields or raw JSON. Never shown; another engine is tried. */
+export function looksBroken(reply: string): boolean {
+  return !reply.trim() || /"(?:user_argument|my_previous_claim|objection|verdict|already_used|analysis)"\s*:/.test(reply) || /^\s*[{[]/.test(reply) || /<\|/.test(reply);
+}
+
+/**
+ * Read the model's JSON even if it wrapped it in prose, ```fences``` or reasoning markers. If no
+ * "reply" can be found, return an empty reply (the caller then tries another engine) — never the raw text,
+ * which could be the model's private notes.
+ */
 export function parseReply(text: string): { reply: string; sources: unknown[]; followups: unknown[] } {
+  text = stripInternals(text);
   const tryParse = (t: string) => {
     try {
       const o = JSON.parse(t);
@@ -177,7 +196,20 @@ export function parseReply(text: string): { reply: string; sources: unknown[]; f
     const inner = tryParse(text.slice(start, end + 1));
     if (inner) return inner;
   }
-  return { reply: text, sources: [], followups: [] };
+  if (start >= 0) {
+    // A cut-off or malformed object: take the "reply" string itself if it is there.
+    const m = text.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    if (m) {
+      try {
+        return { reply: JSON.parse(`"${m[1]}"`), sources: [], followups: [] };
+      } catch {
+        /* fall through */
+      }
+    }
+    return { reply: '', sources: [], followups: [] };
+  }
+  // Plain prose with no JSON at all (a model that ignored the format): usable, unless it is not speech.
+  return { reply: looksBroken(text) ? '' : text, sources: [], followups: [] };
 }
 
 /** Open models drift into chatbot formatting; philosophers speak in plain prose. */

@@ -60,20 +60,23 @@ async function mentorTurn(b: Body, c: Ctx): Promise<Result> {
   const belief = str(b.belief, 300);
   if (!p || !belief) return bad('Missing philosopher or starting belief.');
   const asked = Number(b.asked ?? 0);
+  // Owner, 8 Dec 2026: a session must end with an answer, not only questions. The last step draws the conclusion.
+  const closing = asked >= 4;
   const rules = `MENTOR SESSION. ${c.userName ? `You are examining ${c.userName}'s` : "You are examining the user's"} starting belief: "${belief}".
-You have asked ${asked} question(s) so far; aim for about 5 in total.
-Your job now: ${p.name === 'Socrates' ? 'ask exactly ONE short, probing question (max 30 words) that tests an assumption hidden in what they said — use their own words, a homely example or a thought experiment. Never lecture, never give your answer.' : 'mentor them the way YOU actually taught — not as an average person and not as a coach. In 2–4 sentences (at most about 80 words), in your own voice, give them one step of your philosophy that bears on what they just said: a distinction, a teaching, an example from your own life or times, the way you would put it to a pupil or a friend. Then end with ONE question that makes them apply that step to their own case. Lead them toward the answer; do not hand over the final conclusion.'}
+You have asked ${asked} question(s) so far; the session has 4 questions and then a closing step.
+Every step must move forward from their LAST answer: never ask the same question again in other words, and if they raised a worry or objection ("but won't they keep doing it?"), answer it with your teaching before you ask the next thing.
+${closing ? `THIS IS THE CLOSING STEP — ask no new question. In 3-5 plain sentences, gather what they said into the conclusion their own answers have led to: say it clearly, using their words where you can, so they leave with an answer and not only questions. Then say in one or two sentences how YOU see it and why, from your philosophy. End with one short check such as "Is that where you have arrived?". Put all of this in "question" and set "done": true.` : `Your job now: ${p.name === 'Socrates' ? 'ask exactly ONE short, probing question (max 30 words) that tests an assumption hidden in what they said — use their own words, a homely example or a thought experiment. Never lecture, never give your answer.' : 'mentor them the way YOU actually taught — not as an average person and not as a coach. In 2–4 sentences (at most about 80 words), in your own voice, give them one step of your philosophy that bears on what they just said: a distinction, a teaching, an example from your own life or times, the way you would put it to a pupil or a friend. Then end with ONE question that makes them apply that step to their own case. Lead them toward the answer; do not hand over the final conclusion.'}`}
 Also return:
 - "hints": two one-sentence hints in your own voice and philosophy that help them think it through (the second a little more direct).
 - "assumptions": the 1-3 hidden assumptions found in their belief and answers so far, each 2-6 words, in plain words (e.g. "Success is a comparison").
-- "done": true only if they have clearly reached a revised view of their own, or ${asked >= 5 ? 'now (enough questions have been asked)' : 'never before question 4'}.
+- "done": ${closing ? 'true (this is the closing step)' : 'false'}.
 Reply as ONE JSON object: {"question": "...", "hints": ["...", "..."], "assumptions": ["..."], "done": false}. No markdown.`;
   const turns: ChatTurn[] = [{ role: 'system', content: personaBlock(p) }, { role: 'system', content: rules }, ...userTurns(b.messages)];
   if (turns.length === 2) turns.push({ role: 'user', content: belief });
-  const o = await ask(turns, MENTOR_SCHEMA, 500);
-  const question = cleanSpeech(str(o.question, 400));
+  const o = await ask(turns, MENTOR_SCHEMA, closing ? 800 : 500);
+  const question = cleanSpeech(str(o.question, closing ? 1200 : 500));
   if (!question) throw new AllBusyError('empty question');
-  return ok({ question, hints: strList(o.hints, 2, 240), assumptions: strList(o.assumptions, 3, 60), done: o.done === true || asked >= 6 });
+  return ok({ question, hints: strList(o.hints, 2, 240), assumptions: strList(o.assumptions, 3, 60), done: closing });
 }
 
 const REFLECTION_SCHEMA = {
@@ -156,7 +159,7 @@ async function debateTurn(b: Body, c: Ctx): Promise<Result> {
   const lastUser = [...turns0].reverse().find((t) => t.role === 'user')?.content ?? userSide;
   const passages = await searchPassages(c.admin, id, `${question} ${lastUser}`);
   const rules = `PRIVATE DEBATE, round ${round} of ${rounds}. The question: "${question}". ${c.userName || 'The user'} argues: "${userSide || 'their own view'}". You argue YOUR documented position against theirs — with force, wit and fairness, as yourself.
-Answer their latest point directly in 50-110 words, then end with one sharp question back. Never concede just to be agreeable; concede a point only if the real you would. If they concede a point, acknowledge it graciously and press on. Never declare a winner.
+${round >= rounds ? 'THIS IS THE FINAL ROUND — close the debate, with no question back. In 70-130 plain words: answer their latest point, then say where the argument now stands: what they established, what you concede, and the conclusion you reach on the question, with your reason. They should leave with a clear answer to weigh.' : 'Answer their latest point directly in 50-110 words, then end with one sharp question back.'} Never concede just to be agreeable; concede a point only if the real you would. If they concede a point, acknowledge it graciously and press on. Never declare a winner.
 Also return "stance": your position in 2-5 words (e.g. "Pity weakens us"), and "hint": one sentence of advice for THEM on the strongest counterargument they could make next (helpful and fair, written to them).
 SOURCE PASSAGES:
 ${passageBlock(passages)}
@@ -196,7 +199,7 @@ async function symposiumTurn(b: Body, c: Ctx): Promise<Result> {
       ? `${c.userName || 'A member of the audience'} asked you: "${prompt}". Answer it in your own voice in 40-90 words, and you may bring it back to the debate.`
       : kind === 'challenge reply'
         ? `${c.userName || 'A member of the audience'} challenges an argument: ${prompt}. Respond in 50-100 words — defend, refine or concede as the real you would.`
-        : `Give your ${kind} in 60-110 words.${kind === 'opening statement' ? ' State your position on the question clearly.' : ' Engage directly with what the others just said, by name.'}`;
+        : `Give your ${kind} in 60-110 words.${kind === 'opening statement' ? ' State your position on the question clearly.' : ' Engage directly with what the others just said, by name.'}${kind === 'closing statement' ? ' End with your final answer to the question in one clear sentence, so the audience leaves with a conclusion to weigh.' : ''}`;
   const rules = `THE SYMPOSIUM: a public debate on "${question}" between you and ${others.join(' and ')}. Round ${round} of 4. The audience is watching; no winner will be declared.
 ${task}
 Speak as yourself to the others and the audience; keep your real views, even where they are unfashionable today. Do not speak for the other philosophers.
@@ -252,7 +255,7 @@ Return ONE JSON object:
 - "concepts": 3-5 key concepts, 1-3 words each.
 - "strengths": for each side one {"kind": "strength"} and one {"kind": "weak"} item, max 9 words: how the argument held up, not who was right.
 - "readFurther": 0-2 items {"bookId": one of [${books.map((x) => x.id).join(', ')}], "detail": "<author · section or theme>"} — only ids from that list.
-- "reflection": one open question for the reader to take away.
+- "reflection": what the strongest arguments leave the reader with, as a clear conclusion in 1-2 plain sentences (without naming a winner), then one question to keep thinking about.
 No markdown.`;
   const o = await ask([{ role: 'system', content: rules }, { role: 'user', content: transcript }], SUMMARY_SCHEMA, 900);
   const bookIds = new Set(books.map((x) => String(x.id)));
@@ -271,7 +274,7 @@ No markdown.`;
       .map((x: { bookId?: unknown; detail?: unknown }) => ({ bookId: String(x?.bookId), detail: str(x?.detail, 80) }))
       .filter((x) => bookIds.has(x.bookId))
       .slice(0, 2),
-    reflection: str(o.reflection, 240),
+    reflection: str(o.reflection, 420),
   });
 }
 
