@@ -12,7 +12,7 @@ export async function exportMyData() {
   try {
     const { data } = await supabase.auth.getUser();
     out.account = { email: data.user?.email, profile: data.user?.user_metadata };
-    for (const table of ['profiles', 'reading_progress', 'highlights', 'journal_entries', 'memories'] as const) {
+    for (const table of ['profiles', 'reading_progress', 'highlights', 'journal_entries', 'memories', 'user_data'] as const) {
       const { data: rows } = await supabase.from(table).select('*');
       out[table] = rows ?? [];
     }
@@ -50,21 +50,24 @@ function safeParse(v: string) {
 
 /**
  * Deletes your notes, highlights, reading progress, memories and chats, then signs you out.
- * Removing the sign-in itself needs the server (see build-plan.md); the app records the request.
+ * The request is recorded on your sign-in FIRST: the nightly server job then deletes the sign-in and,
+ * through it, every row of yours, even if one of the deletes below fails. If the request can't be
+ * recorded (offline), nothing is deleted and this throws, so the screen can say so instead of
+ * signing you out with your data still on the server.
  */
 export async function deleteMyData() {
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) throw new Error('offline');
+  const uid = data.user.id;
+  const stamp = await supabase.auth.updateUser({ data: { deletion_requested_at: new Date().toISOString(), bio: '', favourites: [], schools: [] } });
+  if (stamp.error) throw new Error('offline');
   try {
-    const { data } = await supabase.auth.getUser();
-    const uid = data.user?.id;
-    if (uid) {
-      for (const table of ['journal_entries', 'highlights', 'reading_progress', 'memories', 'user_data'] as const) {
-        await supabase.from(table).delete().eq('user_id', uid);
-      }
-      await removeAvatar();
-      await supabase.auth.updateUser({ data: { deletion_requested_at: new Date().toISOString(), bio: '', favourites: [], schools: [] } });
+    for (const table of ['journal_entries', 'highlights', 'reading_progress', 'memories', 'user_data'] as const) {
+      await supabase.from(table).delete().eq('user_id', uid);
     }
+    await removeAvatar();
   } catch {
-    /* continue: local data is still removed */
+    /* continue: the server job removes what is left with the sign-in */
   }
   try {
     await clearMyDeviceData();

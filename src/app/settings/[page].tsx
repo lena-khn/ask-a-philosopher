@@ -37,6 +37,7 @@ export default function SettingsPage() {
   const [memory, setMemory] = useLocalFlag('memoryOn', true);
   const [msg, setMsg] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   switch (page) {
     case 'premium':
@@ -143,14 +144,26 @@ export default function SettingsPage() {
             ) : (
               <>
                 <Text style={[s.body, { marginHorizontal: 0, color: '#fff' }]}>Are you sure? Everything above will be deleted.</Text>
-                <Pressable accessibilityRole="button" onPress={() => deleteMyData()} style={[s.btn, { backgroundColor: colors.danger, borderColor: colors.danger }]}>
-                  <Text style={[s.btnText, { color: '#fff' }]}>Yes, delete everything</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={deleting}
+                  onPress={() => {
+                    setDeleting(true);
+                    setMsg(null);
+                    deleteMyData().catch(() => {
+                      setDeleting(false);
+                      setMsg('Couldn’t reach the server, so nothing was deleted. Check your connection and try again.');
+                    });
+                  }}
+                  style={[s.btn, { backgroundColor: colors.danger, borderColor: colors.danger, opacity: deleting ? 0.6 : 1 }]}>
+                  <Text style={[s.btnText, { color: '#fff' }]}>{deleting ? 'Deleting…' : 'Yes, delete everything'}</Text>
                 </Pressable>
                 <Pressable accessibilityRole="button" onPress={() => router.back()} style={[s.btn, { borderColor: '#313131' }]}>
                   <Text style={s.btnText}>Keep my account</Text>
                 </Pressable>
               </>
             )}
+            {msg && <Text style={[s.body, { marginHorizontal: 0, color: colors.dangerText }]}>{msg}</Text>}
           </View>
         </SettingsScreen>
       );

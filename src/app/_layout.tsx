@@ -20,6 +20,10 @@ import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
 
+// If a screen throws while drawing, show Expo Router's "Something went wrong / Retry" screen
+// instead of closing the app.
+export { ErrorBoundary } from 'expo-router';
+
 const theme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: colors.background, card: colors.background } };
 
 export default function RootLayout() {

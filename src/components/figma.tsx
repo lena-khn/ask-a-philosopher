@@ -118,7 +118,6 @@ export const PAINTINGS = {
   pericles: require('@/assets/art/pericles.jpg'),
   parnassus: require('@/assets/art/parnassus.jpg'),
   homer: require('@/assets/art/apotheosis-homer.jpg'),
-  ceiling: require('@/assets/art/ceiling.jpg'),
   mosaic: require('@/assets/art/mosaic.jpg'),
   diogenes: require('@/assets/art/diogenes.jpg'),
 };
