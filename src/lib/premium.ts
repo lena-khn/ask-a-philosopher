@@ -1,5 +1,5 @@
 // Premium (owner, 8 Dec 2026): $5.99 a month or a yearly plan, each with a 7-day free trial, sold
-// through Google Play. Free plan: the 10 free philosophers, 10 chat messages, 1 Mentor, 1 Debate and
+// through Google Play. Free plan: the 10 free philosophers, 10 chat messages, one Mentor OR one Debate (shared) and
 // 1 Symposium a day. Premium opens all 30 philosophers and removes the daily limits.
 //
 // The app never unlocks Premium by itself: every purchase goes to the `play-billing` Edge Function,
@@ -23,7 +23,8 @@ export const PLANS: Record<PlanId, { price: string; amount: number; label: strin
   yearly: { price: '$24', amount: 24, label: 'Yearly', per: 'year' },
 };
 export const TRIAL_DAYS = 7;
-export const FREE_LIMITS = { chat: 10, mentor: 1, debate: 1, symposium: 1 };
+/** Mentor and Debate share one session a day (owner, 8 Dec 2026). */
+export const FREE_LIMITS = { chat: 10, session: 1, symposium: 1 };
 export const ALL_COUNT = PHILOSOPHERS.length;
 export const FREE_COUNT = PHILOSOPHERS.filter((p) => p.free).length;
 /** Whole-number saving of the yearly plan against twelve months. */

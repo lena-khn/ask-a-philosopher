@@ -187,7 +187,7 @@ export function errorText(e: unknown, what = 'reply'): string {
   if (e instanceof LimitReachedError)
     return e.message === 'premium'
       ? 'This philosopher is part of Premium. Open Settings → Premium to try it free for 7 days.'
-      : 'That’s today’s free session. Come back tomorrow, or try Premium in Settings for unlimited sessions.';
+      : 'That’s today’s free session (one Mentor or Debate, and one Symposium, a day). Come back tomorrow, or try Premium in Settings for unlimited sessions.';
   if (e instanceof BusyError) return `The philosophers are busy for a minute — your ${what} is saved. Try again shortly.`;
   if (e instanceof NotConnectedError) return `No ${what} came back — check your internet connection and try again.`;
   return 'Something went wrong. Please try again.';

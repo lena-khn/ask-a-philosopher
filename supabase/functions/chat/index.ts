@@ -24,7 +24,10 @@ import { isPremium, needsPremium } from './premium.ts';
 import { runTask, taskUsage } from './tasks.ts';
 
 // Free plan limits per person per day (developer-handoff.md §8). Premium raises these once billing exists.
-const LIMITS: Record<string, number> = { chat: 10, explain: 5, socratic: 1, debate: 1, group: 10, symposium: 1 };
+// Owner, 8 Dec 2026: one Mentor OR one Debate a day (they share the 'session' allowance), plus 1 Symposium.
+const LIMITS: Record<string, number> = { chat: 10, explain: 5, session: 1, group: 10, symposium: 1 };
+/** Mentor (socratic) and Debate share one daily allowance. */
+const allowance = (kind: string) => (kind === 'socratic' || kind === 'debate' ? 'session' : kind);
 // Daily limits are OFF for now (owner's decision, 1 Dec 2026). Set the Supabase secret LIMITS_ON=true to turn them back on.
 // Usage is still counted, so the numbers are there when Premium arrives.
 const LIMITS_ON = Deno.env.get('LIMITS_ON') === 'true';
@@ -119,7 +122,7 @@ Deno.serve(async (req) => {
       const usage = taskUsage(body.task, body);
       if (!usage) return json({ error: 'Unknown task.' }, 400);
       if (usage.counts) {
-        const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: usage.kind, p_limit: limitFor(usage.kind, premium) });
+        const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: allowance(usage.kind), p_limit: limitFor(allowance(usage.kind), premium) });
         if (n === -1) return json({ error: 'limit' }, 429);
       }
       try {
@@ -145,7 +148,7 @@ Deno.serve(async (req) => {
     // Chat, explanations and group replies count per message; Socratic and debate count per session.
     const counts = kind === 'chat' || kind === 'explain' || kind === 'group' || userTurns === 1;
     if (counts) {
-      const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: kind, p_limit: limitFor(kind, premium) });
+      const { data: n } = await admin.rpc('bump_usage', { p_user: user.id, p_kind: allowance(kind), p_limit: limitFor(allowance(kind), premium) });
       if (n === -1) return json({ error: 'limit' }, 429);
     }
 

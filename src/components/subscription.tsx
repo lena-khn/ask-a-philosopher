@@ -21,7 +21,7 @@ export function SubscriptionPage() {
   }
 
   if (!st.premium) {
-    const limits = `${FREE_LIMITS.chat} chat messages, ${FREE_LIMITS.mentor} Mentor session, ${FREE_LIMITS.debate} Debate and ${FREE_LIMITS.symposium} Symposium a day`;
+    const limits = `${FREE_LIMITS.chat} chat messages, one Mentor or Debate session and ${FREE_LIMITS.symposium} Symposium a day`;
     return (
       <SettingsScreen title="Premium">
         <Section title="Your plan">
