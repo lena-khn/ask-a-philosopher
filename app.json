@@ -44,6 +44,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#0E0E0E"
+    "backgroundColor": "#0E0E0E",
+    "owner": "askaphilosophers-team",
+    "extra": {
+      "eas": {
+        "projectId": "f7f476fe-22b9-4f88-8168-3056d9fa20bc"
+      }
+    }
   }
 }
