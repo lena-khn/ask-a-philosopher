@@ -18,4 +18,4 @@ Expo, React Native and TypeScript with Expo Router. The backend is Supabase, wit
 2. Copy `.env.example` to `.env` and fill in your own Supabase project values
 3. Start Expo: `npm start`
 
-The marketing website lives in [ask-a-philosopher-web](https://github.com/lianazenin-sudo/ask-a-philosopher-web).
+The marketing website lives in [ask-a-philosopher-web](https://github.com/lena-khn/ask-a-philosopher-web).
